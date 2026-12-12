@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.tsv text eol=lf whitespace=-blank-at-eol
+*.cs text eol=lf
+*.command text eol=lf
+*.png binary
+*.dll binary

@@ -1,0 +1,17 @@
+scene	requires	x	y	line
+Abyss_03	b:hasTramPass	80.36	9.95	tramLower
+Abyss_03_b	b:hasTramPass	32.34	9.99	tramLower
+Abyss_03_c	b:hasTramPass	44.42	10.09	tramLower
+Abyss_22	b:openedHiddenStation	35.6	5.64	stag
+Cliffs_03	b:openedCrossroads&b:openedGreenpath&b:openedRuins1&b:openedRuins2&b:openedFungalWastes&b:openedRoyalGardens&b:openedRestingGrounds&b:openedDeepnest&b:openedHiddenStation	16.13	5.71	stag
+Crossroads_46	b:hasTramPass	18.45	9.99	tramUpper
+Crossroads_46b	b:hasTramPass	32.42	9.99	tramUpper
+Crossroads_47	b:openedCrossroads	16.2	5.74	stag
+Deepnest_09	b:openedDeepnest	31.83	5.73	stag
+Fungus1_16_alt	b:openedGreenpath	16.09	5.81	stag
+Fungus2_02	b:openedFungalWastes	16.13	5.8	stag
+Fungus3_40	b:openedRoyalGardens	156.3	12.63	stag
+RestingGrounds_09	b:openedRestingGrounds	31.78	5.74	stag
+Room_Town_Stag_Station	i:stationsOpened:1	55.64	5.74	stag
+Ruins1_29	b:openedRuins1	31.83	5.74	stag
+Ruins2_08	b:openedRuins2	31.85	5.64	stag

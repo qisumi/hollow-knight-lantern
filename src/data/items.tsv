@@ -1,0 +1,157 @@
+category	name	scene	rule	hint	x	y	prereq
+幼虫	幼虫·长廊高台	Crossroads_05	s:Crossroads_05:Grub Bottle	长廊偏右的高台上。拿到冲刺后从对面跳过去。	56.17	16.6	b:hasDash|b:hasDoubleJump|b:hasSuperDash
+幼虫	幼虫·车站北侧	Crossroads_03	s:Crossroads_03:Grub Bottle	沿竖井往上，敲开左侧墙壁，瓶子在墙后。	4.34	41.57	
+幼虫	幼虫·守卫身后	Crossroads_48	s:Crossroads_48:Grub Bottle	沿路走到最右边，绕过守在瓶子前的大块头。	49.82	3.48	
+幼虫	幼虫·尖刺尽头	Crossroads_31	s:Crossroads_31:Grub Bottle	从右边进入，跳起后朝下挥钉，借尖刺反弹到左边。	19.34	13.54	
+幼虫	幼虫·酸池左岸	Crossroads_35	s:Crossroads_35:Grub Bottle	沿上层通道向左越过酸液，别往雾之峡谷下落。	3.99	44.48	
+幼虫	幼虫·柯尼法头顶	Fungus1_06	s:Fungus1_06:Grub Bottle	沿右侧向上绕，切断悬石的藤蔓开路。	157.52	21.56	
+幼虫	幼虫·猎人洞外	Fungus1_07	s:Fungus1_07:Grub Bottle	从猎人洞口下到酸池，借悬石到右下方。	55.06	12.47	
+幼虫	幼虫·苔藓骑士	Fungus1_21	s:Fungus1_21:Grub Bottle	从车站往上走，再去最右端的高台。	85.66	24.49	
+幼虫	幼虫·长酸湖	Fungus1_13	s:Fungus1_13:Grub Bottle	从苍绿之径右口进。下劈水面生物弹跳，或用伊斯玛的眼泪渡酸。	135.62	24.41	
+幼虫	幼虫·悬崖交界	Fungus1_28	s:Fungus1_28:Grub Bottle	从呼啸悬崖走左上入口进入，沿上层往右找。	87.01	52.54	b:hasWalljump
+幼虫	幼虫·紫色蘑菇	Fungus2_18	s:Fungus2_18:Grub Bottle	下劈紫色蘑菇弹起，沿右侧墙面往高处爬。	142.77	50.66	b:hasWalljump
+幼虫	幼虫·孢子洞穴	Fungus2_20	s:Fungus2_20:Grub Bottle	穿过蘑菇孢子附近的通道，找左上角的瓶子。	7.82	42.51	b:hasWalljump
+幼虫	幼虫·档案馆外	Fungus3_47	s:Fungus3_47:Grub Bottle	在教师档案馆外上到高处，用水晶冲刺向左飞。	6.11	22.53	b:hasSuperDash
+幼虫	幼虫·圣所下方	Ruins1_05	s:Ruins1_05:Grub Bottle (1)	从文物店往上走，留意右上方巡逻哨兵附近的高台。	50.89	142.44	b:hasWalljump|b:hasDoubleJump
+幼虫	幼虫·圣所密室	Ruins1_32	s:Ruins1_32:Grub Bottle	击败灵魂大师后，俯冲砸穿松动地板，到左下角找。	5.4	24.52	i:quakeLevel:1
+幼虫	幼虫·驿站旁民宅	Ruins_House_01	s:Ruins_House_01:Grub Bottle	进国王驿站西边的房子，越过卫兵到最右边。	32.5	6.59	
+幼虫	幼虫·废弃站台	Ruins2_07	s:Ruins2_07:Grub Bottle	从下层水池向右游进暗道，留意通道中段的瓶子。	70.29	5.55	
+幼虫	幼虫·守望者尖塔	Ruins2_03	s:Ruins2_03:Grub Bottle	从尖塔右下口进入，沿封闭楼层向左找瓶子。	23.18	50.56	b:hasWalljump
+幼虫	幼虫·尖刺传送带	Mines_03	s:Mines_03:Grub Bottle	沿传送带向上爬，在最上面出口右侧停一下。	24.47	75.45	b:hasWalljump&b:hasDash
+幼虫	幼虫·宝箱下方	Mines_04	s:Mines_04:Grub Bottle	从宝箱房由上向下进入，瓶子在顶部入口左下方。	15.14	77.56	b:hasWalljump
+幼虫	幼虫·假幼虫背后	Mines_16	s:Mines_16:Grub Bottle	底部的瓶子是陷阱。敲碎它右侧的墙，爬到右上角。	54.57	22.59	b:hasWalljump|b:hasDoubleJump
+幼虫	幼虫·压机走廊	Mines_19	s:Mines_19:Grub Bottle	等压机抬起，穿过中段再往上爬。	38.85	26.51	b:hasWalljump&b:hasDash
+幼虫	幼虫·水晶之心	Mines_31	s:Mines_31:Grub Bottle	取得水晶之心后向左折返，检查入口上方的平台。	29.48	33.6	b:hasSuperDash|b:hasDoubleJump
+幼虫	幼虫·冠顶岔路	Mines_24	s:Mines_24:Grub Bottle	从低语之根往右走，选下方的出口，在尽头找瓶子。	51.14	6.61	b:hasDash|b:hasSuperDash
+幼虫	幼虫·结晶山丘	Mines_35	s:Mines_35:Grub Bottle	俯冲破开山丘入口，沿碎裂平台到右上方。	107.02	69.47	i:quakeLevel:1&b:hasWalljump
+幼虫	幼虫·地下墓穴	RestingGrounds_10	s:RestingGrounds_10:Grub Bottle	俯冲进入墓穴，往右走并敲开通道中段的薄墙。	117.52	17.45	i:quakeLevel:1&b:hasWalljump
+幼虫	幼虫·水道暗室	Waterways_04	s:Waterways_04:Grub Bottle	从长椅上方进入，检查右下方可以敲开的墙。	126.39	8.49	
+幼虫	幼虫·伊斯玛的树林	Waterways_13	s:Waterways_13:Grub Bottle	拿到伊斯玛的眼泪后潜入酸液，从另一侧往右上爬。	108.82	53.52	b:hasAcidArmour&b:hasWalljump
+幼虫	幼虫·东侧酸道	Waterways_14	s:Waterways_14:Grub Bottle	从王国边缘的电车站附近向上进水道，穿过酸池。	186.67	37.51	b:hasAcidArmour|b:hasSuperDash&b:hasDoubleJump
+幼虫	幼虫·电车站西侧	Abyss_17	s:Abyss_17:Grub Bottle	下到坑里先别往矿石方向走，俯冲砸开入口下方的地面。	152.45	4.52	i:quakeLevel:1
+幼虫	幼虫·残破容器上方	Abyss_19	s:Abyss_19:Grub Bottle	拿到帝王之翼后折返，用二段跳进入中段上方的岔路。	82.52	85.48	b:hasDoubleJump
+幼虫	幼虫·四个玻璃瓶	Deepnest_36	s:Deepnest_36:Grub Bottle	敲开暗墙后数瓶子，从左数第三个是真幼虫，另外三个是拟态。	65.83	4.5	
+幼虫	幼虫·温泉西侧	Deepnest_03	s:Deepnest_03:Grub Bottle	从温泉往左进大竖井，穿过尖刺，在左上方找。	14.23	103.51	b:hasWalljump
+幼虫	幼虫·诺斯克小径	Deepnest_31	s:Deepnest_31:Grub Bottle	从温泉左侧的低处敲开墙，进入后检查右边回折的通道。	100.17	36.5	
+幼虫	幼虫·黑暗大洞	Deepnest_39	s:Deepnest_39:Grub Bottle	带上灯笼，从低语之根往右走，搜中段偏上方的通道。	122.55	46.57	b:hasLantern&b:hasWalljump
+幼虫	幼虫·野兽巢穴	Deepnest_Spider_Town	s:Deepnest_Spider_Town:Grub Bottle	穿过易碎地板和蛛网，在巢穴右上部找玻璃瓶。	99.98	119.41	b:hasLantern&b:hasWalljump
+幼虫	幼虫·营地下方	Deepnest_East_11	s:Deepnest_East_11:Grub Bottle	从营地长椅往下走，在尖刺通道旁敲开薄墙。	62.85	63.59	b:hasWalljump|b:hasDoubleJump
+幼虫	幼虫·奥罗下方	Deepnest_East_14	s:Deepnest_East_14:Grub Bottle	从屋外俯冲破开地面，在大跳虫出没的通道向右找。	154.35	22.6	i:quakeLevel:1
+幼虫	幼虫·蜂巢上层	Hive_03	s:Hive_03:Grub Bottle	从王国边缘俯冲破地并穿过酸池，进蜂巢上层后向左找。	20.37	139.47	b:hasAcidArmour&i:quakeLevel:1
+幼虫	幼虫·蜂巢深处	Hive_04	s:Hive_04:Grub Bottle	在蜂巢最右侧找通往上层的窄口，用水晶冲刺配合二段跳。	209.39	126.47	b:hasSuperDash&b:hasDoubleJump
+幼虫	幼虫·花园暗枝	Fungus3_10	s:Fungus3_10:Grub Bottle	检查左上角枝叶遮住的通道，瓶子藏在里面。	11.83	35.5	b:hasDash|b:hasDoubleJump
+幼虫	幼虫·白色夫人附近	Fungus3_48	s:Fungus3_48:Grub Bottle	从下方或右下入口进，绕往左上。白色夫人门前无法直接到达。	16.18	94.47	b:hasWalljump
+幼虫	幼虫·花园顶端	Fungus3_22	s:Fungus3_22:Grub Bottle	经过苍绿之径的岔路后继续往上，穿过荆棘到顶。	21.29	134.45	b:hasSuperDash&b:hasWalljump
+幼虫	幼虫·爱之塔左瓶	Ruins2_11	s:Ruins2_11:Grub Bottle 3	用爱之钥开门，击败收藏家。到塔顶把三个玻璃瓶全部敲开。	38.24	135.61	b:hasLoveKey|b:openedLoveDoor|b:collectorDefeated
+幼虫	幼虫·爱之塔中瓶	Ruins2_11	s:Ruins2_11:Grub Bottle 2	用爱之钥开门，击败收藏家。到塔顶把三个玻璃瓶全部敲开。	55.17	135.61	b:hasLoveKey|b:openedLoveDoor|b:collectorDefeated
+幼虫	幼虫·爱之塔右瓶	Ruins2_11	s:Ruins2_11:Grub Bottle	用爱之钥开门，击败收藏家。到塔顶把三个玻璃瓶全部敲开。	64.14	135.61	b:hasLoveKey|b:openedLoveDoor|b:collectorDefeated
+面具碎片	面具碎片·斯莱 150	Room_shop	b:slyShellFrag1	花 150 吉欧购买第一块碎片。	17.49	6.41	b:slyRescued&i:geo:150
+面具碎片	面具碎片·斯莱 500	Room_shop	b:slyShellFrag2	花 500 吉欧购买第二块碎片。	17.49	6.41	b:slyRescued&i:geo:500&b:slyShellFrag1
+面具碎片	面具碎片·斯莱 800	Room_shop	b:slyShellFrag3	先交店主的钥匙，花 800 吉欧购买第三块碎片。	17.49	6.41	b:slyRescued&i:geo:800&b:slyShellFrag2&b:gaveSlykey|b:slyRescued&i:geo:800&b:slyShellFrag2&b:hasSlykey
+面具碎片	面具碎片·斯莱 1500	Room_shop	b:slyShellFrag4	先交店主的钥匙，花 1500 吉欧购买第四块碎片。	17.49	6.41	b:slyRescued&i:geo:1500&b:slyShellFrag3&b:gaveSlykey|b:slyRescued&i:geo:1500&b:slyShellFrag3&b:hasSlykey
+面具碎片	面具碎片·先知	RestingGrounds_07	b:dreamReward7	收集 1500 精华后找先知，连续对话领完奖励。	22.87	9.55	i:dreamOrbs:1500
+面具碎片	面具碎片·虫爷爷	Crossroads_38	s:Crossroads_38:Heart Piece	救出 5 只幼虫后回到虫爷爷身边，捡起掉落的碎片。	31.42	5.2	i:grubsCollected:5
+面具碎片	面具碎片·温泉下方	Crossroads_13	s:Crossroads_13:Heart Piece	绕过钻地虫，用螳螂爪或二段跳到左上角。	6.38	24.18	b:hasWalljump|b:hasDoubleJump
+面具碎片	面具碎片·毛里克	Crossroads_09	s:Crossroads_09:Heart Piece	击败躁郁的毛里克，捡起场地内的碎片。	61.44	9.49	b:hasWalljump|b:mawlekDefeated
+面具碎片	面具碎片·布蕾塔的家	Room_Bretta	s:Room_Bretta:Heart Piece	在真菌荒地救出布蕾塔，回德特茅斯进她的屋子。	19.79	7.67	b:brettaRescued
+面具碎片	面具碎片·石之庇护所	Fungus1_36	s:Fungus1_36:Heart Piece	带上光蝇灯笼，在暗室里绕过尖刺，回到底部拾取。	18.07	8.02	b:hasLantern
+面具碎片	面具碎片·王后驿站	Fungus2_01	s:Fungus2_01:Heart Piece	用螳螂爪爬过驿站右侧的荆棘通道。	44.51	30.57	b:hasWalljump&b:hasDash|b:hasDoubleJump
+面具碎片	面具碎片·水道西段	Waterways_04b	s:Waterways_04b:Heart Piece	从下层进水，贴着水面往左游到尽头。	11.59	11.27	
+面具碎片	面具碎片·暴怒守卫	Mines_32	s:Mines_32:Heart Piece	从长椅往上二段跳，打败上层的水晶守卫后到左侧拾取。	8.8	13.11	b:hasDoubleJump&b:defeatedMegaBeamMiner|b:defeatedMegaBeamMiner2
+面具碎片	面具碎片·真菌核心下方	Fungus2_25	s:Fungus2_25:Heart Piece	从螳螂村上方进入真菌核心，一路下落。由巢穴侧面进会被墙挡住。	91.67	14.57	b:hasDoubleJump
+面具碎片	面具碎片·蜂巢裂墙	Hive_04	s:Hive_04:Heart Piece	引蜂巢守卫冲向左边的裂墙，撞破后进去拾取。	130.99	96.33	b:hasWalljump
+面具碎片	面具碎片·娇嫩的花	Room_Mansion	s:Room_Mansion:Heart Piece	把花完好送到王后花园的墓前，再回来找灰色哀悼者。	22.22	8.22	b:xunFlowerGiven|b:xunRewardGiven|i:quakeLevel:1&b:hasAcidArmour&b:hasWalljump
+容器碎片	容器碎片·斯莱 550	Room_shop	b:slyVesselFrag1	在斯莱的商店花 550 吉欧购买。	17.49	6.41	b:slyRescued&i:geo:550
+容器碎片	容器碎片·斯莱 900	Room_shop	b:slyVesselFrag2	交出店主的钥匙后，花 900 吉欧购买。	17.49	6.41	b:slyRescued&i:geo:900&b:slyVesselFrag1&b:gaveSlykey|b:slyRescued&i:geo:900&b:slyVesselFrag1&b:hasSlykey
+容器碎片	容器碎片·先知	RestingGrounds_07	b:dreamReward5	收集 700 精华后找先知领取。	22.87	9.55	i:dreamOrbs:700
+容器碎片	容器碎片·鹿角虫巢穴	Cliffs_03	b:vesselFragStagNest	开启其他鹿角虫车站后，乘鹿角虫到巢穴，沿底部寻找。	80.57	7.7	b:openedStagNest|b:openedCrossroads&b:openedGreenpath&b:openedFungalWastes&b:openedRoyalGardens&b:openedRestingGrounds&b:openedRuins1&b:openedRuins2&b:openedDeepnest&b:openedHiddenStation
+容器碎片	容器碎片·升降梯旁	Crossroads_37	s:Crossroads_37:Vessel Fragment	从泪水之城开启升降梯，出电梯后进入左边通道并走到尽头。	14.97	5.7	b:cityLift1
+容器碎片	容器碎片·酸湖高处	Fungus1_13	s:Fungus1_13:Vessel Fragment	从苍绿之径右口进入，沿上方暗路向左，爬墙到高台。	100.95	38.58	b:hasWalljump
+容器碎片	容器碎片·国王驿站上层	Ruins2_09	s:Ruins2_09:Vessel Fragment	沿驿站上方的竖井爬到顶，清掉右边房间内的敌人。	70.72	4.64	b:hasWalljump
+容器碎片	容器碎片·钻地虫隧道	Deepnest_38	s:Deepnest_38:Vessel Fragment	越过钻地虫和尖刺平台，一路向右到尽头。	134.49	27.28	b:hasWalljump|b:hasDoubleJump
+容器碎片	容器碎片·古老盆地喷泉	Abyss_04	s:Abyss_04:Vessel Fragment	向国王雕像的喷泉累计投入 3000 吉欧，等碎片出现。	64.32	61.91	b:fountainVesselSummoned|i:geo:3000|i:fountainGeo:3000
+苍白矿石	苍白矿石·先知	RestingGrounds_07	b:dreamReward3	收集 300 精华后找先知领取。	22.87	9.55	i:dreamOrbs:300
+苍白矿石	苍白矿石·虫爷爷	Crossroads_38	s:Crossroads_38:Shiny Item Ore	救出 31 只幼虫后，回去找虫爷爷并捡起奖励。	38.26	14.15	i:grubsCollected:31
+苍白矿石	苍白矿石·圣巢之冠	Mines_34	s:Mines_34:Shiny Item Stand	从水晶山峰爬到最高处，在巨大雕像旁拾取。	43.67	53.96	b:hasDoubleJump
+苍白矿石	苍白矿石·诺斯克	Deepnest_32	s:Deepnest_32:Shiny Item Stand	穿过温泉左侧暗道，击败诺斯克后继续向右。	165.46	3.24	b:hasLantern&b:hasWalljump
+苍白矿石	苍白矿石·古老盆地	Abyss_17	s:Abyss_17:Shiny Item Stand	从电车站左侧下坑，走到最左端，击败两只守卫再拾取。	14.83	15.18	b:hasWalljump|b:hasDoubleJump
+苍白矿石	苍白矿石·征服者试炼	Room_Colosseum_01	s:Room_Colosseum_Silver:Shiny Item	通过首场后花 450 吉欧报名第二场，获胜后捡起矿石。	32.19	7.33	b:colosseumSilverOpened|b:colosseumBronzeCompleted&i:geo:450
+低语之根	低语之根·虫爷爷门外	Crossroads_07	s:Crossroads_07:Dream Plant	出门右侧大竖井的左上角。用梦之钉唤醒，收齐 29 点精华。	6.82	107.39	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·先祖山丘	Crossroads_ShamanTemple	s:Crossroads_ShamanTemple:Dream Plant	蜗牛萨满所在山丘的上层。用梦之钉唤醒，收齐 42 点精华。	20.31	64.25	b:hasDreamNail&b:hasDoubleJump
+低语之根	低语之根·长酸湖	Fungus1_13	s:Fungus1_13:Dream Plant	从王后花园一侧进入。用梦之钉唤醒，收齐 44 点精华。	28.47	27.47	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·螳螂村上方	Fungus2_17	s:Fungus2_17:Dream Plant	通往螳螂村的下行出口旁。用梦之钉唤醒，收齐 18 点精华。	27.84	7.47	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·食腿者西侧	Fungus2_33	s:Fungus2_33:Dream Plant	食腿者西边的通道低处。用梦之钉唤醒，收齐 20 点精华。	34.76	11.44	b:hasDreamNail
+低语之根	低语之根·花园长椅	Fungus3_11	s:Fungus3_11:Dream Plant	王后花园东部长椅下层。用梦之钉唤醒，收齐 29 点精华。	34.03	12.52	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·呼啸悬崖	Cliffs_01	s:Cliffs_01:Dream Plant	露天大斜坡的下部。用梦之钉唤醒，收齐 46 点精华。	83.61	19.55	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·城市仓库	Ruins1_17	s:Ruins1_17:Dream Plant	车站下方大房间的底部。用梦之钉唤醒，收齐 28 点精华。	78.07	26.53	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·安息之地	RestingGrounds_05	s:RestingGrounds_05:Dream Plant	先知家门外的高台。用梦之钉唤醒，收齐 20 点精华。	15.78	73.38	b:hasDreamNail
+低语之根	低语之根·灵魂沼地	RestingGrounds_08	s:RestingGrounds_08:Dream Plant	灵魂沼地右侧高台。用梦之钉唤醒，收齐 34 点精华。	153.34	60.51	b:hasDreamNail&b:gladeDoorOpened&b:hasWalljump
+低语之根	低语之根·山顶岔路	Mines_23	s:Mines_23:Dream Plant	通往圣巢之冠的长廊中段。用梦之钉唤醒，收齐 21 点精华。	91.32	12.47	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·深巢暗室	Deepnest_39	s:Deepnest_39:Dream Plant	带灯笼找大洞左边的高台。用梦之钉唤醒，收齐 45 点精华。	13.45	40.48	b:hasDreamNail&b:hasLantern&b:hasWalljump
+低语之根	低语之根·爱之塔外	Deepnest_East_07	s:Deepnest_East_07:Dream Plant	塔东边大竖井的底部。用梦之钉唤醒，收齐 51 点精华。	59.66	14.43	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·废弃升降梯	Abyss_01	s:Abyss_01:Dream Plant	破损升降梯井的底部。用梦之钉唤醒，收齐 35 点精华。	38.01	14.35	b:hasDreamNail&b:hasWalljump
+低语之根	低语之根·蜂巢长椅	Hive_02	s:Hive_02:Dream Plant	蜂巢长椅向右的中层平台。用梦之钉唤醒，收齐 20 点精华。	168.53	28.43	b:hasDreamNail&b:hasWalljump
+古董	漫游者日记·峡谷入口	Fungus1_11	s:Fungus1_11:Shiny Item	从雾之峡谷回到苍绿之径，检查右边的中层平台。	44.39	31.21	b:hasWalljump
+古董	漫游者日记·苍绿车站	Fungus1_22	s:Fungus1_22:Shiny Item	从车站出来往右，在高处找发光点。	21.89	108.35	
+古董	漫游者日记·荆棘通道	Fungus2_04	s:Fungus2_04:Shiny Item	在蘑菇巨怪下方，绕过荆棘到竖井中段。	21.95	31.28	b:hasWalljump&b:hasDash
+古董	漫游者日记·螳螂村上方	Fungus2_17	s:Fungus2_17:Shiny Item	在低语之根上方，靠右的小平台上。	33.52	25.19	b:hasWalljump
+古董	漫游者日记·城市仓库	Ruins1_28	s:Ruins1_28:Shiny Item	从车站下来，去长廊中央的低处。	60.17	2.19	
+古董	漫游者日记·悬崖东壁	Cliffs_01	s:Cliffs_01:Shiny Item (1)	靠右侧岩壁，在通往山洞的岔路口附近搜寻。	120.42	30.31	b:hasWalljump
+古董	漫游者日记·矿井高台	Mines_20	s:Mines_20:Shiny Item (1)	爬到右侧大竖井上部，留意激光和小平台。	47.08	174.26	b:hasWalljump
+古董	漫游者日记·地下墓穴	RestingGrounds_10	s:RestingGrounds_10:Shiny Item	从墓穴继续往最右边走，检查底层的尽头。	220.82	3.3	i:quakeLevel:1
+古董	漫游者日记·驿站上方	Ruins2_05	s:Ruins2_05:Shiny Item	从车站往上爬一层，沿右侧平台前进。	46.1	20.24	
+古董	漫游者日记·断桥	Abyss_02	s:Abyss_02:Shiny Item	沿着断桥往右，检查右端下方。	160.66	5.26	b:hasDash
+古董	漫游者日记·欢乐之屋	Ruins_Elevator	s:Ruins_Elevator:Shiny Item (1)	沿升降梯井往下，检查底部左侧。	46.28	5.18	b:bathHouseOpened|i:simpleKeys:1
+古董	漫游者日记·爱之塔下方	Deepnest_East_07	s:Deepnest_East_07:Shiny Item	在低语之根左下方，靠近最左侧的下行出口。	14.74	2.32	
+古董	漫游者日记·营地	Deepnest_East_13	s:Deepnest_East_13:Shiny Item	在营地长椅附近，检查靠地面的闪光。	27.29	2.23	
+古董	漫游者日记·马尔科斯西侧	Deepnest_East_18	s:Deepnest_East_18:Shiny Item	在马尔科斯左边的通道俯冲砸开地面。	57.07	25.3	i:quakeLevel:1
+古董	圣巢印章·井口	Crossroads_01	s:Crossroads_01:Shiny Item	从镇上下井，在井壁附近用螳螂爪攀到高处。	40.6	30.19	b:hasWalljump|b:hasDoubleJump
+古董	圣巢印章·驿站小屋	Fungus2_34	s:Fungus2_34:Shiny Item	从王后驿站中层往左，跳上吃蘑菇的虫子上方平台。	35.16	14.36	b:hasDoubleJump
+古董	圣巢印章·酸池桥	Fungus1_10	s:Fungus1_10:Shiny Item	越过酸池，到房间左下角搜寻。	3.89	5.26	b:hasAcidArmour
+古董	圣巢印章·真菌高台	Fungus2_03	s:Fungus2_03:Shiny Item	沿竖井爬到右上方，留意喷射孢子的敌人。	104.66	70.28	b:hasWalljump|b:hasDoubleJump
+古董	圣巢印章·城外横梁	Ruins1_03	s:Ruins1_03:Shiny Item	升降梯运行时跳到露天横梁，沿平台向上。	80.64	57.23	
+古董	圣巢印章·灵魂圣所	Ruins1_32	s:Ruins1_32:Shiny Item	击败灵魂大师后俯冲到下层，检查右边的发光点。	33.23	35.21	i:quakeLevel:1
+古董	圣巢印章·墓穴西侧	RestingGrounds_10	s:RestingGrounds_10:Shiny Item (1)	从安息之地俯冲下来，在入口左下方找暗道。	62.42	13.18	i:quakeLevel:1
+古董	圣巢印章·国王驿站	Ruins2_08	s:Ruins2_08:Shiny Item	检查鹿角虫乘车处的左上角。	5.14	24.3	b:hasWalljump|b:hasDoubleJump
+古董	圣巢印章·虫爷爷	Crossroads_38	s:Crossroads_38:Shiny Item Relic2	救出 23 只幼虫后，回虫爷爷处捡起奖励。	38.26	14.15	i:grubsCollected:23
+古董	圣巢印章·峡谷东侧	Fungus3_26	s:Fungus3_26:Shiny Item	靠近十字路的竖井上半段，在左侧岩壁找平台。	7.96	80.56	b:hasWalljump|b:hasDoubleJump|b:hasSuperDash
+古董	圣巢印章·峡谷西侧	Fungus3_30	s:Fungus3_30:Shiny Item	进入生命血茧所在的小房间，注意附近的闪光。	21.47	15.23	
+古董	圣巢印章·白色夫人下方	Fungus3_48	s:Fungus3_48:Shiny Item	从右下或下方入口进，走到左侧低处，别从白色夫人门前绕。	6.15	23.28	b:hasWalljump
+古董	圣巢印章·螳螂领主	Fungus2_31	s:Fungus2_31:Shiny Item	击败螳螂领主后去右边的宝库，爬到上层。	35.81	28.29	b:defeatedMantisLords
+古董	圣巢印章·守望者尖塔	Ruins2_03	s:Ruins2_03:Shiny Item	从左下口爬上尖塔，击败守望者骑士后往左找。	26.15	113.18	b:hasWalljump
+古董	圣巢印章·深巢竖井	Deepnest_16	s:Deepnest_16:Shiny Item	从较低的柯尼法位置往上，搜右边的平台。	77.3	30.21	b:hasWalljump
+古董	圣巢印章·野兽巢穴	Deepnest_Spider_Town	s:Deepnest_Spider_Town:Shiny Item	初次被困时就去左下方拾取，离开后可能无法返回。	38.91	5.39	b:hasLantern
+古董	圣巢印章·先知	RestingGrounds_07	b:dreamReward1	收集 100 精华后找先知领取。	22.87	9.55	i:dreamOrbs:100
+古董	国王神像·悬崖底部	Cliffs_01	s:Cliffs_01:Shiny Item	沿露天斜坡下到最底部，往左走到风口附近。	36.15	3.23	b:hasWalljump
+古董	国王神像·柯尼法上方	Mines_30	s:Mines_30:Shiny Item Stand	在绘图师所在长廊的右段，用二段跳上高台。	160.68	16.84	b:hasDoubleJump
+古董	国王神像·沼地瀑布	RestingGrounds_08	s:RestingGrounds_08:Shiny Item	走到灵魂沼地右端，进入瀑布后的暗室。	196.51	26.3	b:gladeDoorOpened&b:hasWalljump
+古董	国王神像·芬达的洞穴	Waterways_15	s:Waterways_15:Shiny Item Stand	从粪虫防御者战场下到密室，在右端拾取。	52.51	3.81	b:defeatedDungDefender&i:quakeLevel:1
+古董	国王神像·斗兽场下方	Deepnest_East_08	s:Deepnest_East_08:Shiny Item	沿大跳虫出没的通道一路向左。	6.69	4.22	
+古董	国王神像·佐特旁	Deepnest_33	s:Deepnest_33:Shiny Item	从佐特被困处走向最左侧，检查低处。	5.44	9.33	b:hasLantern
+古董	国王神像·虫爷爷	Crossroads_38	s:Crossroads_38:Shiny Item Relic3	救出 38 只幼虫后，回来捡起虫爷爷的奖励。	38.26	14.15	i:grubsCollected:38
+古董	国王神像·苍白潜伏者	GG_Lurker	s:GG_Lurker:Shiny Item	从斗兽场观众席进入隐藏通道，去房间最右侧。	222.92	51.17	
+古董	神秘蛋·暗影披风	Abyss_10	s:Abyss_10:Shiny Item	在取得暗影披风的房间下方搜寻。	70.01	9.09	b:hasShadowDash|b:gotShadeCharm
+古董	神秘蛋·出生地	Abyss_15	s:Abyss_15:Shiny Item	装备国王之魂进入出生地，沿通道向左走到底。	16.91	4.26	b:gotQueenFragment&b:gotKingFragment|b:gotShadeCharm
+古董	神秘蛋·生命血密室	Abyss_08	s:Abyss_08:Shiny Item (1)	先走下方岔路捡蛋，再拿生命血核心。拿到护符后入口会封闭。	81.09	4.47	b:hasKingsBrand&i:healthBlue:14&b:hasSuperDash|b:blueVineDoor
+古董	神秘蛋·先知	RestingGrounds_07	b:dreamReward6	收集 1200 精华后找先知领取。	22.87	9.55	i:dreamOrbs:1200
+腐臭蛋	腐臭蛋·斯莱	Room_shop	b:slyRancidEgg	在斯莱的商店花 60 吉欧购买。	17.49	6.41	b:slyRescued&i:geo:60
+腐臭蛋	腐臭蛋·图克	Waterways_03	b:tukDungEgg	装备防御者纹章后找图克领取。钢魂模式下检查遗体。	98.6	7.83	b:gotCharm_10|i:permadeathMode:1
+腐臭蛋	腐臭蛋·真菌核心	Fungus2_29	s:Fungus2_29:Shiny Item	从螳螂村上方进入真菌核心，在左侧落口附近找。	13.39	36.37	b:hasWalljump
+腐臭蛋	腐臭蛋·文物店上方	Ruins1_05c	s:Ruins1_05:Shiny Item	从里姆的店沿竖井向上，注意中间偏上方的平台。	33.99	92.15	b:hasWalljump|b:hasDoubleJump
+腐臭蛋	腐臭蛋·黑暗矿道	Mines_29	s:Mines_29:Shiny Item	带灯笼，从长椅所在暗室爬到左上角。	5.45	58.31	b:hasLantern
+腐臭蛋	腐臭蛋·水道西侧	Waterways_04b	s:Waterways_04b:Shiny Item	在面具碎片右上方，从高处通道进去。	39.1	43.2	b:hasWalljump
+腐臭蛋	腐臭蛋·画师小屋	Fungus1_15	s:Fungus1_15:Shiny Item	前往画师小屋的路上，检查最左端的地面。	2.99	6.28	b:hasSuperDash
+腐臭蛋	腐臭蛋·虫爷爷	Crossroads_38	s:Crossroads_38:Shiny Item Rancid Egg	救出 16 只幼虫后，回来捡起虫爷爷的奖励。	38.26	14.15	i:grubsCollected:16
+腐臭蛋	腐臭蛋·欢乐之屋	Ruins_Elevator	s:Ruins_Elevator:Shiny Item	沿升降梯井往上，检查上段右侧。	56.0	95.1	b:bathHouseOpened|i:simpleKeys:1
+腐臭蛋	腐臭蛋·低语之根上方	Deepnest_East_07	s:Deepnest_East_07:Shiny Item (1)	从低语之根向上爬，搜竖井右上段。	61.71	140.25	b:hasWalljump|b:hasDoubleJump
+腐臭蛋	腐臭蛋·编织者巢穴	Deepnest_45_v02	s:Deepnest_45_v02:Shiny Item	进入巢穴后沿下层向左走。	11.34	3.25	b:hasLantern
+腐臭蛋	腐臭蛋·蓝湖	Crossroads_50	s:Crossroads_50:Shiny Item(Clone)	在湖面上方找发出嗡嗡声的虫囊，打破后捡蛋。	117.71	43.31	b:hasSuperDash|b:hasDoubleJump
+腐臭蛋	腐臭蛋·花园入口	Fungus3_34	s:Fungus3_34:Shiny Item(Clone)	在靠雾之峡谷一侧的左段找发出嗡嗡声的虫囊，打破后捡蛋。	48.61	18.38	b:hasDash
+腐臭蛋	腐臭蛋·矿区入口	Mines_01	s:Mines_01:Shiny Item(Clone)	在十字路矿洞入口下方找发出嗡嗡声的虫囊，打破后捡蛋。	28.15	35.29	i:quakeLevel:1
+腐臭蛋	腐臭蛋·水晶竖井	Mines_20	s:Mines_20:Shiny Item(Clone)	在激光爬虫出没的高处俯冲破地，找发出嗡嗡声的虫囊，打破后捡蛋。	30.87	149.33	i:quakeLevel:1
+腐臭蛋	腐臭蛋·深巢暗室	Deepnest_39	s:Deepnest_39:Shiny Item(Clone)	在低语之根右下方找发出嗡嗡声的虫囊，打破后捡蛋。	41.85	5.39	b:hasLantern
+腐臭蛋	腐臭蛋·野兽巢穴	Deepnest_Spider_Town	s:Deepnest_Spider_Town:Shiny Item(Clone)	趁首次被困时，在巢穴右侧找发出嗡嗡声的虫囊，打破后捡蛋。	112.28	80.45	b:hasLantern
+腐臭蛋	腐臭蛋·奥罗地下	Deepnest_East_14	s:Deepnest_East_14:Shiny Item(Clone)	在奥罗屋外下方的通道找发出嗡嗡声的虫囊，打破后捡蛋。	75.54	24.36	i:quakeLevel:1
+腐臭蛋	腐臭蛋·长椅附近	Waterways_02	s:Waterways_02:Shiny Item(Clone)	在主通道中段找发出嗡嗡声的虫囊，打破后捡蛋。	65.34	18.16	
+腐臭蛋	腐臭蛋·暗墙后	Waterways_04	s:Waterways_04:Shiny Item(Clone)	在幼虫所在通道左侧低处找发出嗡嗡声的虫囊，打破后捡蛋。	31.59	16.42	
+腐臭蛋	腐臭蛋·树林西面	Waterways_07	s:Waterways_07:Shiny Item(Clone)	在伊斯玛的树林西边找发出嗡嗡声的虫囊，打破后捡蛋。	61.83	30.4	

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- netstandard selects the SDK toolchain. The game supplies the entire runtime. -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Lantern</AssemblyName>
+    <RootNamespace>Wayfinder</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <!-- Match the shipped Unity/Mono library compiled directly by Roslyn. -->
+    <HighEntropyVA>false</HighEntropyVA>
+    <Deterministic>true</Deterministic>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>artifacts/$(Configuration)/</OutputPath>
+    <HK_MANAGED Condition="'$(HK_MANAGED)' == ''">$(HOME)/Library/Application Support/Steam/steamapps/common/Hollow Knight/hollow_knight.app/Contents/Resources/Data/Managed</HK_MANAGED>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src/*.cs" />
+    <EmbeddedResource Include="src/data/*.tsv" LogicalName="%(Filename)%(Extension)" />
+    <GameAssembly Include="mscorlib;netstandard;System;System.Core;Assembly-CSharp;Assembly-CSharp-firstpass" />
+    <GameAssembly Include="UnityEngine;UnityEngine.CoreModule;UnityEngine.IMGUIModule;UnityEngine.TextRenderingModule" />
+    <GameAssembly Include="UnityEngine.InputLegacyModule;UnityEngine.ImageConversionModule;UnityEngine.ScreenCaptureModule;UnityEngine.Physics2DModule" />
+    <GameAssembly Include="Unity.InputSystem;UnityEngine.UIModule;UnityEngine.UI;UnityEngine.AnimationModule;UnityEngine.TextCoreTextEngineModule;UnityEngine.SharedInternalsModule" />
+    <GameAssembly Include="Newtonsoft.Json;TeamCherry.SharedUtils;PlayMaker" />
+    <Reference Include="@(GameAssembly)">
+      <HintPath>$(HK_MANAGED)/%(Identity).dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('%(Reference.HintPath)')" Text="找不到 %(Reference.HintPath)。请用 HK_MANAGED 指定本机游戏的 Managed 目录。" />
+  </Target>
+</Project>

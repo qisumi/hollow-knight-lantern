@@ -1,0 +1,209 @@
+fromScene	exitName	needs	hint
+Abyss_01	left1	dungDefenderWallBroken	先从粪虫防御者一侧破墙
+Abyss_01	left2	hasSuperDash|hasAcidArmour	通常需水晶之心或伊斯玛的眼泪
+Abyss_01	right1	hasDash,hasWalljump|hasDoubleJump,hasWalljump	需爬墙及冲刺或二段跳
+Abyss_01	right2	hasSuperDash|hasAcidArmour	通常需水晶之心或伊斯玛的眼泪
+Abyss_02	right1	hasWalljump	需螳螂爪
+Abyss_04	bot1	hasKingsBrand|abyssGateOpened	需王之印记
+Abyss_04	right1	hasDoubleJump	需帝王之翼
+Abyss_04	top1	hasWalljump	需螳螂爪
+Abyss_05	door_dreamReturn	dreamNailUpgraded	用觉醒梦之钉敲击近卫遗骸
+Abyss_06_Core	bot1	gotQueenFragment,gotKingFragment|gotShadeCharm	需装备国王之魂，或已取得虚空之心
+Abyss_09	right1	abyssLighthouse,hasSuperDash	先点亮灯塔，再用水晶之心横渡
+Abyss_09	right3	hasShadowDash	需暗影披风
+Abyss_10	left2	hasShadowDash	需暗影披风
+Abyss_18	left1	hasSuperDash|hasDoubleJump	需水晶之心或帝王之翼
+Abyss_19	bot1	@Abyss_19:One Way Wall	先从下方绕路开启近道
+Cliffs_01	right1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Cliffs_04	right1	hasLantern	暗室，建议带光蝇灯笼
+Cliffs_05	left1	hasLantern	暗室，建议带光蝇灯笼
+Crossroads_03	bot1	!crossroadsInfected	感染后通道封闭
+Crossroads_03	top1	@Crossroads_03:Toll Gate Switch	先从上方开启机关
+Crossroads_04	door_Mender_House	menderDoorOpened|hasMenderKey	需修补匠的钥匙
+Crossroads_04	door_charmshop	hasDash|hasWalljump|hasDoubleJump	通常需要冲刺或爬墙
+Crossroads_04	right1	hasWalljump,hasDoubleJump|hasWalljump,hasSuperDash|crossroadsInfected	从十字路登蓝湖，需爬墙及二段跳或水晶之心
+Crossroads_06	right1	!crossroadsInfected	感染后通道封闭
+Crossroads_10	left1	!crossroadsInfected	感染后通道封闭
+Crossroads_11_alt	left1	fireballLevel	用复仇之魂击退挡路的巴德尔长者
+Crossroads_18	bot1	hasDash|hasDoubleJump	通常需要冲刺
+Crossroads_18	right2	hasDash|hasDoubleJump	通常需要冲刺
+Crossroads_19	top1	!crossroadsInfected	感染后通道封闭
+Crossroads_21	top1	hasSuperDash	需水晶之心
+Crossroads_33	left1	crossroadsMawlekWall	先从躁郁的毛里克一侧打破墙壁
+Crossroads_33	right1	shamanPillar|@Crossroads_06:Gate Switch	先从先祖山丘一侧打开机关
+Crossroads_35	bot1	hasAcidArmour	需伊斯玛的眼泪
+Crossroads_49	elev_entrance	cityLift1	先从泪城一侧开启升降机
+Deepnest_01	bot1	@Deepnest_01:One Way Wall|deepnestWall	先从深巢一侧破墙
+Deepnest_01b	right1	@Deepnest_01b:One Way Wall	先从深巢东侧破墙
+Deepnest_01b	top1	hasWalljump	需螳螂爪
+Deepnest_02	left1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_03	left1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_03	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_26	left1	deepnest26b_switch	先从废弃电车轨道另一侧开门
+Deepnest_34	left1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_34	right1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_34	top1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_39	door1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_39	left1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_39	right1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_39	top1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_41	left1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_41	right1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_42	bot1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_42	top1	hasLantern	暗室，建议带光蝇灯笼
+Deepnest_East_01	right1	@Deepnest_East_01:One Way Wall	先从蜂巢一侧破墙
+Deepnest_East_01	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_East_02	bot2	hasAcidArmour,quakeLevel	需荒芜俯冲及伊斯玛的眼泪
+Deepnest_East_02	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_East_03	left2	outskirtsWall	先从王国边缘下方破墙
+Deepnest_East_03	right1	hasAcidArmour	需伊斯玛的眼泪
+Deepnest_East_03	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_East_04	left1	hasAcidArmour	需伊斯玛的眼泪
+Deepnest_East_04	right2	hasDoubleJump	通常需帝王之翼
+Deepnest_East_06	bot1	@Deepnest_East_06:One Way Wall	先从下方破墙
+Deepnest_East_07	left1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_East_08	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Deepnest_East_10	left1	hasShadowDash	需暗影披风
+Deepnest_East_11	right1	hasDoubleJump	通常需帝王之翼
+Deepnest_East_14	door1	quakeLevel	需荒芜俯冲破地
+Deepnest_East_14	left1	quakeLevel	需荒芜俯冲破地
+Deepnest_East_16	bot1	quakeLevel	需荒芜俯冲破地
+Deepnest_East_18	right2	hasShadowDash	需暗影披风
+Deepnest_East_18	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Fungus1_02	left1	hasDash|hasWalljump|hasDoubleJump	通常需要冲刺或爬墙
+Fungus1_04	left1	hasDash|hasDoubleJump	通常需要冲刺
+Fungus1_09	left1	hasSuperDash|hasDoubleJump	需水晶之心或帝王之翼
+Fungus1_11	left1	hasDash|hasWalljump|hasDoubleJump	通常需要冲刺或爬墙
+Fungus1_15	door1	hasSuperDash|hasDoubleJump	需水晶之心或帝王之翼
+Fungus1_26	left1	hasAcidArmour	需伊斯玛的眼泪
+Fungus1_28	left1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Fungus1_30	top1	@Fungus1_22:Gate Switch	首次从右上出口绕行，再从上方打开铁门
+Fungus1_32	left1	hasDash|hasWalljump|hasDoubleJump	通常需冲刺才能抵达西侧
+Fungus1_35	left1	hasLantern	暗室，建议带光蝇灯笼
+Fungus1_35	right1	hasLantern	暗室，建议带光蝇灯笼
+Fungus1_36	left1	hasLantern	暗室，建议带光蝇灯笼
+Fungus2_01	right1	hasDash|hasWalljump|hasDoubleJump	通常需要冲刺或爬墙
+Fungus2_04	right1	@Fungus2_04:Mantis Lever|@Fungus2_04:Mantis Lever (1)	先从上方打开机关，或从右侧绕行
+Fungus2_04	top1	@Fungus2_04:Mantis Lever|@Fungus2_04:Mantis Lever (1)	先从上方打开机关，或从右侧绕行
+Fungus2_06	left2	hasAcidArmour	需伊斯玛的眼泪
+Fungus2_06	right1	hasDash|hasWalljump|hasDoubleJump	通常需要冲刺或爬墙
+Fungus2_06	top1	hasWalljump|hasDash|hasDoubleJump	通常需要冲刺
+Fungus2_10	right1	@Fungus2_10:One Way Wall	先从右上通道破墙
+Fungus2_11	left2	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Fungus2_13	top1	hasWalljump	需螳螂爪
+Fungus2_14	bot3	hasWalljump	需螳螂爪
+Fungus2_14	right1	hasWalljump|hasDoubleJump|hasAcidArmour	通常需要螳螂爪
+Fungus2_14	top1	hasWalljump	需螳螂爪
+Fungus2_15	left1	defeatedMantisLords	先击败螳螂领主
+Fungus2_15	right1	defeatedMantisLords,hasWalljump	先击败螳螂领主
+Fungus2_15	top3	hasWalljump	需螳螂爪
+Fungus2_17	right1	hasDash,hasWalljump|hasDoubleJump,hasWalljump	需爬墙及冲刺或二段跳
+Fungus2_18	bot1	hasWalljump	需螳螂爪
+Fungus2_18	right1	@Fungus2_18:Mantis Lever	先从螳螂村一侧扳动开关
+Fungus2_19	left1	hasWalljump	需螳螂爪
+Fungus2_19	top1	hasWalljump	需螳螂爪
+Fungus2_21	right1	hasWalljump,hasDash,hasCityKey|openedCityGate,quakeLevel	通常需螳螂爪、冲刺及城市纹章，关门后走上方通路
+Fungus2_23	right2	waterwaysGate	先从皇家水道一侧开门
+Fungus2_25	right1	defeatedMantisLords	先击败螳螂领主
+Fungus2_25	top1	hasWalljump	需螳螂爪
+Fungus2_29	bot1	hasDoubleJump	需帝王之翼
+Fungus2_33	right1	hasAcidArmour	需伊斯玛的眼泪
+Fungus3_02	right1	oneWayArchive	先从教师档案馆一侧开通近路
+Fungus3_03	left1	hasAcidArmour	需伊斯玛的眼泪
+Fungus3_03	right1	hasAcidArmour	需伊斯玛的眼泪
+Fungus3_13	left2	openedGardensStagStation	先从鹿角虫站一侧开通近路
+Fungus3_23	left1	hasShadowDash	需暗影披风
+Fungus3_23	right1	hasShadowDash	需暗影披风
+Fungus3_25	left1	hasShadowDash	需暗影披风
+Fungus3_25	right1	hasShadowDash	需暗影披风
+Fungus3_34	left1	hasDash|hasDoubleJump	通常需要冲刺
+Fungus3_34	right1	hasAcidArmour	需伊斯玛的眼泪
+Fungus3_34	top1	hasShadowDash	需暗影披风
+Fungus3_39	left1	@Fungus3_39:One Way Wall	先从王后花园一侧破墙
+Fungus3_44	bot1	hasShadowDash	需暗影披风
+Fungus3_44	door1	hasWalljump	需螳螂爪
+Fungus3_48	door1	hasShadowDash	先穿过暗影屏障并击败叛徒领主
+GG_Atrium	door1_blueRoom	blueRoomDoorUnlocked	需解锁蓝色房间
+GG_Waterways	door_dreamReturn	godseekerUnlocked,hasDreamNail|simpleKeys,hasDreamNail	用简单钥匙打开棺材，再用梦之钉
+Hive_01	right1	hasDoubleJump	通常需帝王之翼
+Hive_03_c	right2	@Hive_04:Hive Break Wall	先从蜂巢上层开通近路
+Mines_01	bot1	quakeLevel	需荒芜俯冲破地
+Mines_01	left1	quakeLevel,hasWalljump,hasDoubleJump|quakeLevel,hasWalljump,hasSuperDash	通常需爬墙，并解锁上方通路
+Mines_02	left1	hasLantern	需光蝇灯笼才能开启收费闸门
+Mines_02	top1	hasWalljump	需螳螂爪
+Mines_02	top2	hasWalljump	需螳螂爪
+Mines_03	top1	hasWalljump	需螳螂爪
+Mines_04	top1	@Mines_04:Mines Lever	先从上层拉动矿井机关
+Mines_05	top1	hasWalljump	需螳螂爪
+Mines_06	left1	hasSuperDash	需水晶之心
+Mines_07	right1	hasLantern	暗室，建议带光蝇灯笼
+Mines_11	top1	hasWalljump	需螳螂爪
+Mines_18	right1	@Mines_20:Mines Lever|@Mines_20:Mines Lever (1)	初次宜先登上竖井顶部，再向下开门
+Mines_18	top1	hasDoubleJump	需帝王之翼
+Mines_19	right1	@Mines_20:Mines Lever	初次宜从水晶竖井上层绕行，打开下层通道
+Mines_20	right1	hasDoubleJump	需帝王之翼
+Mines_28	door1	hasSuperDash|hasDoubleJump	需水晶之心或帝王之翼
+Mines_28	left1	hasLantern	暗室，建议带光蝇灯笼
+Mines_30	left1	hasSuperDash	需水晶之心
+Mines_30	right1	hasSuperDash	需水晶之心
+Mines_33	right1	hasLantern	需光蝇灯笼才能开启收费闸门
+Mines_37	bot1	hasDash|hasDoubleJump	通常需要冲刺
+Mines_37	top1	hasWalljump	需螳螂爪
+RestingGrounds_02	bot1	openedRestingGrounds02|@RestingGrounds_06:Gate Switch	先从蓝湖一侧开门
+RestingGrounds_05	bot1	quakeLevel	需荒芜俯冲破地
+RestingGrounds_05	right1	gladeDoorOpened	向先知交付二百精华
+Room_Bretta	door1	zoteDefeated	救出左特并完成勇士的试炼
+Room_shop	door1	hasAllNailArts	集齐三种骨钉技
+Room_temple	door1	openedBlackEggDoor|lurienDefeated,hegemolDefeated,monomonDefeated	先解除三位守梦者的封印
+Ruins1_01	left1	quakeLevel	城门关闭后需荒芜俯冲
+Ruins1_01	top1	@Ruins1_17:Ruins Lever	先从城市仓库一侧开门
+Ruins1_04	bot1	@Ruins1_04:One Way Wall	先从垃圾坑一侧破墙
+Ruins1_04	door1	hasWalljump	需螳螂爪
+Ruins1_05b	bot1	openedWaterwaysManhole|simpleKeys	用简单钥匙打开井盖
+Ruins1_05b	top1	@Ruins1_05b:Ruins Lever 1	先从上层开通近道
+Ruins1_05c	top1	@Ruins1_05c:Ruins Lever 3|hasDoubleJump	先开启升降机附近的机关
+Ruins1_05c	top2	@Ruins1_05c:Ruins Lever 2	先开启升降机附近的机关
+Ruins1_05c	top3	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Ruins1_09	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Ruins1_18	right1	@Ruins1_18:Ruins Lever	先从守望者之塔一侧开门
+Ruins1_23	right2	@Ruins1_23:Ruins Lever (1)	先从灵魂圣所上层绕到另一侧开门
+Ruins1_23	top1	hasDoubleJump	通常需帝王之翼
+Ruins1_27	right1	@Ruins1_27:Ruins Lever|hasDoubleJump,hasWalljump	先从东泪城开启喷泉旁的机关
+Ruins1_30	bot1	quakeLevel	需荒芜俯冲破地
+Ruins1_30	left2	quakeLevel	先击败灵魂大师，打通下层
+Ruins1_31	left2	openedMageDoor_v2	先从灵魂圣所另一侧解锁
+Ruins1_31	left3	hasWhiteKey|usedWhiteKey|openedMageDoor	需典雅的钥匙
+Ruins1_32	right1	quakeLevel	先击败灵魂大师，打通下层
+Ruins1_32	right2	quakeLevel	需荒芜俯冲破地
+Ruins2_01_b	top1	hasDoubleJump	需帝王之翼
+Ruins2_03b	top1	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Ruins2_03b	top2	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Ruins2_04	door_Ruin_Elevator	bathHouseOpened|simpleKeys	用简单钥匙进入欢乐之屋
+Ruins2_04	door_Ruin_House_03	city2_sewerDoor	先从皇家水道一侧开门
+Ruins2_07	top1	@Ruins2_11_b:Ruins Lever	先从爱之塔一侧打开机关
+Ruins2_10	right1	restingGroundsCryptWall	先从安息之地墓穴一侧破墙
+Ruins2_10b	left1	bathHouseWall	先从欢乐之屋一侧破墙
+Ruins2_10b	right1	@Deepnest_East_09:One Way Wall	先从斗兽场一侧破墙
+Ruins2_11_b	left1	hasLoveKey|openedLoveDoor	需爱之钥
+Town	door_bretta	brettaRescued	先在真菌荒地救出布蕾塔
+Town	door_jiji	jijiDoorUnlocked|simpleKeys	需简单钥匙
+Town	door_sly	slyRescued	先在十字路东南救出斯莱
+Town	door_station	openedTownBuilding	先从其他鹿角虫站返回小镇
+Town	left1	hasWalljump	需螳螂爪
+Town	right1	hasDoubleJump,hasSuperDash,hasWalljump|mineLiftOpened	需爬墙、二段跳与水晶之心，或已开通升降机
+Town	room_divine	divineInTown	需迪万仍在小镇
+Town	room_grimm	troupeInTown	需召来格林剧团，且剧团未离开
+Tutorial_01	top2	hasWalljump	需螳螂爪
+Waterways_01	top1	openedWaterwaysManhole	先从泪城开启井盖
+Waterways_05	bot2	quakeLevel	需荒芜俯冲破地
+Waterways_06	right1	hasSuperDash|hasAcidArmour	需水晶之心或伊斯玛的眼泪
+Waterways_07	right1	waterwaysAcidDrained|hasAcidArmour	先打开粪虫防御者战场旁的排水机关
+Waterways_07	right2	hasAcidArmour	需伊斯玛的眼泪
+Waterways_07	top1	@Waterways_07:One Way Wall	先从上方破墙
+Waterways_08	left2	hasWalljump|hasDoubleJump	需螳螂爪或帝王之翼
+Waterways_13	left2	hasAcidArmour	需伊斯玛的眼泪
+Waterways_14	bot1	hasSuperDash|hasAcidArmour	需水晶之心或伊斯玛的眼泪
+Waterways_14	bot2	hasSuperDash|hasAcidArmour	需水晶之心或伊斯玛的眼泪
+White_Palace_01	top1	whitePalaceOrb_1	先开启右侧机关
+White_Palace_03_hub	left1	whitePalaceOrb_2	先走左下方通路，开启左翼机关
+White_Palace_03_hub	top1	whitePalaceOrb_2,whitePalaceOrb_3	先开启左右两翼的机关

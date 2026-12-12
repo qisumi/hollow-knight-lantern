@@ -1,0 +1,32 @@
+# Local SDK, caches and generated release files
+/.tools/
+/artifacts/
+**/bin/
+**/obj/
+**/__pycache__/
+*.pyc
+*.dll
+*.pdb
+*.log
+*.tar.gz
+*.zip
+
+# Game installations, profile data and local restore copies
+*.app/
+Managed/
+本机备份/
+*.dat
+*.dat.*
+user*.json
+steam_appid.txt
+
+# Editor and OS files
+.DS_Store
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Private release inputs, never included in Git
+/.local/

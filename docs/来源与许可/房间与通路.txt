@@ -1,0 +1,20 @@
+空洞骑士中文收集导航 · 路网数据
+2026-12-12
+
+rooms.tsv 与 edges.tsv 参考并转换了 homothetyhk 及 RandomizerMod 贡献者整理的原版区域、出口和连接关系。
+https://github.com/homothetyhk/RandomizerMod/tree/cad3d5a7b73ed3ddf4af43795b20c23ced14bb4c/RandomizerMod/Resources/Data
+gates.tsv 和 turns.tsv 中部分通路根据同一修订的游戏逻辑资料校核。
+https://github.com/homothetyhk/RandomizerMod/tree/cad3d5a7b73ed3ddf4af43795b20c23ced14bb4c/RandomizerMod/Resources/Logic
+
+上游许可为 GNU Lesser General Public License 2.1。上述路网数据表按同一许可提供，可直接修改 TSV 源文件。许可全文见随附的 RandomizerMod-LICENSE.txt。使用本导航无需安装随机模组。
+
+本版改动包括中文地标命名、局部通行条件、不可穿过的房间分区、额外特殊场景与升降机连接，以及独立计算的示意图节点位置。出口定位使用本机 Steam macOS 1.5.12620 的场景坐标。示意图只表达房间连接和大致方向，房间间距未按实际距离绘制。门槛按常规流程估计，未穷举所有机关、临时事件、跳跃技巧或剧情变化。
+
+1.2 版舆图更新 · 2026-12-13
+rooms.tsv 增补了示意宽高与局部坐标范围。布局通过双向出口的相对位置、收集点分布和房间防重叠约束计算。图上长度不代表游戏内的真实距离。新增房形、路标和刻线由本地代码绘制。以下网页用作配色、信息密度和标记层次的视觉参考，安装包没有包含网页上的图像。
+Team Cherry · Cornifer's Map
+https://hollowknight.wiki/w/File:Cornifers_Map.png
+Team Cherry · 无标记圣巢地图
+https://hollowknight.wiki/w/File:Clean_map_updated.png
+PlayCraft · 圣巢地图局部与区域用色
+https://playcraft.space/gallery/hollow-knight/map-hallownest-zoomed-pan/

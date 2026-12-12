@@ -1,0 +1,51 @@
+场景	标记	关卡文件	状态机对象	AddEnabled	SaveEnabled	列入手札
+Abyss_18	RestBench	level342	3504	0	1111	是
+Abyss_22	RestBench	level346	1214	0	1111	是
+Crossroads_04	RestBench	level40	5036	0	1111	是
+Crossroads_30	RestBench	level62	1421	0	1111	是
+Crossroads_47	RestBench	level77	1091	0	1111	是
+Crossroads_ShamanTemple	BoneBench	level76	14092	0	1111	是
+Deepnest_14	RestBench	level283	5529	0	1111	是
+Deepnest_30	RestBench	level288	11091	0	1111	是
+Deepnest_East_06	RestBench	level310	9446	0	1111	是
+Deepnest_East_13	RestBench	level317	567	0	1111	是
+Deepnest_Spider_Town	RestBench Return	level304	12668	0	1111	是
+Fungus1_01b	RestBench	level129	3963	0	1111	是
+Fungus1_15	RestBench	level144	2854	0	1111	是
+Fungus1_16_alt	RestBench	level145	1754	0	1111	是
+Fungus1_24	RestBench	level152	6239	0	1111	是
+Fungus1_31	RestBench	level158	9278	0	1111	是
+Fungus1_37	RestBench	level163	964	0	1111	是
+Fungus2_02	RestBench	level166	1250	0	1111	是
+Fungus2_13	RestBench	level177	7518	0	1111	是
+Fungus2_26	RestBench	level189	2226	0	1111	是
+Fungus2_31	RestBench	level193	2698	0	1111	是
+Fungus3_40	RestBench	level220	5346	0	1111	是
+Fungus3_50	RestBench	level226	820	0	1111	是
+Fungus3_archive	RestBench	level227	2550	0	1111	是
+GG_Atrium	RestBench	level424	5658	0	1111	是
+GG_Atrium_Roof	RestBench (1)	level473	4832	0	1111	是
+GG_Spa	RestBench (1)	level463	1832	0	1111	否
+GG_Workshop	RestBench (1)	level470	12545	0	1111	是
+Hive_01	RestBench	level384	4184	0	1111	是
+Mines_18	RestBench	level260	2128	0	1111	是
+Mines_29	RestBench	level268	2956	0	1111	是
+RestingGrounds_09	RestBench	level244	1686	0	1111	是
+RestingGrounds_12	RestBench	level246	1366	0	1111	是
+Room_Colosseum_02	RestBench	level31	2228	0	1111	是
+Room_Final_Boss_Atrium	RestBench	level408	2255	0	1111	是
+Room_Slug_Shrine	RestBench	level36	405	0	1111	是
+Room_Tram	RestBench	level23	441	0	1111	否
+Room_Tram_RG	RestBench	level24	476	0	1111	否
+Room_nailmaster	RestBench	level13	729	0	1111	是
+Ruins1_02	RestBench	level89	4539	0	1111	是
+Ruins1_18	RestBench	level98	2957	0	1111	是
+Ruins1_29	RestBench	level107	1819	0	1111	是
+Ruins1_31	RestBench	level108	2921	0	1111	是
+Ruins2_08	RestBench	level120	1672	0	1111	是
+Ruins_Bathhouse	RestBench	level87	2222	0	1111	是
+Town	RestBench	level7	3934	0	1111	是
+Waterways_02	RestBench	level350	6759	0	1111	是
+White_Palace_01	WhiteBench	level365	9264	0	1111	是
+White_Palace_03_hub	WhiteBench	level367	7622	0	1111	是
+White_Palace_06	RestBench	level370	1813	0	1111	是

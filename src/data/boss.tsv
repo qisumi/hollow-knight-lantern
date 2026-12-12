@@ -1,0 +1,35 @@
+category	name	scene	rule	hint	x	y	prereq
+首领	格鲁兹之母	Crossroads_04	b:killedBigFly	十字路东南，唤醒堵住村庄入口的大飞虫。	94.56	25.74	
+首领	假骑士	Crossroads_10	b:killedFalseKnight	从十字路中央进大厅。即使之前中途离开，也要回来完成战斗。	38.66	28.07	
+首领	大黄蜂·守护者	Fungus1_04	b:hornet1Defeated	沿苍绿之径一路追到鹿角虫站上方的空地。	25.28	28.93	i:fireballLevel:1
+首领	躁郁的毛里克	Crossroads_09	b:killedMawlek	十字路西侧，用螳螂爪越过尖刺通道进入巢室。	61.3	5.02	b:hasWalljump
+首领	螳螂领主	Fungus2_15	b:killedMantisLord	从螳螂村中央下到最底部，在王座前发起挑战。	23.97	10.85	b:hasWalljump
+首领	灵魂大师	Ruins1_24	b:killedMageLord	登上灵魂圣所顶层，战斗后跟着下落至底层。	37	43	b:hasWalljump
+首领	粪虫防御者	Waterways_05	b:killedDungDefender	在皇家水道东侧找到布满粪球的通道。	76.05	13.28	b:hasWalljump
+首领	残破容器	Abyss_19	b:killedInfectedKnight	用水晶冲刺越过古老盆地的长刺道，走到左侧。	25.44	27.24	b:hasSuperDash
+首领	诺斯克	Deepnest_32	b:killedMimicSpider	从深巢温泉往左，敲开两层暗墙，跟着自己的倒影走。	96	6	b:hasSuperDash&b:hasLantern
+首领	乌姆	Fungus3_archive_02	b:killedMegaJellyfish	进入教师档案馆后向下，找到平台环绕的水池。	53.21	119.76	b:hasAcidArmour|b:hasShadowDash
+首领	大黄蜂·哨兵	Deepnest_East_Hornet	b:hornetOutskirtsDefeated	王国边缘东侧，越过飘雪的高台进入战场。	26.5	30	b:hasDoubleJump
+首领	守望者骑士	Ruins2_03	b:killedBlackKnight	爬上守望者尖塔。进入战场前，可打破上方暗墙放下吊灯。	48.21	77.87	b:hasDoubleJump
+首领	收藏家	Ruins2_11	b:killedJarCollector	在王后花园找到爱之钥，经王国边缘进入爱之塔，往上走。	54.5	96.12	b:hasLoveKey|b:openedLoveDoor
+首领	叛徒领主	Fungus3_23	b:killedTraitorLord	爬到王后花园西北部，用暗影披风穿过黑色屏障。	52.08	27.64	b:hasShadowDash
+首领	蜂巢骑士	Hive_05	b:killedHiveKnight	从王国边缘下层电车站附近打破蜂巢入口，走到巢穴深处。	69	28.5	b:hasDoubleJump
+战士之梦	戈布	Cliffs_02	b:killedGhostAladar	呼啸悬崖顶部，找刻着大头轮廓的墓。用梦之钉挑战，战后记得领取精华。	55.07	34.91	b:hasDreamNail&b:hasWalljump
+战士之梦	泽若	RestingGrounds_02	b:killedGhostXero	从水晶山峰深坑落下，往左找高台上的墓。用梦之钉挑战，战后记得领取精华。	98.03	13.59	b:hasDreamNail
+战士之梦	马尔穆	Fungus3_40	b:killedGhostMarmu	王后花园的鹿角虫站向左走。用梦之钉挑战，战后记得领取精华。	73.25	12.59	b:hasDreamNail&b:hasWalljump
+战士之梦	胡长老	Fungus2_32	b:killedGhostHu	真菌荒地东侧，前往泪城大桥的路口上方。用梦之钉挑战，战后记得领取精华。	52.29	3.26	b:hasDreamNail&b:hasWalljump
+战士之梦	加利安	Deepnest_40	b:killedGhostGalien	沿废弃电车轨道下方的洞穴，找到巨大的遗体。用梦之钉挑战，战后记得领取精华。	52.12	14.32	b:hasDreamNail&b:hasLantern
+战士之梦	无眼	Fungus1_35	b:killedGhostNoEyes	带上光蝇灯笼进入苍绿之径的石之庇护所。用梦之钉挑战，战后记得领取精华。	49.72	3.21	b:hasDreamNail&b:hasLantern
+战士之梦	马科斯	Deepnest_East_10	b:killedGhostMarkoth	王国边缘东南侧，用暗影披风进入黑色屏障后的房间。用梦之钉挑战，战后记得领取精华。	25.34	3.3	b:hasDreamNail&b:hasShadowDash
+守梦者	守望者卢瑞恩	Ruins2_Watcher_Room	b:lurienDefeated	击败守望者骑士，乘升降梯登上尖塔。对沉睡的守梦者使用梦之钉。	57.07	135.23	b:hasDreamNail&b:killedBlackKnight
+守梦者	教师莫诺蒙	Fungus3_archive_02	b:monomonDefeated	在教师档案馆击败乌姆，跟随奎若前往水槽。对沉睡的守梦者使用梦之钉。	54.63	77.85	b:hasDreamNail&b:defeatedMegaJelly
+守梦者	野兽赫拉	Deepnest_Spider_Town	b:hegemolDefeated	在遥远的村庄中央进入大屋，穿过野兽巢穴向上。对沉睡的守梦者使用梦之钉。	68.59	153.89	b:hasDreamNail&b:hasLantern
+试炼	勇士的试炼	Room_Colosseum_01	b:colosseumBronzeCompleted	在愚人斗兽场大厅找告示牌，首次交 100 吉欧后，从右侧进入。	28.03	7.33	b:colosseumBronzeOpened|b:hasWalljump&i:geo:100
+试炼	征服者的试炼	Room_Colosseum_01	b:colosseumSilverCompleted	在愚人斗兽场大厅找告示牌，首次交 450 吉欧后，从右侧进入。	32.19	7.33	b:colosseumSilverOpened|b:colosseumBronzeCompleted&i:geo:450
+试炼	愚人的试炼	Room_Colosseum_01	b:colosseumGoldCompleted	在愚人斗兽场大厅找告示牌，首次交 800 吉欧后，从右侧进入。	37.19	7.33	b:colosseumGoldOpened|b:colosseumSilverCompleted&i:geo:800
+剧团	剧团团长格林	Grimm_Main_Tent	b:killedGrimm	装备格林之子，按地图分两轮各取 3 团火焰，每轮回镇找格林。	92.01	8.3	i:grimmChildLevel:2&i:flamesCollected:3
+剧团	完成仪式或放逐剧团	Grimm_Main_Tent	b:killedNightmareGrimm|b:destroyedNightmareLantern	两条路线选一。完成仪式需对沉睡的格林用梦之钉。放逐需先找布鲁姆，再去呼啸悬崖毁掉灯笼。	173.06	9.61	b:killedGrimm&b:hasDreamNail
+万神殿	大师万神殿	GG_Atrium	b:bossDoorStateTier1.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 1 座万神殿。门若未开，检查门上缺少的首领头像。	98.27	36.83	b:hasGodfinder&b:hasDreamNail
+万神殿	艺术家万神殿	GG_Atrium	b:bossDoorStateTier2.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 2 座万神殿。门若未开，检查门上缺少的首领头像。	109.52	36.83	b:hasGodfinder&b:hasDreamNail
+万神殿	贤者万神殿	GG_Atrium	b:bossDoorStateTier3.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 3 座万神殿。门若未开，检查门上缺少的首领头像。	121.27	36.83	b:hasGodfinder&b:hasDreamNail
+万神殿	骑士万神殿	GG_Atrium	b:bossDoorStateTier4.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 4 座万神殿。先完成前三座。	148.45	36.83	b:hasGodfinder&b:hasDreamNail&b:bossDoorStateTier1.completed&b:bossDoorStateTier2.completed&b:bossDoorStateTier3.completed

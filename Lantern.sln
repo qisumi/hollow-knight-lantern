@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lantern", "Lantern.csproj", "{5273D70D-149A-46B1-BF36-2962B5293589}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{1F63326C-1D4A-4A12-900D-B6A30A96311D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Routing", "tests\routing\Routing.csproj", "{9FFBC717-031D-4F8E-BF4F-9B77498BB297}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5273D70D-149A-46B1-BF36-2962B5293589}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5273D70D-149A-46B1-BF36-2962B5293589}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5273D70D-149A-46B1-BF36-2962B5293589}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5273D70D-149A-46B1-BF36-2962B5293589}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9FFBC717-031D-4F8E-BF4F-9B77498BB297}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FFBC717-031D-4F8E-BF4F-9B77498BB297}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FFBC717-031D-4F8E-BF4F-9B77498BB297}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FFBC717-031D-4F8E-BF4F-9B77498BB297}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9FFBC717-031D-4F8E-BF4F-9B77498BB297} = {1F63326C-1D4A-4A12-900D-B6A30A96311D}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,106 @@
+category	name	scene	rule	hint	x	y	prereq	weight
+护符	采集虫群	Room_shop	b:gotCharm_1	斯莱处购买，需 300 吉欧。	17.49	6.41	b:slyRescued&i:geo:300	1
+护符	任性的指南针	Room_mapper	b:gotCharm_2	伊塞尔达处购买，需 220 吉欧。	19.84	7.25	b:openedMapperShop&i:geo:220	1
+护符	幼虫之歌	Crossroads_38	b:gotCharm_3	救出 10 只幼虫后，回幼虫爷爷身边拾取奖励。	38.34	13.88	i:grubsCollected:10	1
+护符	坚硬外壳	Room_shop	b:gotCharm_4	斯莱处购买，需 200 吉欧。	17.49	6.41	b:slyRescued&i:geo:200	1
+护符	巴德尔之壳	Fungus1_28	b:gotCharm_5	从苍绿之径北侧上来，跳进宝箱，打败两只巴德尔长者。	126.98	2.11	i:fireballLevel:1	1
+护符	亡者之怒	Tutorial_01	b:gotCharm_6	从德特茅斯往左回到山道，下劈尖刺，沿底层向右找宝箱。	179.44	16.97		1
+护符	快速凝聚	Room_Charm_Shop	b:gotCharm_7	萨鲁巴处购买，需 800 吉欧。	19.33	7.93	b:hasDash&i:geo:800	1
+护符	生命血之心	Room_Charm_Shop	b:gotCharm_8	萨鲁巴处购买，需 250 吉欧。	19.33	7.93	b:hasDash&i:geo:250	1
+护符	生命血核心	Abyss_08	b:gotCharm_9	深渊左壁蓝门需 14 格蓝血，戴乔尼时需 15 格。先拿下层神秘蛋，取护符后门会永久关闭。	78.61	24.1	b:hasKingsBrand&i:healthBlue:14&!b:equippedCharm_27|b:hasKingsBrand&i:healthBlue:15|b:blueVineDoor	1
+护符	防御者纹章	Waterways_05	b:gotCharm_10	皇家水道东侧，击败粪虫防御者后捡起掉落物。	80.92	6.4	b:hasWalljump	1
+护符	吸虫之巢	Waterways_12	b:gotCharm_11	在水道西南部砸开地面，击败吸虫之母后捡取。	12.55	30.2	i:quakeLevel:1	1
+护符	苦痛荆棘	Fungus1_14	b:gotCharm_12	穿过会伸出带刺藤蔓的通道，沿右侧石台连续冲刺。	85.01	12.11	b:hasDash	1
+护符	骄傲印记	Fungus2_31	b:gotCharm_13	击败螳螂领主后从战场右上角进门，打开宝箱。	39.36	18.27	b:defeatedMantisLords	1
+护符	稳定之体	Room_Charm_Shop	b:gotCharm_14	萨鲁巴处购买，需 120 吉欧。	19.33	7.93	b:hasDash&i:geo:120	1
+护符	沉重之击	Room_shop	b:gotCharm_15	斯莱处购买，需 350 吉欧。先把店主的钥匙交给斯莱。	17.49	6.41	b:slyRescued&b:gaveSlykey&i:geo:350	1
+护符	锋利之影	Deepnest_44	b:gotCharm_16	从深巢温泉往东南走，暗影冲刺穿过黑色屏障。	60.92	5.35	b:hasShadowDash	1
+护符	蘑菇孢子	Fungus2_20	b:gotCharm_17	在真菌荒地靠王后花园的一侧，沿酸池上方的墙攀爬。	48.18	7.93	b:hasWalljump	1
+护符	修长之钉	Room_Charm_Shop	b:gotCharm_18	萨鲁巴处购买，需 300 吉欧。	19.33	7.93	b:hasDash&i:geo:300	1
+护符	萨满之石	Room_Charm_Shop	b:gotCharm_19	萨鲁巴处购买，需 220 吉欧。	19.33	7.93	b:hasDash&i:geo:220	1
+护符	灵魂捕手	Crossroads_ShamanTemple	b:gotCharm_20	在先祖山丘学会复仇之魂后绕回上层，击败堵路的巴德尔长者。	37.81	20.32	i:fireballLevel:1	1
+护符	噬魂者	RestingGrounds_10	b:gotCharm_21	砸开安息之地下方的石棺，沿墓穴向右，在尽头上方找暗室。	216.01	18.13	i:quakeLevel:1	1
+护符	发光子宫	Crossroads_22	b:gotCharm_22	从假骑士附近的裂墙进入，水晶冲刺过刺道，再清理小阿斯匹德。	93.83	20.24	b:hasSuperDash	1
+护符	易碎心脏	Fungus2_26	b:gotCharm_23	食腿者处购买，需 350 吉欧。初次另付 86 吉欧，戴防御者纹章可打折。坚固版也算。	45.68	6.03	b:hasDash&b:paidLegEater&b:equippedCharm_10&i:geo:280|b:hasDash&b:paidLegEater&i:geo:350|b:hasDash&b:equippedCharm_10&i:geo:366|b:hasDash&i:geo:436	1
+护符	易碎贪婪	Fungus2_26	b:gotCharm_24	食腿者处购买，需 250 吉欧。初次另付 86 吉欧，戴防御者纹章可打折。坚固版也算。	45.68	6.03	b:hasDash&b:paidLegEater&b:equippedCharm_10&i:geo:200|b:hasDash&b:paidLegEater&i:geo:250|b:hasDash&b:equippedCharm_10&i:geo:286|b:hasDash&i:geo:336	1
+护符	易碎力量	Fungus2_26	b:gotCharm_25	食腿者处购买，需 600 吉欧。初次另付 86 吉欧，戴防御者纹章可打折。坚固版也算。	45.68	6.03	b:hasDash&b:paidLegEater&b:equippedCharm_10&i:geo:480|b:hasDash&b:paidLegEater&i:geo:600|b:hasDash&b:equippedCharm_10&i:geo:566|b:hasDash&i:geo:686	1
+护符	骨钉大师的荣耀	Room_Sly_Storeroom	b:gotCharm_26	学齐三种骨钉技艺后进入斯莱商店，从柜台后的洞口下楼。	75.77	4.09	b:slyRescued&b:hasDashSlash&b:hasUpwardSlash&b:hasCyclone	1
+护符	乔尼的祝福	Cliffs_05	b:gotCharm_27	从呼啸悬崖进入蓝蝴蝶聚集的洞穴，沿蓝光走到尽头。	68.2	6.46	b:hasWalljump	1
+护符	乌恩之形	Fungus1_Slug	b:gotCharm_28	带伊思玛的眼泪游过乌恩之湖，进入左侧洞穴，等乌恩出现。	26.4	16.59	b:hasAcidArmour	1
+护符	蜂巢之血	Hive_05	b:gotCharm_29	击败蜂巢骑士，从战场右侧下去，沿底层折返。	37.8	12.97	b:hasDoubleJump	1
+护符	舞梦者	RestingGrounds_07	b:gotCharm_30	收集 500 精华后找先知交谈。	22.87	9.55	i:dreamOrbs:500	1
+护符	冲刺大师	Fungus2_23	b:gotCharm_31	从螳螂村外的长椅向下走，在底部的雕像脚下拾取。	54.09	3.95	b:hasDash	1
+护符	快速劈砍	Deepnest_East_14b	b:gotCharm_32	到奥罗住处右侧砸开地面，在下方隧道找通往巨大铁砧的上行路。	61.07	47.55	i:quakeLevel:1	1
+护符	法术扭曲者	Ruins1_30	b:gotCharm_33	灵魂大师战场入口前，从上方天花板缺口进入隐藏房间。	71.56	50.26	b:hasWalljump	1
+护符	深度凝聚	Mines_36	b:gotCharm_34	打破水晶山峰西侧的墙，连续水晶冲刺穿过激光通道。	23.86	9.27	b:hasSuperDash	1
+护符	蜕变挽歌	Crossroads_38	b:gotCharm_35	救齐 46 只幼虫，再回幼虫爷爷身边领最后一份奖励。	38.34	13.88	i:grubsCollected:46	1
+护符	国王之魂／虚空之心	White_Palace_09	i:royalCharmState:3	王后花园的白色夫人和白色宫殿王座各给一半。两半合成后计入，转为虚空之心仍算。	60.78	97.28	b:gotQueenFragment&b:dreamNailUpgraded	1
+护符	飞毛腿	Room_shop	b:gotCharm_37	斯莱处购买，需 400 吉欧。先把店主的钥匙交给斯莱。	17.49	6.41	b:slyRescued&b:gaveSlykey&i:geo:400	1
+护符	梦之盾	RestingGrounds_17	b:gotCharm_38	先知小屋下方的竖井，贴着左壁寻找入口。	15.78	7.51	b:hasDreamNail	1
+护符	编织者之歌	Deepnest_45_v02	b:gotCharm_39	打破深巢西部隐藏墙进入编织者巢穴，往右上方爬。	87.4	29.71	b:hasLantern&b:hasWalljump	1
+护符	格林之子／无忧旋律	Grimm_Main_Tent	b:gotCharm_40	点亮呼啸悬崖的灯笼后回镇找格林。若已放逐剧团，去长椅旁找尼姆。	92.01	8.3	b:troupeInTown|b:nymmInTown	1
+能力	蛾翼披风	Fungus1_04	b:hasDash	击败苍绿之径的大黄蜂后，在战场左侧检查遗体。	23.22	27.23	i:fireballLevel:1	2
+能力	螳螂爪	Fungus2_14	b:hasWalljump	进入螳螂村，扳开关后绕到左侧，在架子上取下爪子。	18.4	20.29	b:hasDash	2
+能力	水晶之心	Mines_31	b:hasSuperDash	沿矿道向右越过传送带与激光，在尽头检查采矿机。	243.63	9.29	b:hasWalljump&b:hasLantern|b:hasWalljump&i:quakeLevel:1	2
+能力	帝王之翼	Abyss_21	b:hasDoubleJump	穿过古老盆地底层刺道，击败残破容器后继续向左。	66.31	232.8	b:hasSuperDash	2
+能力	伊思玛的眼泪	Waterways_13	b:hasAcidArmour	在粪虫防御者身后开闸，往右下方走，水晶冲刺进入树林。	94.01	17.88	b:hasSuperDash&b:defeatedDungDefender	2
+能力	王之印记	Room_Wyrm	b:hasKingsBrand	在王国边缘第二次击败大黄蜂，从下方进入遗弃外壳。	15.59	7.92	b:hasDoubleJump	2
+能力	暗影披风	Abyss_10	b:hasShadowDash	深渊底部向右，先爬上灯塔开灯，飞过黑海，再跳进雕像的碗里。	102.13	17.07	b:hasKingsBrand&b:hasSuperDash	2
+梦之钉	梦之钉	RestingGrounds_04	b:hasDreamNail	调查三位守梦者的纪念碑，跟随飞蛾完成梦境。	55.96	5.97	b:hasWalljump	1
+梦之钉	觉醒的梦之钉	RestingGrounds_07	b:dreamNailUpgraded	积攒 1800 精华，回先知小屋交谈。	22.87	9.55	i:dreamOrbs:1800	1
+梦之钉	先知的遗言	RestingGrounds_07	b:mothDeparted	积攒 2400 精华，再与先知交谈至她离开。	22.87	9.55	i:dreamOrbs:2400	1
+法术	复仇之魂	Crossroads_ShamanTemple	i:fireballLevel:1	假骑士战场向左，进入先祖山丘，与蜗牛萨满交谈。	23.95	8.93		1
+法术	暗影之魂	Ruins1_31b	i:fireballLevel:2	用典雅的钥匙打开灵魂圣所的门，击败灵魂战士后向上检查装置。	34.75	57.23	b:hasWhiteKey|b:usedWhiteKey	1
+法术	荒芜俯冲	Ruins1_24	i:quakeLevel:1	击败灵魂大师，进入下层完成第二阶段，再拾取法术。	24.55	13.54	b:hasWalljump	1
+法术	黑暗降临	Mines_35	i:quakeLevel:2	用荒芜俯冲进入结晶山丘，打碎封住蜗牛萨满的水晶。	59.62	51.46	i:quakeLevel:1&b:hasSuperDash&b:hasLantern	1
+法术	嚎叫幽灵	Room_Fungus_Shaman	i:screamLevel:1	雾之峡谷西边的长满植物的山丘，清理飞虫后拾取法术。	132.99	11.83	b:hasWalljump	1
+法术	深渊尖啸	Abyss_12	i:screamLevel:2	在深渊底部往左走，站上有面孔的台座并施放嚎叫幽灵。	47.48	9.24	b:hasKingsBrand&i:screamLevel:1	1
+骨钉技艺	旋风劈砍	Room_nailmaster	b:hasCyclone	走到呼啸悬崖上方的小屋，向马托学习。	68.33	5.88	b:hasWalljump	1
+骨钉技艺	强力劈砍	Room_nailmaster_02	b:hasDashSlash	苍绿之径西南，穿过长刺道到画室，向席奥学习。	33.83	5.89	b:hasSuperDash	1
+骨钉技艺	冲刺劈砍	Room_nailmaster_03	b:hasUpwardSlash	去王国边缘东南角的小屋，交给奥罗 800 吉欧。	30.71	5.86	b:hasWalljump&i:geo:800	1
+骨钉	锋利骨钉	Room_nailsmith	i:nailSmithUpgrades:1	泪水之城西南角的骨钉匠，需 250 吉欧。	17.68	6.06	b:hasWalljump&i:geo:250	1
+骨钉	开槽骨钉	Room_nailsmith	i:nailSmithUpgrades:2	泪水之城西南角的骨钉匠，需 800 吉欧和 1 块苍白矿石。	17.68	6.06	b:hasWalljump&i:geo:800&i:ore:1&i:nailSmithUpgrades:1	1
+骨钉	螺纹骨钉	Room_nailsmith	i:nailSmithUpgrades:3	泪水之城西南角的骨钉匠，需 2000 吉欧和 2 块苍白矿石。	17.68	6.06	b:hasWalljump&i:geo:2000&i:ore:2&i:nailSmithUpgrades:2	1
+骨钉	纯粹骨钉	Room_nailsmith	i:nailSmithUpgrades:4	泪水之城西南角的骨钉匠，需 4000 吉欧和 3 块苍白矿石。	17.68	6.06	b:hasWalljump&i:geo:4000&i:ore:3&i:nailSmithUpgrades:3	1
+重要物品	神明调谐器	GG_Waterways	b:hasGodfinder	皇家水道西边的垃圾坑，用简单钥匙打开棺材，在旁边拾取调谐器。	45.77	15.1	b:godseekerUnlocked|i:simpleKeys:1&i:quakeLevel:1	1
+首领	格鲁兹之母	Crossroads_04	b:killedBigFly	十字路东南，唤醒堵住村庄入口的大飞虫。	94.56	25.74		1
+首领	假骑士	Crossroads_10	b:killedFalseKnight	从十字路中央进大厅。即使之前中途离开，也要回来完成战斗。	38.66	28.07		1
+首领	大黄蜂·守护者	Fungus1_04	b:hornet1Defeated	沿苍绿之径一路追到鹿角虫站上方的空地。	25.28	28.93	i:fireballLevel:1	1
+首领	躁郁的毛里克	Crossroads_09	b:killedMawlek	十字路西侧，用螳螂爪越过尖刺通道进入巢室。	61.3	5.02	b:hasWalljump	1
+首领	螳螂领主	Fungus2_15	b:killedMantisLord	从螳螂村中央下到最底部，在王座前发起挑战。	23.97	10.85	b:hasWalljump	1
+首领	灵魂大师	Ruins1_24	b:killedMageLord	登上灵魂圣所顶层，战斗后跟着下落至底层。	37	43	b:hasWalljump	1
+首领	粪虫防御者	Waterways_05	b:killedDungDefender	在皇家水道东侧找到布满粪球的通道。	76.05	13.28	b:hasWalljump	1
+首领	残破容器	Abyss_19	b:killedInfectedKnight	用水晶冲刺越过古老盆地的长刺道，走到左侧。	25.44	27.24	b:hasSuperDash	1
+首领	诺斯克	Deepnest_32	b:killedMimicSpider	从深巢温泉往左，敲开两层暗墙，跟着自己的倒影走。	96	6	b:hasSuperDash&b:hasLantern	1
+首领	乌姆	Fungus3_archive_02	b:killedMegaJellyfish	进入教师档案馆后向下，找到平台环绕的水池。	53.21	119.76	b:hasAcidArmour|b:hasShadowDash	1
+首领	大黄蜂·哨兵	Deepnest_East_Hornet	b:hornetOutskirtsDefeated	王国边缘东侧，越过飘雪的高台进入战场。	26.5	30	b:hasDoubleJump	1
+首领	守望者骑士	Ruins2_03	b:killedBlackKnight	爬上守望者尖塔。进入战场前，可打破上方暗墙放下吊灯。	48.21	77.87	b:hasDoubleJump	1
+首领	收藏家	Ruins2_11	b:killedJarCollector	在王后花园找到爱之钥，经王国边缘进入爱之塔，往上走。	54.5	96.12	b:hasLoveKey|b:openedLoveDoor	1
+首领	叛徒领主	Fungus3_23	b:killedTraitorLord	爬到王后花园西北部，用暗影披风穿过黑色屏障。	52.08	27.64	b:hasShadowDash	1
+首领	蜂巢骑士	Hive_05	b:killedHiveKnight	从王国边缘下层电车站附近打破蜂巢入口，走到巢穴深处。	69	28.5	b:hasDoubleJump	1
+战士之梦	戈布	Cliffs_02	b:killedGhostAladar	呼啸悬崖顶部，找刻着大头轮廓的墓。用梦之钉挑战，战后记得领取精华。	55.07	34.91	b:hasDreamNail&b:hasWalljump	1
+战士之梦	泽若	RestingGrounds_02	b:killedGhostXero	从水晶山峰深坑落下，往左找高台上的墓。用梦之钉挑战，战后记得领取精华。	98.03	13.59	b:hasDreamNail	1
+战士之梦	马尔穆	Fungus3_40	b:killedGhostMarmu	王后花园的鹿角虫站向左走。用梦之钉挑战，战后记得领取精华。	73.25	12.59	b:hasDreamNail&b:hasWalljump	1
+战士之梦	胡长老	Fungus2_32	b:killedGhostHu	真菌荒地东侧，前往泪城大桥的路口上方。用梦之钉挑战，战后记得领取精华。	52.29	3.26	b:hasDreamNail&b:hasWalljump	1
+战士之梦	加利安	Deepnest_40	b:killedGhostGalien	沿废弃电车轨道下方的洞穴，找到巨大的遗体。用梦之钉挑战，战后记得领取精华。	52.12	14.32	b:hasDreamNail&b:hasLantern	1
+战士之梦	无眼	Fungus1_35	b:killedGhostNoEyes	带上光蝇灯笼进入苍绿之径的石之庇护所。用梦之钉挑战，战后记得领取精华。	49.72	3.21	b:hasDreamNail&b:hasLantern	1
+战士之梦	马科斯	Deepnest_East_10	b:killedGhostMarkoth	王国边缘东南侧，用暗影披风进入黑色屏障后的房间。用梦之钉挑战，战后记得领取精华。	25.34	3.3	b:hasDreamNail&b:hasShadowDash	1
+守梦者	守望者卢瑞恩	Ruins2_Watcher_Room	b:lurienDefeated	击败守望者骑士，乘升降梯登上尖塔。对沉睡的守梦者使用梦之钉。	57.07	135.23	b:hasDreamNail&b:killedBlackKnight	1
+守梦者	教师莫诺蒙	Fungus3_archive_02	b:monomonDefeated	在教师档案馆击败乌姆，跟随奎若前往水槽。对沉睡的守梦者使用梦之钉。	54.63	77.85	b:hasDreamNail&b:defeatedMegaJelly	1
+守梦者	野兽赫拉	Deepnest_Spider_Town	b:hegemolDefeated	在遥远的村庄中央进入大屋，穿过野兽巢穴向上。对沉睡的守梦者使用梦之钉。	68.59	153.89	b:hasDreamNail&b:hasLantern	1
+试炼	勇士的试炼	Room_Colosseum_01	b:colosseumBronzeCompleted	在愚人斗兽场大厅找告示牌，首次交 100 吉欧后，从右侧进入。	28.03	7.33	b:colosseumBronzeOpened|b:hasWalljump&i:geo:100	1
+试炼	征服者的试炼	Room_Colosseum_01	b:colosseumSilverCompleted	在愚人斗兽场大厅找告示牌，首次交 450 吉欧后，从右侧进入。	32.19	7.33	b:colosseumSilverOpened|b:colosseumBronzeCompleted&i:geo:450	1
+试炼	愚人的试炼	Room_Colosseum_01	b:colosseumGoldCompleted	在愚人斗兽场大厅找告示牌，首次交 800 吉欧后，从右侧进入。	37.19	7.33	b:colosseumGoldOpened|b:colosseumSilverCompleted&i:geo:800	1
+剧团	剧团团长格林	Grimm_Main_Tent	b:killedGrimm	装备格林之子，按地图分两轮各取 3 团火焰，每轮回镇找格林。	92.01	8.3	i:grimmChildLevel:2&i:flamesCollected:3	1
+剧团	完成仪式或放逐剧团	Grimm_Main_Tent	b:killedNightmareGrimm|b:destroyedNightmareLantern	两条路线选一。完成仪式需对沉睡的格林用梦之钉。放逐需先找布鲁姆，再去呼啸悬崖毁掉灯笼。	173.06	9.61	b:killedGrimm&b:hasDreamNail	1
+万神殿	大师万神殿	GG_Atrium	b:bossDoorStateTier1.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 1 座万神殿。门若未开，检查门上缺少的首领头像。	98.27	36.83	b:hasGodfinder&b:hasDreamNail	1
+万神殿	艺术家万神殿	GG_Atrium	b:bossDoorStateTier2.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 2 座万神殿。门若未开，检查门上缺少的首领头像。	109.52	36.83	b:hasGodfinder&b:hasDreamNail	1
+万神殿	贤者万神殿	GG_Atrium	b:bossDoorStateTier3.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 3 座万神殿。门若未开，检查门上缺少的首领头像。	121.27	36.83	b:hasGodfinder&b:hasDreamNail	1
+万神殿	骑士万神殿	GG_Atrium	b:bossDoorStateTier4.completed	在垃圾坑对寻神者使用梦之钉，进神居后挑战第 4 座万神殿。先完成前三座。	148.45	36.83	b:hasGodfinder&b:hasDreamNail&b:bossDoorStateTier1.completed&b:bossDoorStateTier2.completed&b:bossDoorStateTier3.completed	1
+整组面具	面具碎片 × 4		i:maxHealthBase:6	每 4 块面具碎片合成一格生命，贡献 1%。请在面具碎片清单中挑选目标。				1
+整组面具	面具碎片 × 8		i:maxHealthBase:7	每 4 块面具碎片合成一格生命，贡献 1%。请在面具碎片清单中挑选目标。				1
+整组面具	面具碎片 × 12		i:maxHealthBase:8	每 4 块面具碎片合成一格生命，贡献 1%。请在面具碎片清单中挑选目标。				1
+整组面具	面具碎片 × 16		i:maxHealthBase:9	每 4 块面具碎片合成一格生命，贡献 1%。请在面具碎片清单中挑选目标。				1
+整组容器	容器碎片 × 3		i:MPReserveMax:33	每 3 块容器碎片合成一个灵魂容器，贡献 1%。请在容器碎片清单中挑选目标。				1
+整组容器	容器碎片 × 6		i:MPReserveMax:66	每 3 块容器碎片合成一个灵魂容器，贡献 1%。请在容器碎片清单中挑选目标。				1
+整组容器	容器碎片 × 9		i:MPReserveMax:99	每 3 块容器碎片合成一个灵魂容器，贡献 1%。请在容器碎片清单中挑选目标。				1

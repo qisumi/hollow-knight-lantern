@@ -1,0 +1,208 @@
+category	name	scene	rule	hint	x	y	prereq
+吉欧矿	吉欧矿·国王山道 01	Tutorial_01	g:Tutorial_01:Geo Rock 4	在右侧出口的左下方，敲到矿堆完全碎裂。	108.02	54.7	
+吉欧矿	吉欧矿·国王山道 02	Tutorial_01	g:Tutorial_01:Geo Rock 2	在上侧出口的右下方，敲到矿堆完全碎裂。	59.53	45.58	
+吉欧矿	吉欧矿·国王山道 03	Tutorial_01	g:Tutorial_01:Geo Rock 5	在右侧出口的左下方，敲到矿堆完全碎裂。	164.51	35.71	
+吉欧矿	吉欧矿·国王山道 04	Tutorial_01	g:Tutorial_01:Geo Rock 3	在上侧出口的下方，敲到矿堆完全碎裂。	9.26	10.58	
+吉欧矿	吉欧矿·国王山道 05	Tutorial_01	g:Tutorial_01:Geo Rock 1	在右侧出口的左下方，敲到矿堆完全碎裂。	162.75	5.67	
+吉欧矿	吉欧矿·长满植物的山丘 01	Room_Fungus_Shaman	g:Room_Fungus_Shaman:Geo Rock Green Path 02	在左侧出口的右上方，敲到矿堆完全碎裂。	126.85	29.64	
+吉欧矿	吉欧矿·井底 01	Crossroads_01	g:Crossroads_01:Geo Rock 2	在上侧出口的下方，敲到矿堆完全碎裂。	46.83	1.57	
+吉欧矿	吉欧矿·遗忘十字路 01	Crossroads_05	g:Crossroads_05:Geo Rock 1	在左侧出口的右上方，敲到矿堆完全碎裂。	25.56	15.59	
+吉欧矿	吉欧矿·十字路竖井 01	Crossroads_07	g:Crossroads_07:Geo Rock 1	在左侧从上数第一个出口的右上方，敲到矿堆完全碎裂。	22.29	107.71	
+吉欧矿	吉欧矿·十字路竖井 02	Crossroads_07	g:Crossroads_07:Geo Rock 1 (2)	在左侧从上数第一个出口的右上方，敲到矿堆完全碎裂。	21.2	102.66	
+吉欧矿	吉欧矿·十字路竖井 03	Crossroads_07	g:Crossroads_07:Geo Rock 1 (1)	在左侧从上数第一个出口的右上方，敲到矿堆完全碎裂。	18.94	102.63	
+吉欧矿	吉欧矿·遗忘十字路 02	Crossroads_08	g:Crossroads_08:Geo Rock 1 (1)	在左侧从上数第一个出口的右上方，敲到矿堆完全碎裂。	9.07	38.7	
+吉欧矿	吉欧矿·遗忘十字路 03	Crossroads_08	g:Crossroads_08:Geo Rock 1 (2)	在左侧从上数第一个出口的右上方，敲到矿堆完全碎裂。	12.38	37.82	
+吉欧矿	吉欧矿·遗忘十字路 04	Crossroads_08	g:Crossroads_08:Geo Rock 1	在右侧从上数第一个出口的左上方，敲到矿堆完全碎裂。	38.52	33.62	
+吉欧矿	吉欧矿·遗忘十字路 05	Crossroads_08	g:Crossroads_08:Geo Rock 1 (3)	在左侧从上数第一个出口的右上方，敲到矿堆完全碎裂。	16.02	32.62	
+吉欧矿	吉欧矿·假骑士大厅 01	Crossroads_10	g:Crossroads_10:Geo Rock 1	在右侧出口的左上方，敲到矿堆完全碎裂。	64.68	59.54	
+吉欧矿	吉欧矿·遗忘十字路 06	Crossroads_12	g:Crossroads_12:Geo Rock 2	在右侧出口的左方，敲到矿堆完全碎裂。	41.12	14.68	
+吉欧矿	吉欧矿·遗忘十字路 07	Crossroads_13	g:Crossroads_13:Geo Rock 2	在左侧出口的右下方，敲到矿堆完全碎裂。	20.27	2.62	
+吉欧矿	吉欧矿·遗忘十字路 08	Crossroads_13	g:Crossroads_13:Geo Rock 1	在右侧出口的左下方，敲到矿堆完全碎裂。	69.69	2.55	
+吉欧矿	吉欧矿·遗忘十字路 09	Crossroads_16	g:Crossroads_16:Geo Rock 2	在下侧出口的上方，敲到矿堆完全碎裂。	56.97	14.58	
+吉欧矿	吉欧矿·遗忘十字路 10	Crossroads_18	g:Crossroads_18:Geo Rock 3	在右侧从上数第一个出口的下方，敲到矿堆完全碎裂。	35.99	23.3	
+吉欧矿	吉欧矿·遗忘十字路 11	Crossroads_18	g:Crossroads_18:Geo Rock 1	在右侧从上数第二个出口的左上方，敲到矿堆完全碎裂。	34.23	19.29	
+吉欧矿	吉欧矿·遗忘十字路 12	Crossroads_18	g:Crossroads_18:Geo Rock 2	在右侧从上数第二个出口的左上方，敲到矿堆完全碎裂。	32.09	18.62	
+吉欧矿	吉欧矿·遗忘十字路 13	Crossroads_19	g:Crossroads_19:Geo Rock 1	在上侧出口的右方，敲到矿堆完全碎裂。	39.59	39.64	
+吉欧矿	吉欧矿·遗忘十字路 14	Crossroads_21	g:Crossroads_21:Geo Rock 1	在上侧出口的右下方，敲到矿堆完全碎裂。	28.69	13.57	
+吉欧矿	吉欧矿·遗忘十字路 15	Crossroads_27	g:Crossroads_27:Geo Rock 1	在左侧从上数第一个出口的右方，敲到矿堆完全碎裂。	24.52	64.6	
+吉欧矿	吉欧矿·遗忘十字路 16	Crossroads_36	g:Crossroads_36:Geo Rock 1	在右侧从上数第一个出口的左上方，敲到矿堆完全碎裂。	53.34	52.59	
+吉欧矿	吉欧矿·遗忘十字路 17	Crossroads_37	g:Crossroads_37:Geo Rock 2	在右侧出口的左上方，敲到矿堆完全碎裂。	90.11	26.35	
+吉欧矿	吉欧矿·遗忘十字路 18	Crossroads_42	g:Crossroads_42:Geo Rock 1	在右侧出口的左上方，敲到矿堆完全碎裂。	101.06	18.93	
+吉欧矿	吉欧矿·遗忘十字路 19	Crossroads_42	g:Crossroads_42:Geo Rock 2	在左侧出口的右上方，敲到矿堆完全碎裂。	52.79	10.6	
+吉欧矿	吉欧矿·电车站 01	Crossroads_46	g:Crossroads_46:Geo Rock 1	在左侧出口的右下方，敲到矿堆完全碎裂。	19.32	3.45	
+吉欧矿	吉欧矿·先祖山丘 01	Crossroads_ShamanTemple	g:Crossroads_ShamanTemple:Geo Rock 2	在左侧出口的右上方，敲到矿堆完全碎裂。	28.22	59.67	
+吉欧矿	吉欧矿·先祖山丘 02	Crossroads_ShamanTemple	g:Crossroads_ShamanTemple:Geo Rock 2 (1)	在左侧出口的右上方，敲到矿堆完全碎裂。	25.85	59.64	
+吉欧矿	吉欧矿·先祖山丘 03	Crossroads_ShamanTemple	g:Crossroads_ShamanTemple:_Items/Geo Rock 2	在左侧出口的右上方，敲到矿堆完全碎裂。	34.41	45.61	
+吉欧矿	吉欧矿·先祖山丘 04	Crossroads_ShamanTemple	g:Crossroads_ShamanTemple:Geo Rock 1	在左侧出口的右上方，敲到矿堆完全碎裂。	29.29	45.52	
+吉欧矿	吉欧矿·遗忘十字路 20	Crossroads_52	g:Crossroads_52:Geo Rock 2	在左侧出口的右下方，敲到矿堆完全碎裂。	35.25	36.75	
+吉欧矿	吉欧矿·遗忘十字路 21	Crossroads_52	g:Crossroads_52:Geo Rock 1	在左侧出口的右下方，敲到矿堆完全碎裂。	36.24	32.61	
+吉欧矿	吉欧矿·欢乐之屋 01	Ruins_Elevator	g:Ruins_Elevator:Geo Rock City 1	在左侧从上数第二个出口的右上方，敲到矿堆完全碎裂。	23.6	52.38	b:bathHouseOpened|i:simpleKeys:1
+吉欧矿	吉欧矿·泪水之城 01	Ruins1_03	g:Ruins1_03:Geo Rock City 1	在上侧出口的右下方，敲到矿堆完全碎裂。	36.75	42.44	
+吉欧矿	吉欧矿·泪水之城 02	Ruins1_05b	g:Ruins1_05b:Geo Rock City 1 (1)	在上侧出口的左下方，敲到矿堆完全碎裂。	8.91	29.4	
+吉欧矿	吉欧矿·泪水之城 03	Ruins1_05c	g:Ruins1_05c:Geo Rock City 1	在下侧出口的上方，敲到矿堆完全碎裂。	34.15	69.41	
+吉欧矿	吉欧矿·灵魂圣所 01	Ruins1_32	g:Ruins1_32:Geo Rock City 1	在右侧从上数第一个出口的左上方，敲到矿堆完全碎裂。	32.28	96.44	i:quakeLevel:1
+吉欧矿	吉欧矿·泪水之城 04	Ruins2_01	g:Ruins2_01:Geo Rock City 1	在左侧出口的下方，敲到矿堆完全碎裂。	5.12	73.47	
+吉欧矿	吉欧矿·国王驿站 01	Ruins2_05	g:Ruins2_05:Geo Rock City 1	在左侧出口的右下方，敲到矿堆完全碎裂。	31.35	44.43	
+吉欧矿	吉欧矿·国王驿站 02	Ruins2_06	g:Ruins2_06:Geo Rock City 1	在右侧从上数第一个出口的左下方，敲到矿堆完全碎裂。	43.45	24.45	
+吉欧矿	吉欧矿·苍绿之径 01	Fungus1_01	g:Fungus1_01:Geo Rock Green Path 01	在左侧出口的右上方，敲到矿堆完全碎裂。	42.7	20.74	
+吉欧矿	吉欧矿·苍绿之径 02	Fungus1_01b	g:Fungus1_01b:Geo Rock Green Path 01	在左侧出口的上方，敲到矿堆完全碎裂。	4.62	22.16	
+吉欧矿	吉欧矿·苍绿之径 03	Fungus1_02	g:Fungus1_02:Geo Rock Green Path 01	在右侧从上数第一个出口的下方，敲到矿堆完全碎裂。	41.21	44.76	
+吉欧矿	吉欧矿·苍绿之径 04	Fungus1_02	g:Fungus1_02:Geo Rock Green Path 01 (1)	在右侧从上数第二个出口的左上方，敲到矿堆完全碎裂。	28.91	21.88	
+吉欧矿	吉欧矿·苍绿之径 05	Fungus1_03	g:Fungus1_03:Geo Rock Green Path 01 (1)	在右侧出口的左上方，敲到矿堆完全碎裂。	67.83	25.67	
+吉欧矿	吉欧矿·苍绿之径 06	Fungus1_03	g:Fungus1_03:Geo Rock Green Path 01 (2)	在右侧出口的左上方，敲到矿堆完全碎裂。	70.91	25.67	
+吉欧矿	吉欧矿·苍绿之径 07	Fungus1_03	g:Fungus1_03:Geo Rock Green Path 01	在下侧出口的右方，敲到矿堆完全碎裂。	62.23	2.85	
+吉欧矿	吉欧矿·大黄蜂的战场 01	Fungus1_04	g:Fungus1_04:Geo Rock Green Path 01	在左侧出口的右上方，敲到矿堆完全碎裂。	40.29	20.75	
+吉欧矿	吉欧矿·苍绿之径 08	Fungus1_05	g:Fungus1_05:Geo Rock 2	在上侧出口的左下方，敲到矿堆完全碎裂。	9.93	64.88	
+吉欧矿	吉欧矿·苍绿之径 09	Fungus1_07	g:Fungus1_07:Geo Rock Green Path 01	在左侧出口的上方，敲到矿堆完全碎裂。	2.64	34.95	
+吉欧矿	吉欧矿·苍绿之径 10	Fungus1_10	g:Fungus1_10:Geo Rock Green Path 01	在右侧出口的左上方，敲到矿堆完全碎裂。	136.33	22.08	
+吉欧矿	吉欧矿·苍绿之径 11	Fungus1_12	g:Fungus1_12:Geo Rock Green Path 02	在右侧出口的左上方，敲到矿堆完全碎裂。	24.23	57.72	
+吉欧矿	吉欧矿·苍绿之径 12	Fungus1_12	g:Fungus1_12:Geo Rock Green Path 01 (1)	在右侧出口的左下方，敲到矿堆完全碎裂。	16.86	21.8	
+吉欧矿	吉欧矿·苍绿之径 13	Fungus1_12	g:Fungus1_12:Geo Rock Green Path 01	在右侧出口的左下方，敲到矿堆完全碎裂。	19.24	19.84	
+吉欧矿	吉欧矿·苍绿之径 14	Fungus1_19	g:Fungus1_19:Geo Rock Green Path 01	在左侧出口的右下方，敲到矿堆完全碎裂。	9.55	7.82	
+吉欧矿	吉欧矿·苍绿之径 15	Fungus1_21	g:Fungus1_21:Geo Rock Green Path 02 (1)	在左侧出口的上方，敲到矿堆完全碎裂。	4.59	29.39	
+吉欧矿	吉欧矿·苍绿之径 16	Fungus1_21	g:Fungus1_21:Geo Rock Green Path 02 (2)	在左侧出口的上方，敲到矿堆完全碎裂。	2.89	24.89	
+吉欧矿	吉欧矿·苍绿之径 17	Fungus1_21	g:Fungus1_21:Geo Rock Green Path 02	在左侧出口的右上方，敲到矿堆完全碎裂。	12.13	24.76	
+吉欧矿	吉欧矿·苍绿之径 18	Fungus1_22	g:Fungus1_22:Geo Rock Green Path 01 (1)	在左侧出口的右下方，敲到矿堆完全碎裂。	13.21	56.7	
+吉欧矿	吉欧矿·苍绿之径 19	Fungus1_22	g:Fungus1_22:Geo Rock Green Path 01	在下侧出口的左方，敲到矿堆完全碎裂。	3.79	4.95	
+吉欧矿	吉欧矿·呼啸悬崖 01	Fungus1_28	g:Fungus1_28:Geo Rock 1 (2)	在左侧从上数第二个出口的右上方，敲到矿堆完全碎裂。	6.2	34.27	
+吉欧矿	吉欧矿·呼啸悬崖 02	Fungus1_28	g:Fungus1_28:Geo Rock 2	在左侧从上数第二个出口的右方，敲到矿堆完全碎裂。	40.24	22.13	
+吉欧矿	吉欧矿·苍绿之径 20	Fungus1_29	g:Fungus1_29:Geo Rock Green Path 01	在左侧出口的下方，敲到矿堆完全碎裂。	5.03	6.88	
+吉欧矿	吉欧矿·苍绿之径 21	Fungus1_31	g:Fungus1_31:Geo Rock 1 (1)	在右侧出口的左下方，敲到矿堆完全碎裂。	6.85	86.61	
+吉欧矿	吉欧矿·苍绿之径 22	Fungus1_31	g:Fungus1_31:Geo Rock 2 (1)	在右侧出口的左下方，敲到矿堆完全碎裂。	3.71	82.75	
+吉欧矿	吉欧矿·苍绿之径 23	Fungus1_31	g:Fungus1_31:Geo Rock Green Path 01	在下侧出口的左上方，敲到矿堆完全碎裂。	9.3	9.68	
+吉欧矿	吉欧矿·真菌荒地 01	Fungus2_04	g:Fungus2_04:Geo Rock Fung 01	在右侧从上数第二个出口的左上方，敲到矿堆完全碎裂。	29.71	63.18	
+吉欧矿	吉欧矿·真菌荒地 02	Fungus2_08	g:Fungus2_08:Geo Rock Fung 01	在左侧从上数第二个出口的上方，敲到矿堆完全碎裂。	3.68	32.79	
+吉欧矿	吉欧矿·真菌荒地 03	Fungus2_10	g:Fungus2_10:Geo Rock Fung 01	靠近右侧从上数第一个出口，敲到矿堆完全碎裂。	66.46	66.82	
+吉欧矿	吉欧矿·真菌荒地 04	Fungus2_11	g:Fungus2_11:Geo Rock Fung 01	在上侧出口的右下方，敲到矿堆完全碎裂。	26.57	61.95	
+吉欧矿	吉欧矿·真菌荒地 05	Fungus2_11	g:Fungus2_11:Geo Rock Fung 02	在上侧出口的右下方，敲到矿堆完全碎裂。	24.17	61.92	
+吉欧矿	吉欧矿·螳螂村 01	Fungus2_13	g:Fungus2_13:Geo Rock Fung 01	在左侧从上数第一个出口的下方，敲到矿堆完全碎裂。	5.87	44.84	
+吉欧矿	吉欧矿·螳螂村 02	Fungus2_13	g:Fungus2_13:Geo Rock Fung 02	在左侧从上数第一个出口的右下方，敲到矿堆完全碎裂。	7.85	44.75	
+吉欧矿	吉欧矿·螳螂村 03	Fungus2_13	g:Fungus2_13:Geo Rock Fung 01 (1)	在左侧从上数第一个出口的右下方，敲到矿堆完全碎裂。	21.31	35.79	
+吉欧矿	吉欧矿·螳螂村 04	Fungus2_14	g:Fungus2_14:Geo Rock 2 (3)	在上侧出口的左下方，敲到矿堆完全碎裂。	19.34	33.7	
+吉欧矿	吉欧矿·螳螂村 05	Fungus2_14	g:Fungus2_14:Geo Rock 2 (2)	在上侧出口的下方，敲到矿堆完全碎裂。	29.43	33.68	
+吉欧矿	吉欧矿·螳螂村 06	Fungus2_14	g:Fungus2_14:Geo Rock 2	在下侧出口的右上方，敲到矿堆完全碎裂。	83.04	31.61	
+吉欧矿	吉欧矿·螳螂村 07	Fungus2_14	g:Fungus2_14:Geo Rock 2 (1)	在上侧出口的右下方，敲到矿堆完全碎裂。	43.59	21.61	
+吉欧矿	吉欧矿·螳螂村 08	Fungus2_14	g:Fungus2_14:Geo Rock 1	在下侧出口的上方，敲到矿堆完全碎裂。	62.7	21.55	
+吉欧矿	吉欧矿·螳螂领主大厅 01	Fungus2_15	g:Fungus2_15:Geo Rock 1	在左侧出口的右上方，敲到矿堆完全碎裂。	25.65	50.58	
+吉欧矿	吉欧矿·螳螂领主大厅 02	Fungus2_15	g:Fungus2_15:Geo Rock 1 (1)	在左侧出口的上方，敲到矿堆完全碎裂。	2.09	36.48	
+吉欧矿	吉欧矿·真菌荒地 06	Fungus2_18	g:Fungus2_18:Geo Rock Fung 01 (1)	在上侧出口的右下方，敲到矿堆完全碎裂。	74.95	46.88	
+吉欧矿	吉欧矿·真菌荒地 07	Fungus2_18	g:Fungus2_18:Geo Rock Fung 01	在上侧出口的右下方，敲到矿堆完全碎裂。	92.43	34.89	
+吉欧矿	吉欧矿·真菌荒地 08	Fungus2_18	g:Fungus2_18:Geo Rock Fung 02 (2)	在上侧出口的右下方，敲到矿堆完全碎裂。	94.41	34.79	
+吉欧矿	吉欧矿·真菌荒地 09	Fungus2_18	g:Fungus2_18:Geo Rock Fung 02 (1)	在下侧出口的右方，敲到矿堆完全碎裂。	65.56	5.01	
+吉欧矿	吉欧矿·真菌荒地 10	Fungus2_21	g:Fungus2_21:Geo Rock 1	在右侧出口的左上方，敲到矿堆完全碎裂。	100.47	40.79	
+吉欧矿	吉欧矿·深邃巢穴 01	Fungus2_25	g:Fungus2_25:Geo Rock Deepnest	在上侧出口的右下方，敲到矿堆完全碎裂。	34.71	24.89	
+吉欧矿	吉欧矿·深邃巢穴 02	Fungus2_25	g:Fungus2_25:Geo Rock Deepnest (2)	在上侧出口的左下方，敲到矿堆完全碎裂。	4.29	24.84	
+吉欧矿	吉欧矿·深邃巢穴 03	Fungus2_25	g:Fungus2_25:Geo Rock Deepnest (1)	在上侧出口的右下方，敲到矿堆完全碎裂。	72.13	17.94	
+吉欧矿	吉欧矿·真菌核心 01	Fungus2_29	g:Fungus2_29:Geo Rock Fung 01	在右侧出口的左方，敲到矿堆完全碎裂。	61.63	36.89	
+吉欧矿	吉欧矿·真菌核心 02	Fungus2_30	g:Fungus2_30:Geo Rock Fung 01	在上侧出口的右下方，敲到矿堆完全碎裂。	46.09	102.0	
+吉欧矿	吉欧矿·真菌核心 03	Fungus2_30	g:Fungus2_30:Geo Rock Fung 01 (1)	在下侧出口的右上方，敲到矿堆完全碎裂。	54.81	47.0	
+吉欧矿	吉欧矿·雾之峡谷 01	Fungus3_03	g:Fungus3_03:Geo Rock Green Path 01	在右侧出口的上方，敲到矿堆完全碎裂。	94.67	16.87	
+吉欧矿	吉欧矿·王后花园 01	Fungus3_10	g:Fungus3_10:Geo Rock Green Path 01	在上侧出口的左下方，敲到矿堆完全碎裂。	30.41	34.8	
+吉欧矿	吉欧矿·雾之峡谷 02	Fungus3_26	g:Fungus3_26:Geo Rock Green Path 01	在右侧出口的下方，敲到矿堆完全碎裂。	27.99	58.88	
+吉欧矿	吉欧矿·王后花园 02	Fungus3_39	g:Fungus3_39:Geo Rock Green Path 01 (1)	在左侧出口的右下方，敲到矿堆完全碎裂。	34.74	31.02	
+吉欧矿	吉欧矿·王后花园 03	Fungus3_39	g:Fungus3_39:Geo Rock Green Path 01	在左侧出口的下方，敲到矿堆完全碎裂。	3.51	5.84	
+吉欧矿	吉欧矿·王后花园 04	Fungus3_48	g:Fungus3_48:Geo Rock Green Path 02	在下侧出口的左上方，敲到矿堆完全碎裂。	41.88	16.67	
+吉欧矿	吉欧矿·呼啸悬崖 03	Cliffs_01	g:Cliffs_01:Geo Rock 2 (1)	在右侧从上数第二个出口的左上方，敲到矿堆完全碎裂。	44.35	108.5	
+吉欧矿	吉欧矿·呼啸悬崖 04	Cliffs_01	g:Cliffs_01:Geo Rock 2 (4)	在右侧从上数第二个出口的左下方，敲到矿堆完全碎裂。	124.28	72.82	
+吉欧矿	吉欧矿·呼啸悬崖 05	Cliffs_01	g:Cliffs_01:Geo Rock 2 (2)	在右侧从上数第二个出口的左下方，敲到矿堆完全碎裂。	50.77	68.02	
+吉欧矿	吉欧矿·呼啸悬崖 06	Cliffs_01	g:Cliffs_01:Geo Rock 2 (3)	在右侧从上数第三个出口的左方，敲到矿堆完全碎裂。	74.05	36.78	
+吉欧矿	吉欧矿·呼啸悬崖 07	Cliffs_02	g:Cliffs_02:Geo Rock 1	在左侧从上数第二个出口的右下方，敲到矿堆完全碎裂。	50.39	16.57	
+吉欧矿	吉欧矿·呼啸悬崖 08	Cliffs_02	g:Cliffs_02:Geo Rock 1 (1)	在左侧从上数第二个出口的右下方，敲到矿堆完全碎裂。	62.94	16.57	
+吉欧矿	吉欧矿·安息之地 01	RestingGrounds_10	g:RestingGrounds_10:Geo Rock Grave 02	在上侧从左数第一个出口的右下方，敲到矿堆完全碎裂。	96.92	17.64	i:quakeLevel:1
+吉欧矿	吉欧矿·安息之地 02	RestingGrounds_10	g:RestingGrounds_10:Geo Rock Grave 02 (1)	在左侧出口的右方，敲到矿堆完全碎裂。	33.63	14.62	i:quakeLevel:1
+吉欧矿	吉欧矿·安息之地 03	RestingGrounds_10	g:RestingGrounds_10:Geo Rock Grave 01	在上侧从左数第一个出口的左下方，敲到矿堆完全碎裂。	46.55	14.6	i:quakeLevel:1
+吉欧矿	吉欧矿·水晶山峰 01	Mines_02	g:Mines_02:Geo Rock Mine (1)	在上侧从左数第二个出口的右下方，敲到矿堆完全碎裂。	132.75	25.77	
+吉欧矿	吉欧矿·水晶山峰 02	Mines_02	g:Mines_02:Geo Rock Mine	在上侧从左数第一个出口的右下方，敲到矿堆完全碎裂。	67.79	9.56	
+吉欧矿	吉欧矿·水晶山峰 03	Mines_02	g:Mines_02:Geo Rock 1	在上侧从左数第二个出口的左下方，敲到矿堆完全碎裂。	90.03	5.64	
+吉欧矿	吉欧矿·水晶山峰 04	Mines_04	g:Mines_04:Geo Rock Mine (1)	在右侧出口的下方，敲到矿堆完全碎裂。	31.82	34.47	
+吉欧矿	吉欧矿·水晶山峰 05	Mines_04	g:Mines_04:Geo Rock Mine	在右侧出口的左下方，敲到矿堆完全碎裂。	29.71	33.44	
+吉欧矿	吉欧矿·水晶山峰 06	Mines_05	g:Mines_05:Geo Rock Mine	在左侧从上数第二个出口的右下方，敲到矿堆完全碎裂。	8.51	13.58	
+吉欧矿	吉欧矿·水晶山峰 07	Mines_16	g:Mines_16:Geo Rock Mine	在上侧出口的右下方，敲到矿堆完全碎裂。	37.44	20.32	
+吉欧矿	吉欧矿·水晶山峰 08	Mines_20	g:Mines_20:Geo Rock Mine (4)	在右侧从上数第一个出口的左下方，敲到矿堆完全碎裂。	59.93	163.48	
+吉欧矿	吉欧矿·水晶山峰 09	Mines_20	g:Mines_20:Geo Rock Mine (3)	在左侧从上数第一个出口的右下方，敲到矿堆完全碎裂。	23.68	157.0	
+吉欧矿	吉欧矿·水晶山峰 10	Mines_20	g:Mines_20:Geo Rock Mine (2)	在左侧从上数第二个出口的右上方，敲到矿堆完全碎裂。	8.27	149.22	
+吉欧矿	吉欧矿·圣巢之冠 01	Mines_25	g:Mines_25:Geo Rock Mine (2)	在上侧出口的右下方，敲到矿堆完全碎裂。	22.24	100.14	b:hasDoubleJump
+吉欧矿	吉欧矿·圣巢之冠 02	Mines_25	g:Mines_25:Geo Rock Mine (4)	在上侧出口的右下方，敲到矿堆完全碎裂。	35.54	95.6	b:hasDoubleJump
+吉欧矿	吉欧矿·圣巢之冠 03	Mines_25	g:Mines_25:Geo Rock Mine (3)	在上侧出口的右下方，敲到矿堆完全碎裂。	25.68	95.57	b:hasDoubleJump
+吉欧矿	吉欧矿·圣巢之冠 04	Mines_25	g:Mines_25:Geo Rock Mine	在左侧出口的右上方，敲到矿堆完全碎裂。	14.03	52.63	b:hasDoubleJump
+吉欧矿	吉欧矿·圣巢之冠 05	Mines_25	g:Mines_25:Geo Rock Mine (1)	在左侧出口的右上方，敲到矿堆完全碎裂。	16.3	51.63	b:hasDoubleJump
+吉欧矿	吉欧矿·水晶山峰 11	Mines_31	g:Mines_31:Geo Rock Mine	在左侧出口的右下方，敲到矿堆完全碎裂。	38.1	11.38	
+吉欧矿	吉欧矿·遗忘十字路 22	Mines_33	g:Mines_33:Geo Rock 2 (1)	在左侧出口的右下方，敲到矿堆完全碎裂。	39.22	2.6	
+吉欧矿	吉欧矿·遗忘十字路 23	Mines_33	g:Mines_33:Geo Rock 2	在左侧出口的右下方，敲到矿堆完全碎裂。	42.5	2.6	
+吉欧矿	吉欧矿·遗忘十字路 24	Mines_33	g:Mines_33:Geo Rock 2 (2)	在右侧出口的左方，敲到矿堆完全碎裂。	70.65	2.6	
+吉欧矿	吉欧矿·水晶山峰 12	Mines_37	g:Mines_37:Geo Rock Mine (1)	在上侧出口的左下方，敲到矿堆完全碎裂。	21.35	46.39	
+吉欧矿	吉欧矿·水晶山峰 13	Mines_37	g:Mines_37:Geo Rock Mine	在下侧出口的左上方，敲到矿堆完全碎裂。	20.62	23.64	
+吉欧矿	吉欧矿·真菌荒地 11	Deepnest_01	g:Deepnest_01:Geo Rock 1	在下侧从左数第二个出口的左上方，敲到矿堆完全碎裂。	22.48	8.66	
+吉欧矿	吉欧矿·真菌荒地 12	Deepnest_01	g:Deepnest_01:Geo Rock 2	在下侧从左数第二个出口的左上方，敲到矿堆完全碎裂。	21.78	5.69	
+吉欧矿	吉欧矿·深邃巢穴 04	Deepnest_02	g:Deepnest_02:Geo Rock Deepnest (1)	在左侧从上数第二个出口的右下方，敲到矿堆完全碎裂。	17.34	13.85	
+吉欧矿	吉欧矿·深邃巢穴 05	Deepnest_02	g:Deepnest_02:Geo Rock Deepnest	在左侧从上数第二个出口的右下方，敲到矿堆完全碎裂。	19.48	13.82	
+吉欧矿	吉欧矿·深邃巢穴 06	Deepnest_03	g:Deepnest_03:Geo Rock Deepnest (2)	在上侧出口的右下方，敲到矿堆完全碎裂。	54.2	107.32	
+吉欧矿	吉欧矿·深邃巢穴 07	Deepnest_03	g:Deepnest_03:Geo Rock Deepnest (1)	在左侧从上数第一个出口的上方，敲到矿堆完全碎裂。	4.52	76.72	
+吉欧矿	吉欧矿·深邃巢穴 08	Deepnest_03	g:Deepnest_03:Geo Rock Deepnest	在左侧从上数第一个出口的上方，敲到矿堆完全碎裂。	4.63	73.82	
+吉欧矿	吉欧矿·深邃巢穴 09	Deepnest_16	g:Deepnest_16:Geo Rock Deepnest (1)	在下侧出口的左上方，敲到矿堆完全碎裂。	60.6	34.93	
+吉欧矿	吉欧矿·深邃巢穴 10	Deepnest_16	g:Deepnest_16:Geo Rock Deepnest (2)	在下侧出口的右上方，敲到矿堆完全碎裂。	81.16	23.96	
+吉欧矿	吉欧矿·深邃巢穴 11	Deepnest_16	g:Deepnest_16:Geo Rock Deepnest (4)	在下侧出口的右上方，敲到矿堆完全碎裂。	84.06	23.92	
+吉欧矿	吉欧矿·深邃巢穴 12	Deepnest_16	g:Deepnest_16:Geo Rock Deepnest	在左侧出口的右方，敲到矿堆完全碎裂。	32.87	11.77	
+吉欧矿	吉欧矿·深邃巢穴 13	Deepnest_16	g:Deepnest_16:Geo Rock Deepnest (3)	在左侧出口的右方，敲到矿堆完全碎裂。	19.35	5.78	
+吉欧矿	吉欧矿·深邃巢穴 14	Deepnest_31	g:Deepnest_31:Geo Rock Deepnest	在右侧从上数第一个出口的左下方，敲到矿堆完全碎裂。	45.68	29.82	
+吉欧矿	吉欧矿·深邃巢穴 15	Deepnest_31	g:Deepnest_31:Geo Rock Deepnest (1)	在右侧从上数第二个出口的左上方，敲到矿堆完全碎裂。	49.45	15.87	
+吉欧矿	吉欧矿·深邃巢穴 16	Deepnest_31	g:Deepnest_31:Geo Rock Deepnest (2)	在右侧从上数第二个出口的左方，敲到矿堆完全碎裂。	30.02	2.87	
+吉欧矿	吉欧矿·深邃巢穴 17	Deepnest_35	g:Deepnest_35:Geo Rock Deepnest (1)	在左侧出口的上方，敲到矿堆完全碎裂。	4.45	78.93	
+吉欧矿	吉欧矿·深邃巢穴 18	Deepnest_35	g:Deepnest_35:Geo Rock Deepnest	在下侧出口的右上方，敲到矿堆完全碎裂。	27.32	29.89	
+吉欧矿	吉欧矿·深邃巢穴 19	Deepnest_37	g:Deepnest_37:Geo Rock Deepnest (1)	在上侧出口的右方，敲到矿堆完全碎裂。	32.8	26.79	
+吉欧矿	吉欧矿·深邃巢穴 20	Deepnest_37	g:Deepnest_37:Geo Rock Deepnest	在下侧出口的上方，敲到矿堆完全碎裂。	48.36	15.85	
+吉欧矿	吉欧矿·深邃巢穴 21	Deepnest_39	g:Deepnest_39:Geo Rock Deepnest	在上侧出口的右下方，敲到矿堆完全碎裂。	129.82	60.87	b:hasLantern
+吉欧矿	吉欧矿·深邃巢穴 22	Deepnest_39	g:Deepnest_39:Geo Rock Deepnest (1)	在上侧出口的右下方，敲到矿堆完全碎裂。	99.62	49.79	b:hasLantern
+吉欧矿	吉欧矿·深邃巢穴 23	Deepnest_39	g:Deepnest_39:Geo Rock Deepnest (2)	在上侧出口的下方，敲到矿堆完全碎裂。	72.08	4.95	b:hasLantern
+吉欧矿	吉欧矿·王后花园 05	Deepnest_43	g:Deepnest_43:Geo Rock Green Path 01	在下侧出口的上方，敲到矿堆完全碎裂。	5.6	49.85	
+吉欧矿	吉欧矿·王后花园 06	Deepnest_43	g:Deepnest_43:Geo Rock Green Path 01 (1)	在下侧出口的右上方，敲到矿堆完全碎裂。	22.28	42.01	
+吉欧矿	吉欧矿·野兽巢穴 01	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest (7)	在左侧出口的右上方，敲到矿堆完全碎裂。	94.07	151.88	b:hasLantern
+吉欧矿	吉欧矿·野兽巢穴 02	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest	在左侧出口的右上方，敲到矿堆完全碎裂。	95.25	143.68	b:hasLantern
+吉欧矿	吉欧矿·野兽巢穴 03	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest (6)	在左侧出口的右上方，敲到矿堆完全碎裂。	25.92	120.85	b:hasLantern
+吉欧矿	吉欧矿·野兽巢穴 04	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest (5)	在左侧出口的右上方，敲到矿堆完全碎裂。	28.48	120.85	b:hasLantern
+吉欧矿	吉欧矿·野兽巢穴 05	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest (1)	在左侧出口的右上方，敲到矿堆完全碎裂。	107.07	69.82	b:hasLantern
+吉欧矿	吉欧矿·野兽巢穴 06	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest (2)	在左侧出口的右上方，敲到矿堆完全碎裂。	109.01	69.76	b:hasLantern
+吉欧矿	吉欧矿·野兽巢穴 07	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest (3)	在左侧出口的右下方，敲到矿堆完全碎裂。	102.03	3.91	b:hasLantern
+吉欧矿	吉欧矿·野兽巢穴 08	Deepnest_Spider_Town	g:Deepnest_Spider_Town:Geo Rock Deepnest (4)	在左侧出口的右下方，敲到矿堆完全碎裂。	104.8	3.8	b:hasLantern
+吉欧矿	吉欧矿·王国边缘 01	Deepnest_East_01	g:Deepnest_East_01:Geo Rock Deepnest	在上侧出口的左下方，敲到矿堆完全碎裂。	7.93	67.84	
+吉欧矿	吉欧矿·王国边缘 02	Deepnest_East_01	g:Deepnest_East_01:Geo Rock Deepnest (1)	在下侧出口的左上方，敲到矿堆完全碎裂。	9.63	23.95	
+吉欧矿	吉欧矿·王国边缘 03	Deepnest_East_02	g:Deepnest_East_02:Geo Rock Deepnest (1)	在下侧从左数第一个出口的上方，敲到矿堆完全碎裂。	16.27	11.78	
+吉欧矿	吉欧矿·王国边缘 04	Deepnest_East_02	g:Deepnest_East_02:Geo Rock Deepnest	在右侧出口的左下方，敲到矿堆完全碎裂。	104.05	5.84	
+吉欧矿	吉欧矿·王国边缘 05	Deepnest_East_04	g:Deepnest_East_04:Geo Rock Outskirts	在左侧从上数第二个出口的右上方，敲到矿堆完全碎裂。	8.16	44.54	
+吉欧矿	吉欧矿·王国边缘 06	Deepnest_East_06	g:Deepnest_East_06:Geo Rock Outskirts	在左侧出口的右上方，敲到矿堆完全碎裂。	14.42	32.5	
+吉欧矿	吉欧矿·王国边缘 07	Deepnest_East_06	g:Deepnest_East_06:Geo Rock Outskirts (1)	在上侧出口的左下方，敲到矿堆完全碎裂。	123.37	30.61	
+吉欧矿	吉欧矿·王国边缘 08	Deepnest_East_07	g:Deepnest_East_07:Geo Rock Outskirts (1)	在左侧从上数第二个出口的上方，敲到矿堆完全碎裂。	6.76	57.64	
+吉欧矿	吉欧矿·王国边缘 09	Deepnest_East_07	g:Deepnest_East_07:Geo Rock Outskirts	在右侧出口的左下方，敲到矿堆完全碎裂。	77.7	29.63	
+吉欧矿	吉欧矿·王国边缘 10	Deepnest_East_08	g:Deepnest_East_08:Geo Rock Outskirts	在右侧出口的左上方，敲到矿堆完全碎裂。	108.55	30.54	
+吉欧矿	吉欧矿·王国边缘 11	Deepnest_East_17	g:Deepnest_East_17:Geo Rock Outskirts	在左侧出口的右下方，敲到矿堆完全碎裂。	31.17	263.57	i:quakeLevel:1
+吉欧矿	吉欧矿·巨型矿堆	Deepnest_East_17	g:Deepnest_East_17:Giant Geo Egg	从奥罗下方的隐蔽入口进入，沿竖井落到底。	22.21	9.26	i:quakeLevel:1
+吉欧矿	吉欧矿·皇家水道 01	Abyss_01	g:Abyss_01:Geo Rock 1	在左侧从上数第一个出口的右下方，敲到矿堆完全碎裂。	26.66	98.61	
+吉欧矿	吉欧矿·皇家水道 02	Abyss_01	g:Abyss_01:Geo Rock 2	在右侧从上数第二个出口的上方，敲到矿堆完全碎裂。	24.89	91.7	
+吉欧矿	吉欧矿·皇家水道 03	Abyss_01	g:Abyss_01:Geo Rock 2 (1)	在左侧从上数第二个出口的右方，敲到矿堆完全碎裂。	6.07	53.82	
+吉欧矿	吉欧矿·皇家水道 04	Abyss_02	g:Abyss_02:Geo Rock Deepnest	在下侧出口的右上方，敲到矿堆完全碎裂。	65.08	34.84	
+吉欧矿	吉欧矿·皇家水道 05	Abyss_02	g:Abyss_02:Geo Rock Deepnest (2)	在下侧出口的右方，敲到矿堆完全碎裂。	43.54	4.99	
+吉欧矿	吉欧矿·皇家水道 06	Abyss_02	g:Abyss_02:Geo Rock Deepnest (1)	在下侧出口的右方，敲到矿堆完全碎裂。	41.09	4.93	
+吉欧矿	吉欧矿·深渊 01	Abyss_06_Core	g:Abyss_06_Core:_Props/Geo Rock Abyss	在上侧出口的左下方，敲到矿堆完全碎裂。	76.03	184.86	b:hasKingsBrand
+吉欧矿	吉欧矿·深渊 02	Abyss_06_Core	g:Abyss_06_Core:Geo Rock Abyss	在左侧从上数第一个出口的右上方，敲到矿堆完全碎裂。	63.74	170.09	b:hasKingsBrand
+吉欧矿	吉欧矿·深渊 03	Abyss_06_Core	g:Abyss_06_Core:Geo Rock Abyss (1)	在左侧从上数第一个出口的右下方，敲到矿堆完全碎裂。	42.01	76.26	b:hasKingsBrand
+吉欧矿	吉欧矿·古老盆地 01	Abyss_18	g:Abyss_18:Geo Rock Abyss	在左侧出口的右方，敲到矿堆完全碎裂。	58.12	12.63	
+吉欧矿	吉欧矿·古老盆地 02	Abyss_19	g:Abyss_19:Geo Rock Abyss	在右侧出口的左上方，敲到矿堆完全碎裂。	143.64	69.91	
+吉欧矿	吉欧矿·古老盆地 03	Abyss_19	g:Abyss_19:Geo Rock Abyss (1)	在下侧从左数第二个出口的上方，敲到矿堆完全碎裂。	117.73	9.93	
+吉欧矿	吉欧矿·皇家水道 07	Waterways_01	g:Waterways_01:Geo Rock City 1 (1)	靠近右侧出口，敲到矿堆完全碎裂。	147.42	40.4	
+吉欧矿	吉欧矿·皇家水道 08	Waterways_01	g:Waterways_01:Geo Rock City 1	在上侧出口的右下方，敲到矿堆完全碎裂。	108.84	21.46	
+吉欧矿	吉欧矿·皇家水道 09	Waterways_04b	g:Waterways_04b:Geo Rock City 1	在左侧出口的右方，敲到矿堆完全碎裂。	45.03	25.36	
+吉欧矿	吉欧矿·皇家水道 10	Waterways_07	g:Waterways_07:Geo Rock City 1	在上侧出口的下方，敲到矿堆完全碎裂。	15.32	59.64	
+吉欧矿	吉欧矿·皇家水道 11	Waterways_08	g:Waterways_08:Geo Rock City 1	在左侧从上数第二个出口的右上方，敲到矿堆完全碎裂。	29.25	19.43	
+吉欧矿	吉欧矿·蜂巢 01	Hive_01	g:Hive_01:Geo Rock Hive	在右侧从上数第一个出口的左下方，敲到矿堆完全碎裂。	99.65	36.21	
+吉欧矿	吉欧矿·蜂巢 02	Hive_02	g:Hive_02:Geo Rock Hive (2)	在左侧从上数第一个出口的右方，敲到矿堆完全碎裂。	138.29	74.04	
+吉欧矿	吉欧矿·蜂巢 03	Hive_02	g:Hive_02:Geo Rock Hive	在左侧从上数第三个出口的右上方，敲到矿堆完全碎裂。	125.26	26.2	
+吉欧矿	吉欧矿·蜂巢 04	Hive_02	g:Hive_02:Geo Rock Hive (1)	在左侧从上数第三个出口的右上方，敲到矿堆完全碎裂。	191.32	18.04	
+吉欧矿	吉欧矿·蜂巢 05	Hive_03	g:Hive_03:Geo Rock Hive	在上侧出口的右下方，敲到矿堆完全碎裂。	51.0	131.14	
+吉欧矿	吉欧矿·蜂巢 06	Hive_03	g:Hive_03:Geo Rock Hive (2)	在上侧出口的右下方，敲到矿堆完全碎裂。	58.57	130.06	
+吉欧矿	吉欧矿·蜂巢 07	Hive_03	g:Hive_03:Geo Rock Hive (1)	在下侧出口的右方，敲到矿堆完全碎裂。	105.83	112.18	
+吉欧矿	吉欧矿·蜂巢 08	Hive_04	g:Hive_04:Geo Rock Hive (1)	在右侧出口的左上方，敲到矿堆完全碎裂。	173.16	121.11	
+吉欧矿	吉欧矿·蜂巢 09	Hive_04	g:Hive_04:Geo Rock Hive	在左侧从上数第二个出口的右上方，敲到矿堆完全碎裂。	120.18	120.07	
+吉欧矿	吉欧矿·王国边缘 13	GG_Lurker	g:GG_Lurker:Geo Rock Outskirts	在左侧出口的右下方，敲到矿堆完全碎裂。	123.32	72.52	
+吉欧矿	吉欧矿·皇家水道 12	GG_Pipeway	g:GG_Pipeway:Geo Rock City 1	在左侧出口的右下方，敲到矿堆完全碎裂。	27.99	5.46	
+吉欧矿	吉欧矿·垃圾坑 01	Room_GG_Shortcut	g:Room_GG_Shortcut:Geo Rock Fung 01	在上侧出口的下方，敲到矿堆完全碎裂。	8.39	85.12	
+吉欧矿	吉欧矿·垃圾坑 02	Room_GG_Shortcut	g:Room_GG_Shortcut:Geo Rock Fung 02 (1)	在上侧出口的下方，敲到矿堆完全碎裂。	8.93	74.08	

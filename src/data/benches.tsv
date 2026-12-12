@@ -1,0 +1,48 @@
+scene	marker	type	right	area	title	x	y	rule
+Town	RestBench	1	1	德特茅斯	小镇广场	132.38	10.7	-
+Crossroads_04	RestBench	1	1	遗忘十字路	萨鲁巴店外	149.8	10.71	-
+Crossroads_30	RestBench	1	1	遗忘十字路	十字路温泉	37.94	4.67	-
+Crossroads_ShamanTemple	BoneBench	1	1	遗忘十字路	先祖山丘	15.09	7.64	-
+Crossroads_47	RestBench	1	1	遗忘十字路	十字路车站	29.34	5.66	-
+Room_Final_Boss_Atrium	RestBench	1	1	遗忘十字路	黑卵内厅	196.0	5.64	openedBlackEggDoor
+Room_Slug_Shrine	RestBench	1	1	苍绿之径	乌恩之湖	21.09	5.73	-
+Fungus1_01b	RestBench	1	1	苍绿之径	瀑布长椅	23.32	30.68	-
+Fungus1_15	RestBench	1	1	苍绿之径	席奥小屋外	41.47	33.58	-
+Fungus1_16_alt	RestBench	1	1	苍绿之径	苍绿车站	30.97	5.67	-
+Fungus1_31	RestBench	1	1	苍绿之径	收费长椅	27.34	50.64	@Fungus1_31:Toll Gate Machine (1)|@Fungus1_31:Toll Gate Machine
+Fungus1_37	RestBench	1	1	苍绿之径	石之庇护所旁	23.36	5.77	-
+Fungus3_archive	RestBench	1	1	雾之峡谷	教师档案馆	67.96	22.76	-
+Fungus2_02	RestBench	1	1	真菌荒地	王后驿站	27.91	5.68	-
+Fungus2_13	RestBench	1	1	真菌荒地	螳螂村东侧	31.41	6.66	-
+Fungus2_26	RestBench	1	1	真菌荒地	食腿者商店	38.75	4.39	-
+Fungus2_31	RestBench	1	1	真菌荒地	螳螂村宝库	69.22	2.73	defeatedMantisLords
+Ruins_Bathhouse	RestBench	1	1	泪水之城	欢乐之屋	68.49	31.68	-
+Ruins1_02	RestBench	1	1	泪水之城	奎若长椅	31.66	11.63	-
+Ruins1_18	RestBench	1	1	泪水之城	守望者尖塔下	77.05	9.64	-
+Ruins1_29	RestBench	1	1	泪水之城	城市仓库	14.63	5.65	-
+Ruins1_31	RestBench	1	1	泪水之城	绘图师旁	22.6	15.8	tollBenchCity
+Ruins2_08	RestBench	1	1	泪水之城	国王驿站	14.63	5.65	-
+Mines_18	RestBench	1	1	水晶山峰	水晶守卫	30.03	10.7	@Mines_18:Battle Scene
+Mines_29	RestBench	1	1	水晶山峰	下层暗室	36.34	2.61	-
+RestingGrounds_09	RestBench	1	1	安息之地	安息之地车站	13.77	5.68	-
+RestingGrounds_12	RestBench	1	1	安息之地	灰色哀悼者宅外	67.73	2.66	-
+Room_nailmaster	RestBench	1	1	呼啸悬崖	马托小屋	19.69	3.59	-
+Fungus1_24	RestBench	1	1	王后花园	花园绘图师	16.79	20.7	-
+Fungus3_40	RestBench	1	1	王后花园	花园车站	171.76	12.68	-
+Fungus3_50	RestBench	1	1	王后花园	西侧收费长椅	24.44	115.83	tollBenchQueensGardens
+Deepnest_14	RestBench	1	1	深邃巢穴	废弃电车道	59.15	43.76	-
+Deepnest_30	RestBench	1	1	深邃巢穴	深巢温泉	38.58	4.71	-
+Deepnest_Spider_Town	RestBench Return	1	1	深邃巢穴	野兽巢穴归途	35.48	80.9	-
+Waterways_02	RestBench	1	1	皇家水道	水道长椅	11.38	20.86	-
+Abyss_18	RestBench	1	1	古老盆地	盆地刺道	181.55	13.82	tollBenchAbyss
+Abyss_22	RestBench	1	1	古老盆地	隐藏车站	62.05	5.72	-
+Room_Colosseum_02	RestBench	1	1	王国边缘	斗兽场下层	106.31	41.0	-
+Deepnest_East_06	RestBench	1	1	王国边缘	奥罗小屋外	334.87	14.65	-
+Deepnest_East_13	RestBench	1	1	王国边缘	边缘营地	32.6	2.67	-
+Hive_01	RestBench	1	1	王国边缘	蜂巢下层	44.62	7.75	@Hive_01:Hive Bench
+White_Palace_01	WhiteBench	1	1	白色宫殿	宫殿入口	70.42	33.25	-
+White_Palace_03_hub	WhiteBench	1	1	白色宫殿	白宫中庭	53.15	46.24	-
+White_Palace_06	RestBench	1	1	白色宫殿	宫殿露台	35.1	62.22	-
+GG_Atrium	RestBench	1	1	神居	万神殿大厅	110.6	60.62	-
+GG_Workshop	RestBench (1)	1	1	神居	诸神堂	11.18	35.66	-
+GG_Atrium_Roof	RestBench (1)	1	1	神居	神居穹顶	120.97	41.71	-
