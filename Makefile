@@ -27,6 +27,10 @@ windows: build
 	cd windows && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags="-H windowsgui" -o ../artifacts/Lantern.exe .
 	$(PYTHON) tools/package_windows.py
 
+.PHONY: steamdeck
+steamdeck: build
+	$(PYTHON) tools/package_deck.py
+
 .PHONY: dist
-dist: package windows
+dist: package windows steamdeck
 	$(PYTHON) tools/dist.py

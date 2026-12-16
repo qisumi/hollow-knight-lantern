@@ -65,13 +65,21 @@ func gameVersion(data string) error {
 	return nil
 }
 
-func checkGame(root string) error {
+const (
+	windowsGame = "hollow_knight.exe"
+	linuxGame   = "hollow_knight.x86_64"
+)
+
+func checkGame(root, executable string) error {
+	if executable != windowsGame && executable != linuxGame {
+		return fmt.Errorf("无法识别游戏启动文件")
+	}
 	root = filepath.Clean(root)
 	data := filepath.Join(root, "hollow_knight_Data")
 	managed := filepath.Join(data, "Managed")
-	st, err := os.Lstat(filepath.Join(root, "hollow_knight.exe"))
+	st, err := os.Lstat(filepath.Join(root, executable))
 	if err != nil || !st.Mode().IsRegular() || st.Size() == 0 {
-		return fmt.Errorf("请选中包含 hollow_knight.exe 的游戏根目录")
+		return fmt.Errorf("请选中包含 %s 的游戏根目录", executable)
 	}
 	info, err := gameRead(filepath.Join(data, "app.info"), 4096)
 	lines := strings.Split(strings.TrimSpace(strings.TrimPrefix(string(info), "\ufeff")), "\n")

@@ -1,4 +1,4 @@
-"""Check local release contents and stage the four public assets. No network calls."""
+"""Check local release contents and stage all public assets. No network calls."""
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 import shutil
@@ -7,6 +7,7 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from package import DLL, PREVIOUS, ROOT, check, manage
+import package_deck
 
 VERSION = manage.version
 BUILD = ROOT / "artifacts"
@@ -68,17 +69,18 @@ def stage():
         require(not any(n.lower().endswith((".dll", ".json")) for n in win.namelist()),
                 "Windows 包不应携带独立 DLL 或 Mac 游戏清单")
 
+    package_deck.verify()
     OUT.mkdir(exist_ok=True, parents=True)
     sums = []
     for source, suffix in ((MAC, "macOS-Steam.zip"), (WIN, "Windows-x64-Steam.zip"),
-                           (GUIDE, "Windows-Guide.pdf")):
+                           (GUIDE, "Windows-Guide.pdf"), (package_deck.ARCHIVE, "SteamDeck.tar.gz")):
         target = OUT / f"Lantern-{VERSION}-{suffix}"
         shutil.copyfile(source, target)
         digest = sha256(source.read_bytes()).hexdigest()
         check(target, digest)
         sums.append(f"{digest}  {target.name}\n")
     (OUT / "SHA256SUMS.txt").write_text("".join(sums), encoding="ascii")
-    print(f"{VERSION} 双平台组件与资料校验通过。发布文件已写入 {OUT}")
+    print(f"{VERSION} 三平台组件与资料校验通过。发布文件已写入 {OUT}")
 
 
 if __name__ == "__main__":

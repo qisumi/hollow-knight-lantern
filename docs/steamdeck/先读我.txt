@@ -1,0 +1,80 @@
+寻路手札 1.4.1  ·  Steam Deck
+
+适用 SteamOS 桌面模式，Steam《空洞骑士》1.5.12620。
+原生 Linux 和已用 Proton 运行的 Windows 版共用这一个安装器。
+沿用你当前的兼容性设置即可。安装器不联网，不需要 sudo。
+
+装一次，以后从 Steam 启动
+
+1. 完全退出《空洞骑士》。按 STEAM → 电源 → 切换至桌面。
+2. 用文件管理器把下载的 tar.gz 完整解压到主文件夹，打开 Lantern-SteamDeck。
+   请先解压，别在压缩包预览里直接运行。游戏可以放在内置硬盘或 microSD 卡。
+3. 打开 Lantern。若系统询问如何打开，选择执行。没有执行选项时，右键进入
+   「属性 → 权限」，勾选允许作为程序执行，然后重新打开。
+4. 核对窗口里的版本和路径，选「安装 1.4.1」并确认。看见「已安装」后返回
+   游戏模式，照常在 Steam 里启动《空洞骑士》。无需添加非 Steam 游戏。
+   保留解压目录，以后还可以用它修复、回退或卸载。
+
+没有自动找到游戏
+
+先确认已插好存储卡。用桌面版 Steam 的「管理 → 浏览本地文件」找到游戏。
+在安装器中选同一目录，通常是 steamapps/common/Hollow Knight。
+选择包含 hollow_knight.x86_64 或 hollow_knight.exe 的那一层。
+在文件管理器里按 Ctrl+H 可以查看以点开头的隐藏目录。
+
+手柄速查
+
+• 在可以暂停的房间里短按左摇杆打开手札。按 B 返回。若摇杆已绑定游戏动作，
+  改从「暂停 → 选项 → 寻路手札」进入。按键按标准游戏手柄布局标注。
+• 方向键选中物品即可追踪。按 A 看路线，店铺先按 A 展开，再按一次看路线。
+  在舆图页按 X 展开全境图。轻按 Y 看笔记，包含区域技巧和首领打法。
+• 小地图不见了？在手札的本室图或舆图页按 LT 切换到「完整指引」，再按 B。
+• 打开手札后按下右摇杆进入长椅页，再按方向键右进入旅途设置。上下选项，
+  按 A 切换。自动锁定、骨钉延伸、攻击间隔缩短和辅助下劈默认开启。
+  跳刺时按住游戏里绑定的跳跃键并控制落点，松开就停止辅助。
+
+修复、回退和卸载
+
+完全退出游戏后重新运行 Lantern。安装不完整时选择「修复为 1.4.1」。
+完整安装后可回退至 1.4.0，也可以选择「卸载手札，恢复原版」。
+卸载会移除手札 DLL，并按本机备份恢复两份原始 Unity 加载清单。
+安装器不读写存档，也不会删除手札偏好。实际游玩时，已坐过的长椅随存档保存。
+保留游戏根目录里的备份，两个版本的备份不能互换。
+
+    Linux 原生版    Lantern-1.5.12620-linux.backup.json
+    Windows 版      Lantern-1.5.12620.backup.json
+
+准备切换原生版和 Proton 时，先在原模式卸载手札。等 Steam 切换并完成下载后，
+再运行本安装器。两种启动文件同时存在、游戏修订号不符、检测到其他加载器或
+清单与备份冲突时，安装器会停止。请核对 Steam 分支、游戏目录和原有 Mod。
+不要把其他设备的清单复制过来，也不要删除备份强行覆盖。
+
+没有弹出窗口
+
+在解压后的 Lantern-SteamDeck 文件夹内打开终端。按需运行下面的命令。
+
+    chmod +x ./Lantern
+    ./Lantern --terminal
+
+根据提示输入序号，最后输入 y 确认。直接回车取消。
+仅检查状态可以用 ./Lantern --status，指定目录时用下面的形式。
+
+    ./Lantern --terminal --game "/home/deck/.local/share/Steam/steamapps/common/Hollow Knight"
+
+验证范围与资料
+
+已在隔离的 Linux x86-64 环境用模拟游戏目录测试安装、修复、回退和卸载，
+并在 1280×800 桌面检查图形界面。未在实体 Steam Deck 上启动游戏。
+同一份 1.4.1 手札组件已经过 macOS 游戏副本验证。
+
+资料目录含手札源码、安装器源码及数据来源与许可。开发者可在「资料/源码」
+下用 .NET SDK 8 和原版游戏的 Managed 目录构建手札。将 1.4.1、1.4.0 的
+手札 DLL 分别放入 steamsetup，命名为 Lantern.dll 和 Lantern-1.4.0.dll。
+在 steamsetup 下使用 Go 1.22 或更高版本构建安装器。
+
+    GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags="-s -w" -o Lantern .
+
+项目与操作图解  https://github.com/qisumi/hollow-knight-lantern
+Steam 桌面模式  https://help.steampowered.com/zh-cn/faqs/view/69E3-14AF-9764-4C28
+Linux 游戏文件  https://steamdb.info/depot/367523/
+Windows 游戏文件  https://steamdb.info/depot/367521/

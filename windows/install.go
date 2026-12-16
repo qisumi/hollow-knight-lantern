@@ -122,10 +122,23 @@ func optional(name string) ([]byte, error) {
 	return b, e
 }
 func prepare(root string) (*plan, error) {
+	return prepareSteam(root, windowsGame)
+}
+
+func backupName(executable string) string {
+	// Steam can replace a Linux depot with the Windows depot in the same
+	// directory. Never restore one platform's Unity records into the other.
+	if executable == linuxGame {
+		return "Lantern-1.5.12620-linux.backup.json"
+	}
+	return "Lantern-1.5.12620.backup.json"
+}
+
+func prepareSteam(root, executable string) (*plan, error) {
 	if payloadError != nil || len(payload) == 0 || len(payload) > 4<<20 {
 		return nil, fmt.Errorf("安装器缺少有效的手札组件。")
 	}
-	if err := checkGame(root); err != nil {
+	if err := checkGame(root, executable); err != nil {
 		return nil, err
 	}
 	data := filepath.Join(root, "hollow_knight_Data")
@@ -135,7 +148,7 @@ func prepare(root string) (*plan, error) {
 			return nil, fmt.Errorf("无法访问游戏目录 %s", dir)
 		}
 	}
-	p := &plan{backup: filepath.Join(root, "Lantern-1.5.12620.backup.json")}
+	p := &plan{backup: filepath.Join(root, backupName(executable))}
 	files := []string{filepath.Join(data, "ScriptingAssemblies.json"), filepath.Join(data, "RuntimeInitializeOnLoads.json")}
 	var now [2][]byte
 	for i, path := range files {
