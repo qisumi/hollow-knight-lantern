@@ -2,14 +2,11 @@
 
 《空洞骑士》中文收集导航 Mod。**选中还没拿到的物品，手札就会标出当前房间该走的出口。** 换房后自动更新路线，走错了也能接着找。想回镇买东西、找温泉或练首领，可以翻开全境图，直接选地点。
 
-| 版本与更新说明 | Windows x64 | macOS | 使用帮助 |
-| --- | --- | --- | --- |
-| **[试用版 1.4.1-preview.2](https://github.com/qisumi/hollow-knight-lantern/releases/tag/v1.4.1-preview.2)** | [下载安装包](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1-preview.2/Lantern-1.4.1-preview.2-Windows-x64-Steam.zip) | [下载安装包](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1-preview.2/Lantern-1.4.1-preview.2-macOS-Steam.zip) | [图文说明](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1-preview.2/Lantern-1.4.1-preview.2-Windows-Guide.pdf) · [校验值](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1-preview.2/SHA256SUMS.txt) |
-| **[正式版 1.4.0](https://github.com/qisumi/hollow-knight-lantern/releases/tag/v1.4.0)** | [下载安装包](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.0/Lantern-1.4.0-Windows-x64-Steam.zip) | [下载安装包](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.0/Lantern-1.4.0-macOS-Steam.zip) | [图文说明](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.0/Lantern-1.4.0-Windows-Guide.pdf) · [校验值](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.0/SHA256SUMS.txt) |
+**[下载 Windows x64 安装包](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1/Lantern-1.4.1-Windows-x64-Steam.zip)**　·　**[下载 macOS 安装包](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1/Lantern-1.4.1-macOS-Steam.zip)**　·　[Windows 图文说明](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1/Lantern-1.4.1-Windows-Guide.pdf)　·　[SHA-256 校验值](https://github.com/qisumi/hollow-knight-lantern/releases/download/v1.4.1/SHA256SUMS.txt)
 
-**试用版新增[商店清单](#商店清单)和[骨钉与跳跃辅助](#旅途设置)。** 自动锁定、骨钉延伸、攻击间隔缩短、辅助下劈默认开启，可在旅途设置分别关闭。想保留原版战斗手感，也可以直接下载 1.4.0。
+**[1.4.1 正式版](https://github.com/qisumi/hollow-knight-lantern/releases/tag/v1.4.1)** 加入了[商店清单](#商店清单)和[骨钉与跳跃辅助](#旅途设置)。自动锁定、骨钉延伸、攻击间隔缩短、辅助下劈默认开启，可在旅途设置分别关闭。
 
-两版均适配 Steam 版 **1.5.12620**，支持键盘和手柄。手札会显示未探索区域和物品位置，含剧透。
+适配 Steam 版 **1.5.12620**，支持键盘和手柄。手札会显示未探索区域和物品位置，含剧透。
 
 ![全境图选中幼虫之家，显示预览路线、幼虫数量和剩余房间](docs/screenshots/overview.png)
 
@@ -19,8 +16,8 @@
 
 | 想做的事 | 打开手札后这样走 |
 | --- | --- |
-| 看身上的钱能买几件 | 试用版中选中商店，按回车或 `A` 展开清单，再按一次看路线。 |
-| 轻松跳过连续尖刺 | 试用版中合上手札，按住跳跃，左右控制落点。松手停止辅助下劈。 |
+| 看身上的钱能买几件 | 选中商店，按回车或 `A` 展开清单，再按一次看路线。 |
+| 轻松跳过连续尖刺 | 合上手札，按住跳跃，左右控制落点。松手停止辅助下劈。 |
 | 找骨钉匠、地图店、车站或温泉 | 按 `M`，手柄依次按 `A → X`。左右换图层，上下选地点，回车或 `A` 开始引路。 |
 | 卡在紫色蘑菇或尖刺前 | 按 `F` 或轻按 `Y` 看「此地」。笔记优先列出本室技巧、当前目标和附近线索。 |
 | 想知道首领怎么躲 | 进入可暂停的已识别战斗后，按 `G` 或短按左摇杆，直接看「辨招、应对、留意」。 |
@@ -43,14 +40,14 @@
 | Windows x64 | 双击 `Lantern.exe`，确认游戏目录。未自动找到时，选择原游戏的 `hollow_knight.exe`。 | 再次运行同版安装器，选「是」卸载，「否」查看回退选项，「取消」保持现状。请保留游戏目录里的 `Lantern-1.5.12620.backup.json`。 |
 | macOS | 使用 Steam 默认安装路径，双击 `重新安装.command`。脚本调用 `/usr/bin/python3`。 | 在解压目录双击对应版本的回退工具，或双击 `还原原版.command` 卸载。请保留整个解压目录。 |
 
-**试用版**支持从 1.4.0 或 1.4.1-aim.1 直接升级。两个平台均可回退至 1.4.0，Mac 还可用 `回退至1.4.1-aim.1.command` 切回上一试用版。**正式版**支持从 1.3.1 或 1.3.2 升级，可回退至 1.3.2。
+**从旧版升级**　1.3.1、1.3.2、1.4.0、1.4.1-aim.1 和 1.4.1-preview.2 都能直接升级到 1.4.1，已有设置会保留。两个平台均可回退至 [1.4.0](https://github.com/qisumi/hollow-knight-lantern/releases/tag/v1.4.0)。Mac 也可用 `回退至1.4.1-aim.1.command` 切回早期自动锁定版。
 
 Windows 安装器未签名，尚未在 Windows 实机验证。游戏版本不符或已安装其他加载器时，请先停止安装。[Windows 安装与修复](docs/windows/先读我.txt) · [Mac 回退方法](docs/使用说明.md#切回旧地图或卸载)
 
 ## 第一次找收集品
 
 1. **打开手札**　读档后按 `G` 或短按左摇杆，游戏会暂停。也可以从「暂停 → 选项 → 寻路手札」进入。
-2. **选定目标**　左右切分类，上下选物品，选中即追踪。按 `V` 或手柄 `A` 查看整条路线。试用版中，选中合并的店铺时，手柄先按 `A` 看清单，再按一次看路线。
+2. **选定目标**　左右切分类，上下选物品，选中即追踪。按 `V` 或手柄 `A` 查看整条路线。选中合并的店铺时，手柄先按 `A` 看清单，再按一次看路线。
 3. **跟着菱形走**　按 `Esc` 或手柄 `B` 返回。白点是你，空心菱形是下一步，画面边缘的箭头指向视野外的目标。
 
 ![从十字路鹿角虫站前往苍绿之径的大黄蜂战场，金线给出途经房间](docs/screenshots/map.png)
@@ -65,7 +62,7 @@ Windows 安装器未签名，尚未在 Windows 实机验证。游戏版本不符
 
 ### 商店清单
 
-试用版中，同一家店有多件符合筛选的商品时，右栏只留一行。比如斯莱店内还有 14 件没买，选中这一行就能看出手头的吉欧能买几件、买齐现货还差多少。只剩一件时直接显示物品。左栏统计仍按件计算。
+同一家店有多件符合筛选的商品时，右栏只留一行。比如斯莱店内还有 14 件没买，选中这一行就能看出手头的吉欧能买几件、买齐现货还差多少。只剩一件时直接显示物品。左栏统计仍按件计算。
 
 | 同一家店只占一行 | 按回车或手柄 `A` 展开清单 |
 | --- | --- |
@@ -79,7 +76,7 @@ Windows 安装器未签名，尚未在 Windows 实机验证。游戏版本不符
 
 | 长椅传送 | 旅途设置 |
 | --- | --- |
-| ![以蛾翼披风为目标时，小镇广场排在推荐列表首位](docs/screenshots/bench.png) | ![试用版的八项旅途设置均可独立切换](docs/screenshots/settings.png) |
+| ![以蛾翼披风为目标时，小镇广场排在推荐列表首位](docs/screenshots/bench.png) | ![八项旅途设置均可独立切换](docs/screenshots/settings.png) |
 
 在全境图的长椅图层选中已记录且当前可用的椅子，按 `T` 或按下右摇杆，可直接在传送页选中它。普通图针引路依旧是步行导航。
 
@@ -88,9 +85,9 @@ Windows 安装器未签名，尚未在 Windows 实机验证。游戏版本不符
 
 ### 旅途设置
 
-按 `G → T → 右` 或依次按下左摇杆、右摇杆、方向键右，进入「旅途设置」。上下选择，按回车或手柄 `A` 切换。试用版八项默认开启，升级保留已经保存的选择。设置保存在本机，各存档共用。
+按 `G → T → 右` 或依次按下左摇杆、右摇杆、方向键右，进入「旅途设置」。上下选择，按回车或手柄 `A` 切换。八项默认开启，升级保留已经保存的选择。设置保存在本机，各存档共用。
 
-**试用版的四项辅助可以分别调整。**
+**四项辅助可以分别调整。**
 
 | 功能 | 操作与效果 |
 | --- | --- |
@@ -124,7 +121,7 @@ Windows 安装器未签名，尚未在 Windows 实机验证。游戏版本不符
 | 打开手札 / 合上手札 | `G` / `Esc` | 短按左摇杆 / `B` |
 | 切换类别 / 选择目标 | 左右 / 上下 | 十字键或摇杆 |
 | 切换本室图与舆图 | `V` | `A`，合并店铺时按两次 |
-| 试用版展开商店清单 / 返回 | 回车 / `Esc` | `A` / `B` |
+| 展开商店清单 / 返回 | 回车 / `Esc` | `A` / `B` |
 | 本室图筛选未收集、本区遗漏、可尝试、已收集 | `/` | `X` |
 | 展开全境图 / 返回舆图 | `M` | 舆图页按 `X` |
 | 打开旅人笔记 | `F` | 轻按 `Y` |
@@ -158,10 +155,10 @@ make test
 | --- | --- |
 | `make build` | 编译到 `artifacts/Release/Lantern.dll`，不修改游戏 |
 | `make test` | 在本机运行数据、商店、挥击、安装器、长椅和路线测试，使用合成数据，无需游戏或存档 |
-| `make verify` | 编译、测试，并与试用版 DLL 的 SHA-256 比对 |
+| `make verify` | 编译、测试，并与正式版 DLL 的 SHA-256 比对 |
 | `make windows` | 使用 Go 1.22 或更高版本交叉构建 Windows x64 安装包，输出到 `artifacts/` |
-| `make package` | 通过发布校验后生成 `artifacts/Lantern-1.4.1-preview.2.zip`，含回退工具 |
-| `make dist` | 构建双平台 ZIP，核对安装包、回退组件和内嵌资源，在 `artifacts/1.4.1-preview.2/github/` 生成四个发布文件，不推送 |
+| `make package` | 通过发布校验后生成 `artifacts/Lantern-1.4.1.zip`，含回退工具 |
+| `make dist` | 构建双平台 ZIP，核对安装包、回退组件和内嵌资源，在 `artifacts/1.4.1/github/` 生成四个发布文件，不推送 |
 | `./tools/dotnet.sh build Lantern.sln -c Release -m:1` | 从命令行编译整个解决方案 |
 
 默认从下列 Steam 安装目录读取引用。游戏位于其他位置时，可运行 `HK_MANAGED="/实际路径/Managed" make build`。此选项只调整编译依赖，安装脚本仍按本机 Steam 路径和版本检查。
@@ -194,9 +191,9 @@ make test
 
 ### 发布和回退
 
-`make build` 和 `make test` 适合日常修改。构建校验绑定 1.4.1-preview.2，改动 DLL 后校验失败属于预期行为。发布新版时同步更新 [加载版本](src/Survey.cs)、[安装器中的版本与摘要](installer/manage.py)、[打包清单](tools/package.py)、回退命令和文档。保留上一版的摘要，确保安装器能识别旧版本。
+`make build` 和 `make test` 适合日常修改。构建校验绑定 1.4.1，改动 DLL 后校验失败属于预期行为。发布新版时同步更新 [加载版本](src/Survey.cs)、[安装器中的版本与摘要](installer/manage.py)、[打包清单](tools/package.py)、回退命令和文档。保留上一版的摘要，确保安装器能识别旧版本。
 
-`make package` 从本机忽略目录 `.local/` 取用七份手札旧 DLL 和两份原版加载清单。新克隆可从上方 1.4.1-preview.2 的 macOS 安装包中取出 `组件/Lantern-*.dll` 和 `本机备份/*.json`，保持目录结构放入 `.local/`。文件会逐项校验。`make windows` 会从 `.local/组件/` 取用 `Lantern-1.4.0.dll` 并执行安装器回归测试。单独运行 `make build` 和 `make test` 不需要这些文件。
+`make package` 从本机忽略目录 `.local/` 取用七份手札旧 DLL 和两份原版加载清单。新克隆可从上方 1.4.1 的 macOS 安装包中取出 `组件/Lantern-*.dll` 和 `本机备份/*.json`，保持目录结构放入 `.local/`。文件会逐项校验。`make windows` 会从 `.local/组件/` 取用 `Lantern-1.4.0.dll` 并执行安装器回归测试。单独运行 `make build` 和 `make test` 不需要这些文件。
 
 安装或回退前先退出游戏，解压后使用发布目录中的 `.command` 工具。仓库里的 `installer/commands` 仅供打包。游戏程序集、个人存档、旧版二进制和构建缓存均不进入 Git。路网与长椅数据的来源和许可见 [路网说明](docs/来源与许可/房间与通路.txt) 和 [长椅说明](docs/来源与许可/长椅.txt)。
 

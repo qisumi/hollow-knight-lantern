@@ -4,8 +4,9 @@ P = pathlib.Path
 here = P(__file__).resolve().parent
 contents = P.home() / 'Library/Application Support/Steam/steamapps/common/Hollow Knight/hollow_knight.app/Contents'
 backup = here.parent / '本机备份'
-version = '1.4.1-preview.2'
-dll_hash = '590166d234a39dea8a3e25aa6aa41cc41a841e02a6405caba42480e7576f3b13'
+version = '1.4.1'
+dll_hash = 'e1d747633346e0c3ba85f90163c21c83d49e1b92110d2a071a492d9a832ea63f'
+preview_hash = '590166d234a39dea8a3e25aa6aa41cc41a841e02a6405caba42480e7576f3b13'
 aim_hash = 'dcce6f0e2b6c2f373c81e34a7399aedacc6b8264b8b4538928471388d8fac4ae'
 atlas_hash = '5d797474342af923b5d5f7811a08fa5e183c5ad33cdd9ce77210520ada0af5af'
 geo_hash = '1d10a76d5ab7ba3ec5bb5aa16521d3fa95116cbfb3e03a82c6c1b7f46604836e'
@@ -60,7 +61,7 @@ def manage(app, base, action):
     require(not base.is_symlink(),'备份路径异常。')
     old={lib:lib.read_bytes() if lib.exists() else None}
     versions={sha:name for name,sha in targets.values()}
-    versions.update({previous_hash:'1.0',dll_hash:version})
+    versions.update({previous_hash:'1.0',preview_hash:'1.4.1-preview.2',dll_hash:version})
     current=versions.get(digest(old[lib])) if old[lib] is not None else None
     require(old[lib] is None or current,'检测到另一个同名组件，未覆盖。')
     mod=None
@@ -128,11 +129,11 @@ def manage(app, base, action):
         'install':f'已安装《寻路手札》{version}。读档后按 G → T → 右，可在旅途设置调整自动锁定、骨钉延伸、攻击间隔和辅助下劈。',
         'aim':'已切回《寻路手札》1.4.1-aim.1 自动锁定试用版。运行「重新安装」可切回新版。',
         'stable':'已切回《寻路手札》1.4.0 正式版。保留原有地图、长椅记录与旅途设置。',
-        'classic':'已切回《寻路手札》1.3.2，保留长椅历史与旅途设置。运行「重新安装」可切回试用版。',
+        'classic':'已切回《寻路手札》1.3.2，保留长椅历史与旅途设置。运行「重新安装」可切回 1.4.1 正式版。',
         'benches':'已切回《寻路手札》1.3.1，保留长椅历史，死亡时沿用原版吉欧规则。',
         'previous':'已切回《寻路手札》1.3，长椅会按到访记录推断。已保存的长椅记录仍会保留。',
-        'lastmap':'已切回《寻路手札》1.2 新地图。双击「重新安装」可切回试用版。',
-        'rollback':'已切回《寻路手札》1.1 旧地图，保留手柄和暂停界面。运行「重新安装」可切回试用版。',
+        'lastmap':'已切回《寻路手札》1.2 新地图。双击「重新安装」可切回 1.4.1 正式版。',
+        'rollback':'已切回《寻路手札》1.1 旧地图，保留手柄和暂停界面。运行「重新安装」可切回 1.4.1 正式版。',
         'restore':'已移除《寻路手札》，原版清单已通过校验。存档保持不变。'
     }[action])
 if __name__=='__main__':

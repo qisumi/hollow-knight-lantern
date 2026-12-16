@@ -62,6 +62,22 @@ class InstallerTest(unittest.TestCase):
         for name, data in self.originals.items():
             self.assertEqual((self.data / name).read_bytes(), data)
 
+    def test_direct_upgrade_from_preview(self):
+        self.apply("install")
+        preview = b"Lantern-1.4.1-preview.2"
+        self.m.preview_hash = self.m.digest(preview)
+        self.dll.write_bytes(preview)
+        manifests = {name: (self.data / name).read_bytes() for name in self.originals}
+        self.apply("install")
+        self.assertEqual(self.dll.read_bytes(), b"Lantern")
+        for name, original in self.originals.items():
+            self.assertEqual((self.data / name).read_bytes(), manifests[name])
+            self.assertEqual((self.backup / name).read_bytes(), original)
+        self.apply("stable")
+        self.assertEqual(self.dll.read_bytes(), b"Lantern-1.4.0")
+        self.apply("restore")
+        self.assertFalse(self.dll.exists())
+
     def test_external_edit_survives(self):
         self.apply("install")
         manifest = self.data / "RuntimeInitializeOnLoads.json"
@@ -77,14 +93,14 @@ class InstallerTest(unittest.TestCase):
             self.apply("install")
         self.assertFalse(self.dll.exists())
 
-    def test_bad_aim_retains_preview(self):
+    def test_bad_aim_retains_current(self):
         self.apply("install")
         (self.m.here / "Lantern-1.4.1-aim.1.dll").write_bytes(b"corrupt")
         with self.assertRaises(RuntimeError):
             self.apply("aim")
         self.assertEqual(self.dll.read_bytes(), b"Lantern")
 
-    def test_bad_stable_retains_preview(self):
+    def test_bad_stable_retains_current(self):
         self.apply("install")
         (self.m.here / "Lantern-1.4.0.dll").write_bytes(b"corrupt")
         with self.assertRaises(RuntimeError):

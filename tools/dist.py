@@ -63,7 +63,7 @@ def stage():
         offset = int.from_bytes(setup[60:64], "little")
         require(setup[:2] == b"MZ" and setup[offset:offset+6] == b"PE\x00\x00\x64\x86",
                 "需要 Windows x64 安装器")
-        require(artifact in setup and prior in setup, "Windows 安装器缺少试用版或回退组件")
+        require(artifact in setup and prior in setup, "Windows 安装器缺少正式版或回退组件")
         require(win.read(PREFIX + "安装与使用说明.pdf") == GUIDE.read_bytes(), "说明与安装包不匹配")
         require(not any(n.lower().endswith((".dll", ".json")) for n in win.namelist()),
                 "Windows 包不应携带独立 DLL 或 Mac 游戏清单")

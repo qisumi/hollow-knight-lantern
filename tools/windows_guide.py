@@ -14,7 +14,7 @@ for key,f,n in [('H','STHeiti Medium.ttc',1),('L','STHeiti Light.ttc',1),('S','S
 W,H=A4
 c=canvas.Canvas(str(dest),pagesize=A4,pageCompression=1,invariant=1)
 c.setCreator('Lantern')
-c.setTitle('寻路手札 1.4.1-preview.2 ｜ 安装与使用说明');c.setAuthor('寻路手札');c.setSubject('Steam Windows 1.5.12620')
+c.setTitle('寻路手札 1.4.1 ｜ 安装与使用说明');c.setAuthor('寻路手札');c.setSubject('Steam Windows 1.5.12620')
 ink='#102437';text='#233946';soft='#445F69';paper='#FAF9F4';blue='#2F5966';gold='#876126';rule='#B9C9C8';cream='#EFDEB1';white='#FFFFFF';lt='#E8F0EE'
 l=40;r=W-40;m=W/2;bw=r-l
 def color(a):return HexColor(a)
@@ -43,7 +43,7 @@ def motif(x,y,k):
     mark(x,y,6,k);mark(x,y,1.7,k,True)
 def base(page,title,sec):
     box(0,0,W,H,paper);box(0,0,W,108,ink)
-    t(l,29,'L A N T E R N     /     1.4.1-preview.2','B',10,cream)
+    t(l,29,'L A N T E R N     /     1.4.1','B',10,cream)
     t(r,29,'HOLLOW KNIGHT     ·     STEAM   /   WINDOWS','B',9,cream,'right')
     line(l,42,m-41,42,'#627D89',.5);motif(m,42,cream);line(m+41,42,r,42,'#627D89',.5)
     t(l,83,title,'S',27,white)
@@ -93,10 +93,10 @@ def end():c.showPage()
 base(1,'寻路手札','安装与使用说明   /   开始')
 heading(144,'先确认游戏版本')
 lines(l,169,['适用于 Windows x64 的 Steam 版《空洞骑士》1.5.12620。建议将游戏语言设为简体中文。',
- '安装器未签名，运行前请确认试用包来源可信。无需安装 Python、.NET 或第三方 Mod 管理器。'])
+ '安装器未签名，运行前请确认安装包来源可信。无需安装 Python、.NET 或第三方 Mod 管理器。'])
 line(l,207,r,207)
 item(234,'01','完全退出游戏，解压 ZIP',['右键压缩包，选择「全部解压」。打开解压后的「寻路手札」文件夹。'])
-item(292,'02','双击 Lantern.exe，确认目录',['确认目录后选「是」。支持升级手札 1.3.1、1.3.2、1.4.0 和 1.4.1-aim.1。',
+item(292,'02','双击 Lantern.exe，确认目录',['选「是」安装。支持从 1.3.1、1.3.2、1.4.0、1.4.1-aim.1 或 1.4.1-preview.2 升级。',
  '没找到游戏时，在 Steam 库右键游戏，选「管理 → 浏览本地文件」，手动选择 hollow_knight.exe。'])
 item(368,'03','从 Steam 正常启动',['读档后按 G 或短按左摇杆，打开手札会自动暂停。以后无需重复运行安装器。'])
 shot(l+2,419,252,'options')

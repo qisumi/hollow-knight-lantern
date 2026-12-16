@@ -14,7 +14,7 @@ public static class Loader {
         var o=new GameObject("Wayfinder.Lantern");
         UnityEngine.Object.DontDestroyOnLoad(o);
         o.AddComponent<Survey>();
-        Debug.Log("[Lantern] Loaded 1.4.1-preview.2 / "+Application.version);
+        Debug.Log("[Lantern] Loaded 1.4.1 / "+Application.version);
     }
 }
 public sealed partial class Survey:MonoBehaviour {

@@ -14,7 +14,7 @@ var open = syscall.NewLazyDLL("comdlg32.dll").NewProc("GetOpenFileNameW")
 
 func wide(s string) *uint16 { v, _ := syscall.UTF16PtrFromString(s); return v }
 func msg(s string, flags uintptr) uintptr {
-	title := wide("寻路手札  1.4.1-preview.2   |   Steam · Windows")
+	title := wide("寻路手札  1.4.1   |   Steam · Windows")
 	body := wide(s)
 	result, _, _ := dialog.Call(0, uintptr(unsafe.Pointer(body)), uintptr(unsafe.Pointer(title)), flags|0x10000)
 	runtime.KeepAlive(title)
@@ -108,22 +108,22 @@ func run() error {
 	remove, rollback := false, false
 	switch p.installed {
 	case 0:
-		if msg("安装《寻路手札》1.4.1-preview.2？\n\n"+root+"\n\n将备份两份原版加载清单、写入 Lantern.dll 并登记加载入口。安装器不访问存档。", 0x24) != 6 {
+		if msg("安装《寻路手札》1.4.1？\n\n"+root+"\n\n将备份两份原版加载清单、写入 Lantern.dll 并登记加载入口。安装器不访问存档。", 0x24) != 6 {
 			return nil
 		}
 	case 3:
 		if p.upgradeFrom != "" {
-			if msg("发现《寻路手札》"+p.upgradeFrom+"，升级到 1.4.1-preview.2？\n\n"+root+"\n\n同一家商店的目标合并显示。自动锁定、骨钉延伸、攻击间隔缩短和辅助下劈默认开启，保留已有设置。", 0x24) != 6 {
+			if msg("发现《寻路手札》"+p.upgradeFrom+"，升级到 1.4.1？\n\n"+root+"\n\n同一家商店的目标合并显示。自动锁定、骨钉延伸、攻击间隔缩短和辅助下劈默认开启，保留已有设置。", 0x24) != 6 {
 				return nil
 			}
 			break
 		}
 		if previous() != nil {
-			switch msg("《寻路手札》1.4.1-preview.2 已安装。\n\n"+root+"\n\n是　卸载并恢复原版\n否　查看回退至 1.4.0 的选项\n取消　保持现状", 0x223) {
+			switch msg("《寻路手札》1.4.1 已安装。\n\n"+root+"\n\n是　卸载并恢复原版\n否　查看回退至 1.4.0 的选项\n取消　保持现状", 0x223) {
 			case 6:
 				remove = true
 			case 7:
-				if msg("确认回退至《寻路手札》1.4.0？\n\n切回正式版，保留长椅记录与旅途设置。再次运行本安装器可重新升级。", 0x124) != 6 {
+				if msg("确认回退至《寻路手札》1.4.0？\n\n回到上一正式版，保留长椅记录与旅途设置。再次运行本安装器可重新升级。", 0x124) != 6 {
 					return nil
 				}
 				rollback = true
@@ -131,7 +131,7 @@ func run() error {
 				return nil
 			}
 		} else {
-			if msg("《寻路手札》1.4.1-preview.2 已安装。\n\n"+root+"\n\n是否卸载手札并恢复原版清单？\n选择“否”保留当前安装。", 0x124) != 6 {
+			if msg("《寻路手札》1.4.1 已安装。\n\n"+root+"\n\n是否卸载手札并恢复原版清单？\n选择“否”保留当前安装。", 0x124) != 6 {
 				return nil
 			}
 			remove = true
