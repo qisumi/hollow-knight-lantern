@@ -1,6 +1,7 @@
 // No save file or Unity runtime. Only expose the API surface the tested sources use.
 namespace UnityEngine {
     public readonly record struct Vector2(float x, float y);
+    public readonly record struct Vector3(float x, float y, float z);
     public static class Debug {
         public static void Log(string text) => Console.WriteLine(text);
         public static void LogWarning(string text) => throw new Exception(text);
@@ -36,8 +37,16 @@ namespace HutongGames.PlayMaker {
     public class FsmStateAction { public bool Enabled=true; }
     public class SendEventByName:FsmStateAction {}
 }
+public class NailSlash(float x,float y,float z) {
+    public static implicit operator bool(NailSlash n)=>n!=null;
+    public UnityEngine.Vector3 scale=new(x,y,z);
+}
 public class HeroController {
     public static implicit operator bool(HeroController h)=>h!=null;
+    public float ATTACK_COOLDOWN_TIME=.41f, ATTACK_COOLDOWN_TIME_CH=.25f,
+                 ATTACK_DURATION=.35f, ATTACK_DURATION_CH=.28f;
+    public NailSlash normalSlash=new(1.6f,1.65f,0),alternateSlash=new(1.26f,1.42f,0),
+        upSlash=new(1.15f,1.4f,1),downSlash=new(1.13f,1.28f,1),wallSlash=new(-1.62f,1.65f,1);
     public UnityEngine.GameObject heroDeathPrefab=new();
     public class HeroState {public bool dead=true;}
     public HeroState cState=new();

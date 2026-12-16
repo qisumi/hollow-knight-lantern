@@ -22,7 +22,7 @@ package: verify
 .PHONY: windows
 windows: build
 	cp artifacts/Release/Lantern.dll windows/Lantern.dll
-	cp .local/组件/Lantern-1.3.2.dll windows/Lantern-1.3.2.dll
+	cp .local/组件/Lantern-1.4.0.dll windows/Lantern-1.4.0.dll
 	cd windows && go test ./...
 	cd windows && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags="-H windowsgui" -o ../artifacts/Lantern.exe .
 	$(PYTHON) tools/package_windows.py

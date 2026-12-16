@@ -34,7 +34,8 @@ class InstallerTest(unittest.TestCase):
         m.manifests = {name: m.digest(data) for name, data in self.originals.items()}
         for name, data in self.originals.items():
             (self.data / name).write_bytes(data)
-        for version, key in [("", "dll_hash"), ("-1.3.2", "geo_hash"), ("-1.3.1", "bench_hash"), ("-1.3", "prior_hash"),
+        for version, key in [("", "dll_hash"), ("-1.4.1-aim.1", "aim_hash"),
+                             ("-1.4.0", "atlas_hash"), ("-1.3.2", "geo_hash"), ("-1.3.1", "bench_hash"), ("-1.3", "prior_hash"),
                              ("-1.2", "map_hash"), ("-1.1", "legacy_hash")]:
             data = ("Lantern" + version).encode()
             (m.here / ("Lantern" + version + ".dll")).write_bytes(data)
@@ -45,7 +46,9 @@ class InstallerTest(unittest.TestCase):
             self.m.manage(self.app, self.backup, action)
 
     def test_install_switch_and_restore(self):
-        for action, version in [("install",""), ("install",""), ("classic","-1.3.2"),
+        for action, version in [("install",""), ("install",""), ("aim","-1.4.1-aim.1"),
+                                ("install",""), ("stable","-1.4.0"),
+                                ("install",""), ("classic","-1.3.2"),
                                 ("install",""), ("benches","-1.3.1"), ("previous","-1.3"),
                                 ("lastmap","-1.2"), ("rollback","-1.1"), ("install","")]:
             self.apply(action)
@@ -73,3 +76,17 @@ class InstallerTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.apply("install")
         self.assertFalse(self.dll.exists())
+
+    def test_bad_aim_retains_preview(self):
+        self.apply("install")
+        (self.m.here / "Lantern-1.4.1-aim.1.dll").write_bytes(b"corrupt")
+        with self.assertRaises(RuntimeError):
+            self.apply("aim")
+        self.assertEqual(self.dll.read_bytes(), b"Lantern")
+
+    def test_bad_stable_retains_preview(self):
+        self.apply("install")
+        (self.m.here / "Lantern-1.4.0.dll").write_bytes(b"corrupt")
+        with self.assertRaises(RuntimeError):
+            self.apply("stable")
+        self.assertEqual(self.dll.read_bytes(), b"Lantern")

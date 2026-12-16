@@ -62,8 +62,8 @@ func TestLifecycle(t *testing.T) {
 		t.Fatal(err)
 	}
 	old := current(3)
-	if old.upgradeFrom != "1.3.2" || !bytes.Equal(old.changes[0].before, previous()) {
-		t.Fatal("did not detect published 1.3.2")
+	if old.upgradeFrom != "1.4.0" || !bytes.Equal(old.changes[0].before, previous()) {
+		t.Fatal("did not detect published 1.4.0")
 	}
 	if err := old.apply(false); err != nil {
 		t.Fatal(err)

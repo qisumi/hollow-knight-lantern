@@ -46,9 +46,9 @@ category	name	scene	rule	hint	x	y	prereq
 幼虫	幼虫·爱之塔中瓶	Ruins2_11	s:Ruins2_11:Grub Bottle 2	用爱之钥开门，击败收藏家。到塔顶把三个玻璃瓶全部敲开。	55.17	135.61	b:hasLoveKey|b:openedLoveDoor|b:collectorDefeated
 幼虫	幼虫·爱之塔右瓶	Ruins2_11	s:Ruins2_11:Grub Bottle	用爱之钥开门，击败收藏家。到塔顶把三个玻璃瓶全部敲开。	64.14	135.61	b:hasLoveKey|b:openedLoveDoor|b:collectorDefeated
 面具碎片	面具碎片·斯莱 150	Room_shop	b:slyShellFrag1	花 150 吉欧购买第一块碎片。	17.49	6.41	b:slyRescued&i:geo:150
-面具碎片	面具碎片·斯莱 500	Room_shop	b:slyShellFrag2	花 500 吉欧购买第二块碎片。	17.49	6.41	b:slyRescued&i:geo:500&b:slyShellFrag1
-面具碎片	面具碎片·斯莱 800	Room_shop	b:slyShellFrag3	先交店主的钥匙，花 800 吉欧购买第三块碎片。	17.49	6.41	b:slyRescued&i:geo:800&b:slyShellFrag2&b:gaveSlykey|b:slyRescued&i:geo:800&b:slyShellFrag2&b:hasSlykey
-面具碎片	面具碎片·斯莱 1500	Room_shop	b:slyShellFrag4	先交店主的钥匙，花 1500 吉欧购买第四块碎片。	17.49	6.41	b:slyRescued&i:geo:1500&b:slyShellFrag3&b:gaveSlykey|b:slyRescued&i:geo:1500&b:slyShellFrag3&b:hasSlykey
+面具碎片	面具碎片·斯莱 500	Room_shop	b:slyShellFrag2	先买下第一块面具碎片，再花 500 吉欧买第二块。	17.49	6.41	b:slyRescued&i:geo:500&b:slyShellFrag1
+面具碎片	面具碎片·斯莱 800	Room_shop	b:slyShellFrag3	先买下第二块面具碎片并交出店主的钥匙，再花 800 吉欧买第三块。	17.49	6.41	b:slyRescued&i:geo:800&b:slyShellFrag2&b:gaveSlykey
+面具碎片	面具碎片·斯莱 1500	Room_shop	b:slyShellFrag4	交出店主的钥匙并买下第三块面具碎片后，第四块售价 1500 吉欧。	17.49	6.41	b:slyRescued&i:geo:1500&b:slyShellFrag3&b:gaveSlykey
 面具碎片	面具碎片·先知	RestingGrounds_07	b:dreamReward7	收集 1500 精华后找先知，连续对话领完奖励。	22.87	9.55	i:dreamOrbs:1500
 面具碎片	面具碎片·虫爷爷	Crossroads_38	s:Crossroads_38:Heart Piece	救出 5 只幼虫后回到虫爷爷身边，捡起掉落的碎片。	31.42	5.2	i:grubsCollected:5
 面具碎片	面具碎片·温泉下方	Crossroads_13	s:Crossroads_13:Heart Piece	绕过钻地虫，用螳螂爪或二段跳到左上角。	6.38	24.18	b:hasWalljump|b:hasDoubleJump
@@ -62,7 +62,7 @@ category	name	scene	rule	hint	x	y	prereq
 面具碎片	面具碎片·蜂巢裂墙	Hive_04	s:Hive_04:Heart Piece	引蜂巢守卫冲向左边的裂墙，撞破后进去拾取。	130.99	96.33	b:hasWalljump
 面具碎片	面具碎片·娇嫩的花	Room_Mansion	s:Room_Mansion:Heart Piece	把花完好送到王后花园的墓前，再回来找灰色哀悼者。	22.22	8.22	b:xunFlowerGiven|b:xunRewardGiven|i:quakeLevel:1&b:hasAcidArmour&b:hasWalljump
 容器碎片	容器碎片·斯莱 550	Room_shop	b:slyVesselFrag1	在斯莱的商店花 550 吉欧购买。	17.49	6.41	b:slyRescued&i:geo:550
-容器碎片	容器碎片·斯莱 900	Room_shop	b:slyVesselFrag2	交出店主的钥匙后，花 900 吉欧购买。	17.49	6.41	b:slyRescued&i:geo:900&b:slyVesselFrag1&b:gaveSlykey|b:slyRescued&i:geo:900&b:slyVesselFrag1&b:hasSlykey
+容器碎片	容器碎片·斯莱 900	Room_shop	b:slyVesselFrag2	先买下第一块容器碎片并交出店主的钥匙，再花 900 吉欧买第二块。	17.49	6.41	b:slyRescued&i:geo:900&b:slyVesselFrag1&b:gaveSlykey
 容器碎片	容器碎片·先知	RestingGrounds_07	b:dreamReward5	收集 700 精华后找先知领取。	22.87	9.55	i:dreamOrbs:700
 容器碎片	容器碎片·鹿角虫巢穴	Cliffs_03	b:vesselFragStagNest	开启其他鹿角虫车站后，乘鹿角虫到巢穴，沿底部寻找。	80.57	7.7	b:openedStagNest|b:openedCrossroads&b:openedGreenpath&b:openedFungalWastes&b:openedRoyalGardens&b:openedRestingGrounds&b:openedRuins1&b:openedRuins2&b:openedDeepnest&b:openedHiddenStation
 容器碎片	容器碎片·升降梯旁	Crossroads_37	s:Crossroads_37:Vessel Fragment	从泪水之城开启升降梯，出电梯后进入左边通道并走到尽头。	14.97	5.7	b:cityLift1

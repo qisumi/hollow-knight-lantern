@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../src/AimChoice.cs;../../src/ShopList.cs;../../src/NailReach.cs;../../src/NailTempo.cs" />
     <Compile Include="../../src/Atlas.cs;../../src/FieldGuide.cs;../../src/Seats.cs;../../src/SeatHistory.cs;../../src/KeepGeo.cs;../../src/Settings.cs" />
     <EmbeddedResource Include="../../src/data/*.tsv" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>

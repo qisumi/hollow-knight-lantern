@@ -120,7 +120,7 @@ public sealed partial class Survey {
         string more=a.route.Count>1?"   ·   余 "+a.route.Count+" 室":"";
         Title(name+more,cx,228,310,18,pearl);
         if(hint){
-            var clue=g.note!=null&&g.room==room&&a.Next==null?g.note.tip:g.hint;
+            var clue=g.note!=null&&g.room==room&&a.Next==null?TravelTip(g.note):g.hint;
             Text(clue,cx-157,246,314,80,clue.Length>54?14:16,silver,TextAnchor.UpperCenter,true);
         }
     }
@@ -128,6 +128,7 @@ public sealed partial class Survey {
         float mid=width*.5f, top=(height-900)*.5f, left=mid-680,right=mid+365;
         PaperGround(mid,top);
         if(battlePage!=null){BattleCard(mid,top);return;}
+        if(Shopping){ShopPage(mid,top);return;}
         if(reading){DrawNotes(mid,top);return;}
         if(travelling){TravelPage(mid,top);return;}
         Title(wide?overview?"圣  巢  全  境":"圣  巢  舆  图":"寻  路  手  札",mid,top+73,480,37,ivory);
@@ -157,12 +158,14 @@ public sealed partial class Survey {
                 if(sel){Center(fog,right+167,y+9,384,86,Fade(ice,.15f));Pin(new Vector2(right+10,y),7,pearl);}
                 Text(x.title,right+30,y-19,292,35,sel?22:20,sel?ivory:silver,TextAnchor.MiddleLeft);
                 string status=x.done?"已收集":x.room==null?"累计":x.path==null?"无通路":!x.Clear?"尚缺条件":x.Distance==0?"就在此处":x.Distance+" 室";
+                if(x.group!=null&&x.Clear&&!x.done)
+                    status+="   ·   "+(x.group.buyable==x.group.items.Count?"可买齐":"可买 "+x.group.buyable+" 件");
                 string detail=(x.room?.area??"碎片")+"   ·   "+status+(x.points==0?"":"   +"+x.points+"%");
                 Text(detail,right+31,y+11,286,28,16,sel?pearl:Fade(silver,.84f),TextAnchor.MiddleLeft);
             }
             if(a.view.Count==0)Title("此页暂无记录",right+155,top+350,290,20,silver);
             Div(right+162,top+746,270,.83f);
-            Title("上下    切换目标",right+162,top+781,300,18,silver);
+            Title(CanBrowse?"上下   切换目标      "+(padHints?icons[0]:"回车")+"   看清单":"上下    切换目标",right+162,top+781,300,18,CanBrowse?pearl:silver);
             }
             Title(room.area==room.Name?room.area:room.area+"   ·   "+room.Name,mid,top+160,626,27,ivory);
             Title((a.Tab=="吉欧矿"?"本室矿堆 "+a.goals.Count(x=>x.cat==a.Tab&&x.room==room&&!x.done):"本室遗漏 "+room.missed)+"    ·    "+"此地地形",mid,top+201,610,18,silver);
@@ -181,7 +184,7 @@ public sealed partial class Survey {
         Title("遗漏",mid-30,top+544,80,17,silver);
         Pin(new Vector2(mid+52,top+544),6,gold);
         Title(wide?"目的地":"下一步",mid+106,top+544,90,17,silver);
-        Title((padHints?icons[0]:"V")+(wide?"   返回手札":"   查看路线"),mid+226,top+544,135,17,silver);
+        Title(padHints&&CanBrowse?icons[0]+"   商店清单":(padHints?icons[0]:"V")+"   查看路线",mid+226,top+544,135,17,silver);
         Div(mid,top+584,403,.82f);
         var g=a.target;
         if(g!=null){
@@ -189,13 +192,18 @@ public sealed partial class Survey {
             string s=g.done?"已收集":g.room==null?"累计完成":g.path==null?"暂无通路":g.path.obstruction??(g.ready?Step():"尚缺条件");
             if(g.room!=null&&g.room!=room&&g.Clear&&!g.done)s+="    ·    余 "+g.Distance+" 室";
             Title(s,mid,top+682,602,22,pearl);
-            string how=(!wide&&g.room!=null&&g.room!=room?g.room.Name+"   ·   ":"")+g.hint;
+            if(g.group!=null){
+                Title(g.group.contents,mid,top+725,600,19,silver);
+                Title(g.group.budget,mid,top+761,608,19,g.done?silver:gold);
+            }else{
+            string how=(g.room!=null&&g.room!=room?g.room.Name+"   ·   ":"")+g.hint;
             int point=how.Length>75?17:how.Length>55?19:20;
             float run=wide?685:602;
             int measure=0;
             foreach(char ch in how)measure+=ch<128?point/2:point;
             if(measure>run+16&&measure<run*1.28f)run=measure*.57f;
             Text(how,mid-run/2,top+708,run,104,point,silver,TextAnchor.UpperCenter,true);
+            }
         }else Title("试试其他类别或范围",mid,top+682,625,24,silver);
         }
         var key=padHints?icons:keyboard;

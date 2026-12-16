@@ -1,10 +1,13 @@
 from pathlib import Path
+import sys
 from zipfile import ZipFile,ZIP_DEFLATED
 base=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(base/'installer'))
+import manage
 out=base/'artifacts'
 guide=base/'docs/windows/安装与使用说明.pdf'
 src=base
-dst=out/'寻路手札-1.4.0-Windows-x64-Steam.zip'
+dst=out/f'寻路手札-{manage.version}-Windows-x64-Steam.zip'
 def txt(s): return s.replace('\r\n','\n').replace('\n','\r\n').encode('utf-8-sig')
 with ZipFile(dst,'w',compression=ZIP_DEFLATED,compresslevel=8) as z:
     root='寻路手札/'
@@ -22,9 +25,9 @@ with ZipFile(dst,'w',compression=ZIP_DEFLATED,compresslevel=8) as z:
     for path in sorted((base/'windows').iterdir()):
         if path.name=='go.mod' or (path.suffix=='.go' and not path.name.endswith('_test.go')):
             z.write(path,extra+'源码/winsetup/'+path.name)
-    z.writestr(extra+'说明.txt',txt('''寻路手札 1.4.0  /  Windows Steam 版
+    z.writestr(extra+'说明.txt',txt(f'''寻路手札 {manage.version}  /  Windows Steam 版
 
-普通玩家只需运行压缩包解压后的 Lantern.exe。安装器内置手札组件和 1.3.2 回退版本，不含游戏原件或个人存档。
+普通玩家只需运行压缩包解压后的 Lantern.exe。安装器内置手札组件和 1.4.0 回退版本，不含游戏原件或个人存档。
 启动前会识别 Steam 游戏目录、正式版修订号和必要组件。安装时保留本机 Unity 清单的原始内容，追加 Lantern.dll 及 Wayfinder.Loader.Load 入口。
 中文字体优先使用游戏资源，缺失时尝试宋体和微软雅黑。手柄沿用游戏输入系统。
 配套 PDF 中的实机图来自手札的 Mac 游戏副本，供辨认游戏内入口和按键。
@@ -35,7 +38,7 @@ with ZipFile(dst,'w',compression=ZIP_DEFLATED,compresslevel=8) as z:
 $env:HK_MANAGED = 'D:\\SteamLibrary\\steamapps\\common\\Hollow Knight\\hollow_knight_Data\\Managed'
 dotnet build Lantern.csproj -c Release
 Copy-Item .\\artifacts\\Release\\Lantern.dll .\\winsetup\\Lantern.dll
-如需回退按钮，请把已发布的 1.3.2 手札 DLL 放在 winsetup 下，命名为 Lantern-1.3.2.dll。
+如需回退按钮，请把已发布的 1.4.0 手札 DLL 放在 winsetup 下，命名为 Lantern-1.4.0.dll。
 Set-Location .\\winsetup
 $env:GOOS = 'windows'
 $env:GOARCH = 'amd64'

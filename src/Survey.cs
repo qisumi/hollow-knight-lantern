@@ -14,7 +14,7 @@ public static class Loader {
         var o=new GameObject("Wayfinder.Lantern");
         UnityEngine.Object.DontDestroyOnLoad(o);
         o.AddComponent<Survey>();
-        Debug.Log("[Lantern] Loaded 1.4.0 / "+Application.version);
+        Debug.Log("[Lantern] Loaded 1.4.1-preview.2 / "+Application.version);
     }
 }
 public sealed partial class Survey:MonoBehaviour {
@@ -43,6 +43,9 @@ public sealed partial class Survey:MonoBehaviour {
     void Tick(){
         active=arenaOnly=false;
         gm=GameManager.UnsafeInstance;
+        SyncReach();
+        SyncTempo();
+        SyncAim();
         ObserveSaves(gm);
         WatchDeath(gm?gm.hero_ctrl:null);
         if(gm==null)return;
@@ -94,6 +97,7 @@ public sealed partial class Survey:MonoBehaviour {
         due=Time.unscaledTime+.65f;
         var old=a.target;
         a.Scan(gm.playerData,gm.sceneData,room,CurrentGate(),ReadLive);
+        if(!Shopping)browsing=null;
         routesDirty=true;
         if(old!=null&&old.done&&old!=a.target&&a.filter!=3)Notice("已收集   ·   "+old.title);
     }

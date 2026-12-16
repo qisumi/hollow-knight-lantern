@@ -83,7 +83,7 @@ public sealed partial class Survey {
         Emblem(n.icon,cx,top+283,88,color);
         Title(n.title,cx,top+409,274,24,pearl);
         Title(n.room.area,cx,top+452,282,19,silver);
-        Text(n.tip,cx-135,top+499,270,183,19,ivory,TextAnchor.UpperCenter,true);
+        Text(TravelTip(n),cx-135,top+499,270,183,19,ivory,TextAnchor.UpperCenter,true);
         Div(cx,top+700,257,.74f);
         Title((padHints?icons[3]+" 后按 "+icons[2]:"F 后按 R")+"   恢复收集目标",cx,top+756,278,17,silver);
     }

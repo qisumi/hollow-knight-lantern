@@ -16,11 +16,17 @@ var components embed.FS
 
 var payload, payloadError = components.ReadFile("Lantern.dll")
 
+const windowsAim1 = "dcce6f0e2b6c2f373c81e34a7399aedacc6b8264b8b4538928471388d8fac4ae"
+const windows140 = "5d797474342af923b5d5f7811a08fa5e183c5ad33cdd9ce77210520ada0af5af"
 const windows131 = "42d83617ab3b3aa64d2205b536abfb0d25c0acbb7302ef93738e23f163846501"
 const windows132 = "1d10a76d5ab7ba3ec5bb5aa16521d3fa95116cbfb3e03a82c6c1b7f46604836e"
 
 func priorVersion(data []byte) string {
 	switch fmt.Sprintf("%x", sha256.Sum256(data)) {
+	case windowsAim1:
+		return "1.4.1-aim.1"
+	case windows140:
+		return "1.4.0"
 	case windows131:
 		return "1.3.1"
 	case windows132:
@@ -29,11 +35,10 @@ func priorVersion(data []byte) string {
 	return ""
 }
 
-// A developer build can omit the old binary. Only enable rollback when it
-// matches the previously published payload, including its complete byte count.
+// Only roll back to a verified copy of the published map release.
 func previous() []byte {
-	data, err := components.ReadFile("Lantern-1.3.2.dll")
-	if err != nil || priorVersion(data) != "1.3.2" {
+	data, err := components.ReadFile("Lantern-1.4.0.dll")
+	if err != nil || priorVersion(data) != "1.4.0" {
 		return nil
 	}
 	return data
@@ -212,7 +217,7 @@ func replace(c change) error {
 func (p *plan) rollback() error {
 	prior := previous()
 	if p.installed != 3 || p.upgradeFrom != "" || len(prior) == 0 || !bytes.Equal(p.changes[0].before, payload) {
-		return fmt.Errorf("未找到完整的 1.4.0 安装或可用的 1.3.2 回退组件。")
+		return fmt.Errorf("未找到完整的试用版安装或可用的 1.4.0 回退组件。")
 	}
 	p.changes[0].after = prior
 	return p.apply(false)

@@ -55,6 +55,9 @@ internal sealed class Path {
 }
 internal sealed class Goal {
     public Note note;
+    public ShopList group;
+    public Offer offer;
+    public ShopList Vendor=>offer!=null&&offer.shop.room==room?offer.shop:null;
     public string cat,title,hint,rule,need,baseHint;
     public Room room,origin;
     public Vector2 xy,initial;
@@ -149,6 +152,7 @@ internal sealed partial class Atlas {
         foreach(var x in goals){totals[x.cat]++; if(x.cat!="吉欧矿")mainTotal++;}
         totals["就近"]=mainTotal;totals["112%"]=112;
         Guides();
+        BindShops();
     }
     Edge Link(Room a,Room b,string exit,string entry,Vector2 xy){
         var e=new Edge{a=a,b=b,exit=exit,entry=entry,xy=xy}; a.exits.Add(e);edges.Add(e);return e;
@@ -320,6 +324,7 @@ internal sealed partial class Atlas {
             view.Add(x);
         }
         view.Sort((a,b)=>a.Score!=b.Score?a.Score.CompareTo(b.Score):a.order.CompareTo(b.order));
+        GroupPurchases();
         if(Following){
             if(!renew&&delta==0){Trace();return;}
             target=previous;previous=null;pinned=previousPin;

@@ -8,7 +8,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from package import DLL, PREVIOUS, ROOT, check, manage
 
-VERSION = "1.4.0"
+VERSION = manage.version
 BUILD = ROOT / "artifacts"
 OUT = BUILD / VERSION / "github"
 MAC = BUILD / f"Lantern-{VERSION}.zip"
@@ -47,7 +47,7 @@ def stage():
         for version, digest in PREVIOUS.items():
             data = mac.read(PREFIX + f"组件/Lantern-{version}.dll")
             require(sha256(data).hexdigest() == digest, "回退组件不匹配 " + version)
-        prior = mac.read(PREFIX + "组件/Lantern-1.3.2.dll")
+        prior = mac.read(PREFIX + "组件/Lantern-1.4.0.dll")
         for name, digest in manage.manifests.items():
             require(sha256(mac.read(PREFIX + "本机备份/" + name)).hexdigest() == digest, name)
         for launcher in (ROOT / "installer/commands").glob("*.command"):
@@ -63,7 +63,7 @@ def stage():
         offset = int.from_bytes(setup[60:64], "little")
         require(setup[:2] == b"MZ" and setup[offset:offset+6] == b"PE\x00\x00\x64\x86",
                 "需要 Windows x64 安装器")
-        require(artifact in setup and prior in setup, "Windows 安装器缺少正式版或回退组件")
+        require(artifact in setup and prior in setup, "Windows 安装器缺少试用版或回退组件")
         require(win.read(PREFIX + "安装与使用说明.pdf") == GUIDE.read_bytes(), "说明与安装包不匹配")
         require(not any(n.lower().endswith((".dll", ".json")) for n in win.namelist()),
                 "Windows 包不应携带独立 DLL 或 Mac 游戏清单")

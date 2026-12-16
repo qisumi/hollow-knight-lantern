@@ -108,7 +108,7 @@ category	name	scene	rule	hint	x	y	prereq
 绘图工具	代币标记	Room_mapper	b:hasMarker_y	伊塞尔达处购买，需 100 吉欧。先取得蛾翼披风。	19.84	7.25	b:openedMapperShop&b:hasDash&i:geo:100
 绘图工具	闪耀标记	Room_mapper	b:hasMarker_w	伊塞尔达处购买，需 210 吉欧。先取得蛾翼披风。	19.84	7.25	b:openedMapperShop&b:hasDash&i:geo:210
 重要物品	光蝇灯笼	Room_shop	b:hasLantern	斯莱处购买，需 1800 吉欧。	17.49	6.41	b:slyRescued&i:geo:1800
-重要物品	萨鲁巴的祝福	Room_Charm_Shop	b:salubraBlessing	萨鲁巴处购买，需 800 吉欧。收齐 40 枚护符后再来。	19.33	7.93	b:hasDash&i:charmsOwned:40&i:geo:800
+重要物品	萨鲁巴的祝福	Room_Charm_Shop	b:salubraBlessing	收齐 40 枚护符，买下萨鲁巴的第四个护符槽，再花 800 吉欧购买。	19.33	7.93	b:hasDash&i:charmsOwned:40&b:salubraNotch4&i:geo:800
 钥匙	典雅的钥匙	Room_shop	b:hasWhiteKey|b:usedWhiteKey	斯莱处购买，需 800 吉欧。先把店主的钥匙交给斯莱。	17.49	6.41	b:slyRescued&b:gaveSlykey&i:geo:800
 钥匙	简单钥匙·商店	Room_shop	b:slySimpleKey	斯莱处购买，需 950 吉欧。	17.49	6.41	b:slyRescued&i:geo:950
 绘图工具	守梦者图针	RestingGrounds_04	b:hasPinGuardian	调查守梦者的纪念碑，在地图上标出三位守梦者。	55.96	5.97	b:hasWalljump

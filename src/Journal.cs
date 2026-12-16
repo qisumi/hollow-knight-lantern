@@ -53,6 +53,7 @@ public sealed partial class Survey {
             if(fromEntry)padHints=present&&!pointer&&Keyboard.current?.anyKey.isPressed!=true;
             heldInput=h;
             battlePage=battle;
+            browsing=null;
             book=true;closing=wide=overview=reading=travelling=false;confirmSeat=null;noticeUntil=0;
             Disarm();
             h.inputActions.ClearInputState();
@@ -87,7 +88,7 @@ public sealed partial class Survey {
     void ReleaseBook(bool resume){
         if(!book)return;
         if(!resume)CancelTrip();
-        book=closing=quick=reading=travelling=false;battlePage=null;Disarm();
+        book=closing=quick=reading=travelling=false;battlePage=null;browsing=null;Disarm();
         var h=heldInput;heldInput=null;
         if(h){
             h.inputActions.ClearInputState();
@@ -107,8 +108,13 @@ public sealed partial class Survey {
         }
         priorFocus=null;
     }
-    void OnDisable(){WatchDeath(null);ObserveSaves(null);ReleaseBook(false);RemoveRow();}
+    void OnDisable(){
+        StopAim();StopReach();tempo?.Restore();tempo=null;pogo=null;
+        WatchDeath(null);ObserveSaves(null);ReleaseBook(false);RemoveRow();
+    }
     void LateUpdate(){
+        EndAimFrame();
+        AssistJump();
         try{
             if(book)BlockInput();
             if(hidePauseUntil>0){

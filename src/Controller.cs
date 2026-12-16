@@ -101,7 +101,8 @@ public sealed partial class Survey {
         var k=Keyboard.current;
         if(k==null)return false;
         if(k.gKey.wasPressedThisFrame||(book&&k.escapeKey.wasPressedThisFrame)){
-            if(book&&reading&&k.escapeKey.wasPressedThisFrame)LeaveGuide();
+            if(book&&Shopping&&k.escapeKey.wasPressedThisFrame)browsing=null;
+            else if(book&&reading&&k.escapeKey.wasPressedThisFrame)LeaveGuide();
             else if(book&&travelling&&k.escapeKey.wasPressedThisFrame)TravelBack();
             else if(book)CloseBook();else OpenBook();
         }
@@ -111,6 +112,15 @@ public sealed partial class Survey {
             BattleBack();
         }
         else if(!active)return false;
+        else if(book&&Shopping){
+            if(k.upArrowKey.wasPressedThisFrame)Browse(-1);
+            else if(k.downArrowKey.wasPressedThisFrame)Browse(1);
+            else if(k.pageUpKey.wasPressedThisFrame)Browse(-8);
+            else if(k.pageDownKey.wasPressedThisFrame)Browse(8);
+            else if(k.enterKey.wasPressedThisFrame||k.vKey.wasPressedThisFrame)ShopRoute();
+            else if(k.mKey.wasPressedThisFrame)ShopRoute(true);
+            else return false;
+        }
         else if(book&&reading){
             if(k.fKey.wasPressedThisFrame)LeaveGuide();
             else if(k.rKey.wasPressedThisFrame&&a.Following)AcceptDestination(a.target.note);
@@ -157,6 +167,7 @@ public sealed partial class Survey {
         else if(k.slashKey.wasPressedThisFrame)Range();
         else if(k.rKey.wasPressedThisFrame)Home();
         else if(k.bKey.wasPressedThisFrame){padHints=false;Detour();}
+        else if(book&&k.enterKey.wasPressedThisFrame&&CanBrowse)OpenShop();
         else if(book&&(k.vKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame))SwapMap();
         else if(book&&k.pageDownKey.wasPressedThisFrame)Cycle(8);
         else if(book&&k.pageUpKey.wasPressedThisFrame)Cycle(-8);
@@ -222,8 +233,15 @@ public sealed partial class Survey {
         if(tap!=0){
             padHints=true;
             if((tap&Press.Return)!=0){
-                if(reading&&!s.l)LeaveGuide();
+                if(Shopping&&!s.l)browsing=null;
+                else if(reading&&!s.l)LeaveGuide();
                 else if(travelling&&!s.l)TravelBack();else CloseBook();
+            }
+            else if(Shopping){
+                if((tap&Press.Map)!=0)ShopRoute();
+                else if((tap&Press.Filter)!=0)ShopRoute(true);
+                else if((tap&Press.Back)!=0)Browse(-8);
+                else if((tap&Press.Forward)!=0)Browse(8);
             }
             else if(reading){
                 if((tap&Press.Map)!=0)AcceptNote();
@@ -246,7 +264,7 @@ public sealed partial class Survey {
                 else if((tap&Press.Forward)!=0)LayerMove(8);
                 else if((tap&Press.Display)!=0)ChangeDisplay();
             }
-            else if((tap&Press.Map)!=0)SwapMap();
+            else if((tap&Press.Map)!=0){if(CanBrowse)OpenShop();else SwapMap();}
             else if((tap&Press.Filter)!=0){if(wide)ZoomChart();else Range();}
             else if((tap&Press.Nearest)!=0){northHeld=true;northAt=now;}
             else if((tap&Press.Back)!=0)Cycle(-8);
@@ -268,7 +286,8 @@ public sealed partial class Survey {
             repeatAt=now+(now-axisAt>1.2f?.095f:.145f);
         }else{direction=next;repeatAt=now+.42f;axisAt=now;}
         padHints=true;
-        if(reading)NoteMove(Math.Abs(next)==1?next:next/2,Math.Abs(next)==1);
+        if(Shopping){if(Math.Abs(next)==1)return;Browse(next/2);}
+        else if(reading)NoteMove(Math.Abs(next)==1?next:next/2,Math.Abs(next)==1);
         else if(travelling){
             TravelMove(Math.Abs(next)==1?next:next/2,Math.Abs(next)==1);
             if(Math.Abs(next)==1)needCenter=true;

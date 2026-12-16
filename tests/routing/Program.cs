@@ -158,8 +158,11 @@ public sealed partial class Survey {
     void Run() {
         LoadTravel();
         TestDeath();
+        TestAim();
+        TestNail();
         TestHistory();
         TestGuide();
+        TestShops();
         Compare("gated");
         var p=gm.playerData;
         p.hasSuperDash=p.hasDash=p.hasDreamNail=p.hasLantern=p.hasDoubleJump=p.hasWalljump=p.hasTramPass=p.hasAcidArmour=true;

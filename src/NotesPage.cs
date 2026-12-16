@@ -33,6 +33,16 @@ public sealed partial class Survey {
     }
     static string DistanceText(Goal g)=>g.path==null?"暂无通路":g.path.obstruction!=null?"尚缺条件":
         g.Distance==0?"就在这里":g.Distance+" 室";
+    string TravelTip(Note n){
+        if(!pogoEnabled||pogoFault||n.chapter!=Note.Trail)return n.tip;
+        switch(n.room.id){
+            case "Crossroads_31":return "从小平台起跳，按住跳跃向左走。靠近尖刺时会自动下劈，弹过最后一根就松手落地。";
+            case "Fungus2_18":return "按住跳跃，对准紫色菇盖落下。自动下劈会把你弹高，再向侧面移动，把冲刺留给最后一段。";
+            case "Fungus1_13":return "按住跳跃，随甲壳移动。落到它上方会自动下劈，接近岸边再松手。酸水本身不能反弹。";
+            case "White_Palace_03_hub":return "按住跳跃落向锯片或飞虫，借自动下劈反弹。飞虫挨打后会短暂缩起，尽快移向下个落点。";
+            default:return n.tip;
+        }
+    }
     string NoteFacts(Note n){
         if(n.chapter==Note.Transit)return !n.Accessible?n.icon=="stag"?"尚未开通":"需要电车通行证":n.icon=="stag"?"已开通":"已有通行证";
         if(n.chapter==Note.Bench){
@@ -116,7 +126,7 @@ public sealed partial class Survey {
             }
             float first=top+(boss?400:418);
             LineOfText(boss?"辨招":page.chapter==Note.Trail?"观察":"用途",page.cue,first);
-            LineOfText(boss?"应对":page.chapter==Note.Trail?"走法":"提示",page.tip,first+99);
+            LineOfText(boss?"应对":page.chapter==Note.Trail?"走法":"提示",TravelTip(page),first+99);
             if(boss)LineOfText("留意",page.rest,first+198);
             else if(page.chapter==Note.Bench||page.chapter==Note.Transit)
                 LineOfText("引路",page.chapter==Note.Bench?"标记后会带你走到长椅。想直接传送，请返回手札打开长椅页。":"标记后会带你走到车站。沿途若有已开通的线路，舆图上会用点线标出。",first+198);
