@@ -24,7 +24,7 @@ public sealed partial class Survey {
         }
         roomInk.Seed(hero);
         foreach(var exit in room.exits)roomInk.Seed(exit.xy);
-        roomInk.Finish(ref terrain);
+        roomInk.Finish(ref terrain,Wash(room));
     }
 
     // Bake once per scene refresh. Every line begins on a real collider.
@@ -121,7 +121,9 @@ public sealed partial class Survey {
                     for(int u=Math.Max(0,x-r);u<=Math.Min(w-1,x+r);u++)Add(v*w+u);
             }
         }
-        public void Finish(ref Texture2D dest){
+        Color32 tint;
+        public void Finish(ref Texture2D dest,Color wash){
+            tint=wash;
             for(int j=0;j<tail;j++){
                 int i=flood[j],x=i%w;
                 if(x>0)Add(i-1);
@@ -176,30 +178,35 @@ public sealed partial class Survey {
             dest.SetPixels32(pixels);dest.Apply();
         }
         Color32 Shade(int i,int x,int y,float d){
-            if(d>31.5f)return default;
+            bool air=solid[i]==2;
+            if(!air&&d>31.5f)return default;
             float sway=ripple[x]+tilt[y];
             int hash=unchecked((x*374761393+y*668265263)*1274126177);
-            float grain=((hash>>22)&63)*.1f-3;
-            float rim=Mathf.Clamp01((1.97f+.20f*sway-d)*.96f);
-            float fade=Mathf.Clamp01(1-d*.032f);
-            float shade=fade*fade;
-            float baseColor,alpha;
-            if(solid[i]==2){
-                baseColor=34+25*shade+grain;
-                alpha=135*fade;
+            float grain=((hash>>22)&63)*.13f-4;
+            float rim=Mathf.Clamp01((2.12f+.21f*sway-d)*.91f);
+            float fade=Mathf.Clamp01(1-d*.032f),shade=fade*fade;
+            float dark,weight,alpha;
+            if(air){
+                // Soft colour across open space, a pale band against the cave wall.
+                float band=Mathf.Clamp01(1.7f-Math.Abs(d-4.7f-sway*.48f));
+                float slope=(float)y/h;
+                weight=.47f+.28f*slope+.19f*shade;
+                dark=grain+5*shade+7*band+2*sway;
+                float inset=Math.Min(Math.Min(x,w-1-x),Math.Min(y,h-1-y));
+                alpha=(139+69*fade)*Mathf.Clamp01((inset+29*fade)/42);
             }else{
-                // Broken engraving, always below the actual contour's brightness.
-                float cut=Math.Abs(((x*3+y*2+5)&31)-16+sway*2.7f);
-                float hatch=Mathf.Clamp01((4.7f-cut)*.35f);
-                float band=Mathf.Clamp01(1.5f-Math.Abs(d-5.4f-sway*.68f));
-                baseColor=35+42*shade+12*band+(sway+2)*6*hatch+grain;
-                alpha=230*Mathf.Clamp01(fade*1.32f);
+                float cut=Math.Abs(((x*3+y*2+5)&31)-16+sway*1.6f);
+                float hatch=Mathf.Clamp01((5.7f-cut)*.37f);
+                float band=Mathf.Clamp01(1.6f-Math.Abs(d-5.4f-sway*.68f));
+                dark=15+25*shade+23*band+(sway+3)*10*hatch+grain;
+                weight=.28f;
+                alpha=232*Mathf.Clamp01(fade*1.37f);
             }
-            float tint=1-rim;
-            return new Color32((byte)(baseColor*tint+(222+grain)*rim),
-                (byte)((baseColor+17)*tint+(226+grain)*rim),
-                (byte)((baseColor+38)*tint+(220+grain)*rim),
-                (byte)(alpha*tint+254*rim));
+            float fill=1-rim;
+            return new Color32((byte)((dark+tint.r*weight)*fill+(235+grain)*rim),
+                (byte)((dark+7+tint.g*weight)*fill+(234+grain)*rim),
+                (byte)((dark+15+tint.b*weight)*fill+(223+grain)*rim),
+                (byte)(alpha*fill+254*rim));
         }
     }
 }

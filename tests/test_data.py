@@ -14,6 +14,9 @@ SCHEMAS = {
     "turns": "scene entryName exitName",
     "transport": "scene requires x y line",
     "benches": "scene marker type right area title x y rule",
+    "places": "scene icon title x y cue tip",
+    "trails": "scene title cue tip",
+    "tactics": "scene title x y read answer rest",
     "completion": GOAL + " weight",
     **dict.fromkeys(["items", "boss", "gear", "geo"], GOAL),
 }
@@ -59,8 +62,35 @@ class TestData(unittest.TestCase):
                     for key in ("fromScene", "toScene", "scene"):
                         if key in row:
                             self.assertIn(row[key], self.rooms)
+                    if name == "tactics" and row["x"] == row["y"] == "":
+                        self.assertIn((row["scene"], row["title"]),
+                                      {(r["scene"], r["name"]) for r in self.data["boss"]})
+                        continue
                     if "x" in row:
                         self.assertTrue(all(math.isfinite(float(row[k])) for k in ("x", "y")))
+
+    def test_field_notes(self):
+        for table in ("places", "trails", "tactics"):
+            self.unique(table, "title")
+            for row in self.data[table]:
+                self.assertLessEqual(len(row["title"]), 10)
+                fields = ("read", "answer", "rest") if table == "tactics" else ("cue", "tip")
+                for field in fields:
+                    self.assertTrue(0 < len(row[field]) <= 49, row["title"])
+        self.assertEqual(set(self.rooms.values()), {self.rooms[r["scene"]] for r in self.data["trails"]})
+        self.assertEqual(sum(r["icon"] == "spring" for r in self.data["places"]), 6)
+        self.assertIn(("Ruins1_24", "灵魂暴君"),
+                      {(r["scene"], r["title"]) for r in self.data["tactics"] if float(r["y"] or "99") < 18})
+
+    def test_engraved_plates(self):
+        icons = {r["icon"] for r in self.data["places"]} | {"bench", "tram", "stag", "boss", "quill"}
+        required = {"nocturne", "rose", "lamp", "seal", "quills", "vellum", "grove", "leaves", "stones"}
+        landscapes = {p.stem for p in (ROOT / "src/art").glob("scene-*.png")}
+        self.assertEqual(len(landscapes), len(set(self.rooms.values())))
+        for key in required | landscapes | {"sign-" + icon for icon in icons}:
+            data = (ROOT / "src/art" / (key + ".png")).read_bytes()
+            self.assertEqual(data[:8], bytes.fromhex("89504e470d0a1a0a"), key)
+            self.assertLessEqual(max(int.from_bytes(data[k:k + 4], "big") for k in (16, 20)), 4096, key)
 
     def test_exits_and_turns(self):
         exits = self.unique("edges", "fromScene", "exitName")

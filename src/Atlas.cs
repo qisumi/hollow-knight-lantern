@@ -10,6 +10,7 @@ namespace Wayfinder {
 internal sealed class Room {
     public string id,area,title;
     public Vector2 xy,span,bounds;
+    public readonly List<Note> notes=new List<Note>();
     public List<Edge> exits=new List<Edge>();
     public HashSet<string> forbidden;
     public bool visited;
@@ -53,6 +54,7 @@ internal sealed class Path {
     public string obstruction;
 }
 internal sealed class Goal {
+    public Note note;
     public string cat,title,hint,rule,need,baseHint;
     public Room room,origin;
     public Vector2 xy,initial;
@@ -64,7 +66,7 @@ internal sealed class Goal {
     public bool Clear => ready && path!=null && path.obstruction==null;
     public int Score => (path?.cost??9000000)+(ready?0:500000)+(cat=="腐臭蛋"||cat=="绘图工具"?40:0);
 }
-internal sealed class Atlas {
+internal sealed partial class Atlas {
     public Dictionary<string,Room> rooms=new Dictionary<string,Room>();
     public List<Goal> goals=new List<Goal>(),percent=new List<Goal>(),view=new List<Goal>();
     public List<string> tabs=new List<string>{"就近","幼虫","护符","面具碎片","容器碎片","苍白矿石","能力","地图","低语之根"};
@@ -82,7 +84,7 @@ internal sealed class Atlas {
     public string Tab=>tabs[tab];
     public Edge Next=>route.Count==0?null:route[0];
     public string Info=>target==null?"":target.room==null?target.hint:target.path==null?"该地点暂无步行路线":target.path.obstruction??(!target.ready?"尚缺条件 · "+target.hint:target.hint);
-    public int Index=>target==null?-1:view.IndexOf(target);
+    public int Index=>target==null?-1:view.IndexOf(Following?previous:target);
     public int mainTotal,mainGot;
     readonly HashSet<string> flags=new HashSet<string>(),rocks=new HashSet<string>();
     readonly Dictionary<string,Func<bool>> checks=new Dictionary<string,Func<bool>>();
@@ -146,6 +148,7 @@ internal sealed class Atlas {
         foreach(var t in tabs){totals[t]=0;got[t]=0;}
         foreach(var x in goals){totals[x.cat]++; if(x.cat!="吉欧矿")mainTotal++;}
         totals["就近"]=mainTotal;totals["112%"]=112;
+        Guides();
     }
     Edge Link(Room a,Room b,string exit,string entry,Vector2 xy){
         var e=new Edge{a=a,b=b,exit=exit,entry=entry,xy=xy}; a.exits.Add(e);edges.Add(e);return e;
@@ -203,7 +206,7 @@ internal sealed class Atlas {
         }
     }
     public void Scan(PlayerData player,SceneData scene,Room current,string entry,Action<HashSet<string>,HashSet<string>> live=null){
-        if(p!=player){target=null;avoid.Clear();pinned=false;filter=tab=0;}
+        if(p!=player){target=previous=null;avoid.Clear();pinned=false;filter=tab=0;}
         bool nearby=current!=here&&tab==0&&!pinned;
         p=player;sd=scene;here=current;
         values.Clear();flags.Clear();rocks.Clear();
@@ -244,11 +247,19 @@ internal sealed class Atlas {
                 x.room.count++;if(!x.done)x.room.missed++;else mainGot++;
             }
         }
+        foreach(var note in notes)note.goal.path=TargetPath(note.goal);
         got["112%"]=points;got["就近"]=mainGot;
         Select(0,nearby);
     }
     internal bool Fits(Goal g,string entry){
             if(string.IsNullOrEmpty(entry)||entry=="door1"&&g.room.id=="Fungus1_13")return true;
+            if(g.note!=null){
+                if(g.note.chapter==Note.Bench&&(g.room.id=="Hive_01"||g.room.id=="Ruins1_18"))return entry=="right2";
+                // The dream return point is below the broken floor. The first encounter is upstairs.
+                if(g.room.id=="Ruins1_24"&&g.title=="灵魂暴君")return entry=="left2"||entry=="right2"||entry=="door_dreamReturn";
+                if(g.room.id=="Abyss_19")return entry=="bot1"||flags.Contains("Abyss_19:One Way Wall");
+                if(g.room.id=="Fungus1_13")return entry=="right1";
+            }
             switch(g.room.id){
                 case "Fungus1_28":return g.cat!="幼虫"||entry=="left1";
                 case "Mines_04":return g.cat!="幼虫"||entry=="top1";
@@ -309,15 +320,15 @@ internal sealed class Atlas {
             view.Add(x);
         }
         view.Sort((a,b)=>a.Score!=b.Score?a.Score.CompareTo(b.Score):a.order.CompareTo(b.order));
+        if(Following){
+            if(!renew&&delta==0){Trace();return;}
+            target=previous;previous=null;pinned=previousPin;
+        }
         if(renew||target==null||!view.Contains(target)||(!pinned&&!target.Clear&&view.Count>0&&view[0].Clear)){
             pinned=false;target=view.Count==0?null:view[0];
         }
         if(delta!=0&&view.Count>0){target=view[(Index+delta%view.Count+view.Count)%view.Count];pinned=true;}
-        route.Clear();
-        if(target!=null&&!target.done&&target.room!=null){
-            for(var r=target.path;r?.via!=null;r=r.prev)route.Add(r.via);
-            route.Reverse();
-        }
+        Trace();
     }
 }
 }

@@ -14,7 +14,7 @@ public static class Loader {
         var o=new GameObject("Wayfinder.Lantern");
         UnityEngine.Object.DontDestroyOnLoad(o);
         o.AddComponent<Survey>();
-        Debug.Log("[Lantern] Loaded 1.3.2 / "+Application.version);
+        Debug.Log("[Lantern] Loaded 1.4.0 / "+Application.version);
     }
 }
 public sealed partial class Survey:MonoBehaviour {
@@ -38,10 +38,10 @@ public sealed partial class Survey:MonoBehaviour {
     }
     void Update(){
         if(failed)return;
-        try{Tick();if(!active&&wasReading){Disarm();ReleaseBook(false);}wasReading=active;}catch(Exception e){Fault(e);}
+        try{Tick();if(!active&&!arenaOnly&&wasReading){Disarm();ReleaseBook(false);}wasReading=active||arenaOnly;}catch(Exception e){Fault(e);}
     }
     void Tick(){
-        active=false;
+        active=arenaOnly=false;
         gm=GameManager.UnsafeInstance;
         ObserveSaves(gm);
         WatchDeath(gm?gm.hero_ctrl:null);
@@ -52,7 +52,14 @@ public sealed partial class Survey:MonoBehaviour {
         TickTravel(id);
         TickSwarm(id);
         if(id=="Menu_Title"){last="";a.p=null;return;}
-        if(!a.rooms.TryGetValue(id,out var here)||gm.IsInSceneTransition||gm.playerData==null||gm.hero_ctrl==null||!gm.HasFinishedEnteringScene)return;
+        if(gm.IsInSceneTransition||gm.playerData==null||gm.hero_ctrl==null||!gm.HasFinishedEnteringScene)return;
+        if(!a.rooms.TryGetValue(id,out var here)){
+            if(arena!=null&&BattleActive&&script){
+                arenaOnly=true;
+                ReadControls();
+            }
+            return;
+        }
         hero=gm.hero_ctrl.transform.position;
         active=true;
         if(id!=last||a.p!=gm.playerData||roomHandle!=SM.GetActiveScene().handle){
@@ -73,7 +80,7 @@ public sealed partial class Survey:MonoBehaviour {
     }
     int roomHandle;
     bool told,redrawn;
-    void Home(){a.tab=a.filter=0;a.avoid.Clear();Scan();a.Select(0,true);Notice("就近寻路");}
+    void Home(){a.StopFollowing();a.tab=a.filter=0;a.avoid.Clear();Scan();a.Select(0,true);Notice("就近寻路");}
     void Category(int by){a.tab=(a.tab+by+a.tabs.Count)%a.tabs.Count;a.Select(0,true);Notice(a.Tab+"    "+a.got[a.Tab]+" / "+a.totals[a.Tab]);}
     void Cycle(int by){a.Select(by);if(!book&&mode>0&&a.target!=null)Notice(a.target.title);}
     void Detour(){
@@ -126,7 +133,7 @@ public sealed partial class Survey:MonoBehaviour {
         foreach(var k in taken)if(k.StartsWith("#"))rocks.Add(k.Substring(1));else flags.Add(k);
     }
     void OnGUI(){
-        if(failed||(!active&&!EncounterVisible)||!script||!gm||Event.current.type!=EventType.Repaint)return;
+        if(failed||(!active&&!EncounterVisible&&!book)||!script||!gm||Event.current.type!=EventType.Repaint)return;
         var mat=GUI.matrix;var color=GUI.color;var depth=GUI.depth;
         try{
             GUI.depth=-490;
@@ -140,7 +147,7 @@ public sealed partial class Survey:MonoBehaviour {
                 if(EncounterVisible&&barEnabled){ DrawEncounter(); return; }
                 if(!active)return;
                 if(rematch!=null&&rematch.arrived){Toast();return;}
-                if(mode==2)return;
+                if(mode==2){if(Time.unscaledTime<noticeUntil)Toast();return;}
                 if(a.target!=null&&!a.target.done&&a.target.Clear)WorldSign();
                 if(mode==0)DrawHUD();
                 if(Time.unscaledTime<noticeUntil)Toast();

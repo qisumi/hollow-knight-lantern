@@ -3,7 +3,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
-	_ "embed"
+	"embed"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -11,8 +11,33 @@ import (
 	"strings"
 )
 
-//go:embed Lantern.dll
-var payload []byte
+//go:embed Lantern*.dll
+var components embed.FS
+
+var payload, payloadError = components.ReadFile("Lantern.dll")
+
+const windows131 = "42d83617ab3b3aa64d2205b536abfb0d25c0acbb7302ef93738e23f163846501"
+const windows132 = "1d10a76d5ab7ba3ec5bb5aa16521d3fa95116cbfb3e03a82c6c1b7f46604836e"
+
+func priorVersion(data []byte) string {
+	switch fmt.Sprintf("%x", sha256.Sum256(data)) {
+	case windows131:
+		return "1.3.1"
+	case windows132:
+		return "1.3.2"
+	}
+	return ""
+}
+
+// A developer build can omit the old binary. Only enable rollback when it
+// matches the previously published payload, including its complete byte count.
+func previous() []byte {
+	data, err := components.ReadFile("Lantern-1.3.2.dll")
+	if err != nil || priorVersion(data) != "1.3.2" {
+		return nil
+	}
+	return data
+}
 
 type original struct {
 	Scripts []byte
@@ -27,7 +52,7 @@ type change struct {
 	before, after []byte
 }
 type plan struct {
-	upgrade     bool
+	upgradeFrom string
 	changes     []change
 	installed   int
 	backup      string
@@ -89,6 +114,9 @@ func optional(name string) ([]byte, error) {
 	return b, e
 }
 func prepare(root string) (*plan, error) {
+	if payloadError != nil || len(payload) == 0 || len(payload) > 4<<20 {
+		return nil, fmt.Errorf("安装器缺少有效的手札组件。")
+	}
 	if err := checkGame(root); err != nil {
 		return nil, err
 	}
@@ -130,11 +158,10 @@ func prepare(root string) (*plan, error) {
 	}
 	if old != nil {
 		if !bytes.Equal(old, payload) {
-			const windows131 = "42d83617ab3b3aa64d2205b536abfb0d25c0acbb7302ef93738e23f163846501"
-			if fmt.Sprintf("%x", sha256.Sum256(old)) != windows131 {
+			p.upgradeFrom = priorVersion(old)
+			if p.upgradeFrom == "" {
 				return nil, fmt.Errorf("已有其他版本的 Lantern.dll，请先用原安装器卸载。")
 			}
-			p.upgrade = true
 		}
 		p.installed++
 	}
@@ -181,6 +208,14 @@ func replace(c change) error {
 		return closeErr
 	}
 	return os.Rename(name, c.path)
+}
+func (p *plan) rollback() error {
+	prior := previous()
+	if p.installed != 3 || p.upgradeFrom != "" || len(prior) == 0 || !bytes.Equal(p.changes[0].before, payload) {
+		return fmt.Errorf("未找到完整的 1.4.0 安装或可用的 1.3.2 回退组件。")
+	}
+	p.changes[0].after = prior
+	return p.apply(false)
 }
 func (p *plan) apply(remove bool) error {
 	var queue []change

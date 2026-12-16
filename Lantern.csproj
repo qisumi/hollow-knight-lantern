@@ -23,6 +23,7 @@
   <ItemGroup>
     <Compile Include="src/*.cs" />
     <EmbeddedResource Include="src/data/*.tsv" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="src/art/*.png" LogicalName="%(Filename)%(Extension)" />
     <GameAssembly Include="mscorlib;netstandard;System;System.Core;Assembly-CSharp;Assembly-CSharp-firstpass" />
     <GameAssembly Include="UnityEngine;UnityEngine.CoreModule;UnityEngine.IMGUIModule;UnityEngine.TextRenderingModule" />
     <GameAssembly Include="UnityEngine.InputLegacyModule;UnityEngine.ImageConversionModule;UnityEngine.ScreenCaptureModule;UnityEngine.Physics2DModule" />

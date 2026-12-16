@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "installer"))
 import manage
 
 DLL = ROOT / "artifacts/Release/Lantern.dll"
-PREVIOUS = {"1.1": manage.legacy_hash, "1.2": manage.map_hash, "1.3": manage.prior_hash, "1.3.1": manage.bench_hash}
+PREVIOUS = {"1.1": manage.legacy_hash, "1.2": manage.map_hash, "1.3": manage.prior_hash, "1.3.1": manage.bench_hash, "1.3.2": manage.geo_hash}
 
 
 def check(file, digest):
@@ -34,7 +34,8 @@ def assemble(inputs, out):
     for command in (ROOT / "installer/commands").glob("*.command"):
         shutil.copy2(command, out)
     (out / "源码/data").mkdir(parents=True)
-    for pattern in ("*.cs", "data/*.tsv"):
+    (out / "源码/art").mkdir()
+    for pattern in ("*.cs", "data/*.tsv", "art/*.png"):
         for source in (ROOT / "src").glob(pattern):
             shutil.copy2(source, out / "源码" / source.relative_to(ROOT / "src"))
     shutil.copy2(ROOT / "installer/build.sh", out / "源码")
@@ -52,13 +53,13 @@ if __name__ == "__main__":
     cli.add_argument("--verify", action="store_true")
     args = cli.parse_args()
     check(DLL, manage.dll_hash)
-    print("1.3.2 发布版校验通过", manage.dll_hash)
+    print("1.4.0 发布版校验通过", manage.dll_hash)
     if not args.verify:
         with tempfile.TemporaryDirectory(dir=ROOT / "artifacts") as tmp:
             out = Path(tmp) / "寻路手札"
             out.mkdir()
             assemble(args.inputs, out)
-            archive = ROOT / "artifacts/Lantern-1.3.2.zip"
+            archive = ROOT / "artifacts/Lantern-1.4.0.zip"
             # make_archive preserves executable bits on the Finder launchers.
             zipped = shutil.make_archive(str(Path(tmp) / "release"), "zip", tmp, out.name)
             Path(zipped).replace(archive)

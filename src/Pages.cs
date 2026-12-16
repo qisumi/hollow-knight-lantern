@@ -47,14 +47,16 @@ public sealed partial class Survey {
         Line(tip-dir*8+n*8,tip,ivory,2);Line(tip-dir*8-n*8,tip,ivory,2);
     }
     void LocalMap(Rect r,bool big){
+        Rect frame=r;
         float aspect=Mathf.Clamp(roomSize.x/roomSize.y,.9f,4.6f);
         if(aspect>r.width/r.height){float h=r.width/aspect;r.y+=(r.height-h)*.5f;r.height=h;}
         else{float w=r.height*aspect;r.x+=(r.width-w)*.5f;r.width=w;}
         Vector2 Map(Vector2 v)=>new Vector2(r.x+r.width*Mathf.Clamp01(v.x/roomSize.x),r.yMax-r.height*Mathf.Clamp01(v.y/roomSize.y));
+        Center(halo,r.center.x,r.center.y,r.width*1.42f,r.height*1.6f,Fade(Wash(room),big?.22f:.12f));
         Image(terrain,r,Color.white);
         if(big)Landmarks(r);
         foreach(var e in room.exits){
-            if(e.stag&&e.locked)continue;
+            if(e.stag||float.IsNaN(e.xy.x+e.xy.y))continue;
             var pt=Map(e.xy);
             Center(orb,pt.x,pt.y,big?9:6,big?9:6,deep);
             Center(orb,pt.x,pt.y,big?6:4,big?6:4,e.locked?Fade(ash,.67f):ivory);
@@ -64,6 +66,8 @@ public sealed partial class Survey {
             Pin(Map(x.xy),big?5:3.5f,Fade(pearl,x.ready?.97f:.4f),true);
         }
         var p=Map(hero);var target=a.target;
+        var anchor=target!=null&&!target.done&&target.Clear?a.Next?.xy??target.xy:new Vector2(float.NaN,float.NaN);
+        LocalPins(r,frame,big,p,Map(anchor));
         if(target!=null&&!target.done&&target.Clear){
             var xy=a.Next?.xy??target.xy;
             if(!float.IsNaN(xy.x)){
@@ -79,8 +83,17 @@ public sealed partial class Survey {
                     float span=17*name.Length+16;
                     float xx=Mathf.Clamp(end.x,r.center.x-295+span*.5f,r.center.x+295-span*.5f);
                     float sign=end.y<r.center.y-15?1:-1;
-                    float offset=room.id=="Town"?78:62;
-                    float yy=end.y+sign*offset;
+                    float offset=room.id=="Town"?95:62;
+                    float yy=Mathf.Clamp(end.y+sign*offset,frame.y+5,frame.yMax-4);
+                    if(!Free(new Rect(xx-span*.5f,yy-12,span,24),reserved)){
+                        float test=yy;
+                        for(int i=1;i<=4;i++){
+                            float option=yy+sign*i*24;
+                            if(option<frame.y||option>frame.yMax)continue;
+                            if(Free(new Rect(xx-span*.5f,option-12,span,24),reserved)){test=option;break;}
+                        }
+                        yy=test;
+                    }
                     var foot=new Vector2(xx,yy-sign*12);
                     Thread(end+new Vector2(0,sign*16),foot,Fade(pearl,.75f),1.25f);
                     Center(halo,xx,yy,span*2.4f,63,deep);
@@ -95,31 +108,30 @@ public sealed partial class Survey {
         var g=a.target;
         float cx=width-191;
         bool hint=g!=null&&!g.done&&(a.Next==null||!g.Clear);
-        float h=hint?317:266;
+        float h=hint?330:276;
         Center(fog,cx,h*.5f-7,460,h+55,Fade(deep,.94f));
         Center(fog,cx,h*.5f-7,395,h+22,Fade(ink,.51f));
-        Title(room.Name,cx,33,280,22,ivory);
-        Div(cx,56,224,.83f);
-        LocalMap(new Rect(cx-131,71,262,86),false);
-        Title(Step(),cx,187,317,20,ivory);
+        Center(halo,cx,108,341,242,Fade(Wash(room),.24f));
+        Title(room.Name,cx,35,280,23,ivory);
+        Div(cx,60,268,.94f);
+        LocalMap(new Rect(cx-141,80,282,92),false);
+        Title(Step(),cx,198,317,20,ivory);
         var name=g==null?"":g.title;
         string more=a.route.Count>1?"   ·   余 "+a.route.Count+" 室":"";
-        Title(name+more,cx,216,302,18,pearl);
-        if(hint)Text(g.hint,cx-157,232,314,78,g.hint.Length>54?14:16,silver,TextAnchor.UpperCenter,true);
+        Title(name+more,cx,228,310,18,pearl);
+        if(hint){
+            var clue=g.note!=null&&g.room==room&&a.Next==null?g.note.tip:g.hint;
+            Text(clue,cx-157,246,314,80,clue.Length>54?14:16,silver,TextAnchor.UpperCenter,true);
+        }
     }
     void DrawBook(){
         float mid=width*.5f, top=(height-900)*.5f, left=mid-680,right=mid+365;
-        if(gm.isPaused)Image(Texture2D.whiteTexture,new Rect(0,0,width,height),deep);
-        Image(vignette,new Rect(0,0,width,height),deep);
-        Center(fog,mid,top+415,1140,870,new Color(.095f,.135f,.193f,.46f));
-        for(int i=1;i<61;i++){
-            float x=Mathf.Repeat(i*719.26f,1450)-725,y=Mathf.Repeat(i*187.74f,870);
-            float r=2.3f+(i%7);
-            Center(spark,mid+x,top+y+3*Mathf.Sin(i+Time.unscaledTime*.4f),r,r*1.2f,Fade(ice,.28f));
-        }
+        PaperGround(mid,top);
+        if(battlePage!=null){BattleCard(mid,top);return;}
+        if(reading){DrawNotes(mid,top);return;}
         if(travelling){TravelPage(mid,top);return;}
-        Title(wide?"圣  巢  舆  图":"寻  路  手  札",mid,top+64,480,39,ivory);
-        Div(mid,top+110,474);
+        Title(wide?overview?"圣  巢  全  境":"圣  巢  舆  图":"寻  路  手  札",mid,top+73,480,37,ivory);
+        Div(mid,top+116,481);
         if(wide)ShowChart(mid,top);
         else {
             Title("圣巢拾遗",left+145,top+102,278,28,ivory);
@@ -135,6 +147,7 @@ public sealed partial class Survey {
             }
             Div(left+145,top+746,260,.83f);
             Title("左右    翻阅类别",left+145,top+781,300,18,silver);
+            if(a.Following)ReadingRibbon(mid,top);else{
             Title(filters[a.filter],right+163,top+102,300,28,ivory);
             Title((a.Index+1)+"   /   "+a.view.Count,right+163,top+143,295,20,pearl);
             Center(trail,right+163,top+175,310,2.5f,silver);
@@ -150,11 +163,18 @@ public sealed partial class Survey {
             if(a.view.Count==0)Title("此页暂无记录",right+155,top+350,290,20,silver);
             Div(right+162,top+746,270,.83f);
             Title("上下    切换目标",right+162,top+781,300,18,silver);
+            }
             Title(room.area==room.Name?room.area:room.area+"   ·   "+room.Name,mid,top+160,626,27,ivory);
             Title((a.Tab=="吉欧矿"?"本室矿堆 "+a.goals.Count(x=>x.cat==a.Tab&&x.room==room&&!x.done):"本室遗漏 "+room.missed)+"    ·    "+"此地地形",mid,top+201,610,18,silver);
             var plot=new Rect(mid-299,top+244,598,258);
+            if(roomSize.x/roomSize.y>=2.5f)Vista(room,mid,top+343,464,.38f);
+            else{
+                Compass(mid,top+373,160,.070f);
+                Vista(room,mid,top+381,525,.25f);
+            }
             LocalMap(plot,true);
         }
+        if(!wide){
         PlayerDot(new Vector2(mid-192,top+544),4.5f);
         Title("所在",mid-155,top+544,80,17,silver);
         Pin(new Vector2(mid-67,top+544),5,pearl,true);
@@ -177,12 +197,16 @@ public sealed partial class Survey {
             if(measure>run+16&&measure<run*1.28f)run=measure*.57f;
             Text(how,mid-run/2,top+708,run,104,point,silver,TextAnchor.UpperCenter,true);
         }else Title("试试其他类别或范围",mid,top+682,625,24,silver);
-        Center(trail,mid,top+812,1370,2,silver);
+        }
         var key=padHints?icons:keyboard;
+        if(overview){LayerFooter(mid,top,key);return;}
         string back=quick?"继续游戏":InOptions?"返回选项":"返回暂停菜单";
         string turn=a.avoid.Count==0?"避开出口":"恢复通路";
-        Title(key[1]+"   "+back+"       "+key[4]+"   翻页       "+key[2]+"   切换范围       "+key[3]+"   就近寻路       "+key[6]+"   "+turn+"       "+key[5]+"   切换指引",mid,top+843,1350,19,ivory);
-        Title("游戏已暂停    ·    "+displays[mode]+"          "+TravelHint(),mid,top+878,1300,18,pearl);
+        string zoom=wide?(padHints?key[2]:"M")+"  全境":key[2]+"  范围";
+        string reset=padHints?"长按 "+key[3]:"R";
+        Center(trail,mid,top+801,1344,2.5f,silver);
+        Title(key[1]+"  "+back+"      "+(padHints?key[3]:"F")+"  旅人笔记      "+zoom+"      "+reset+"  就近      "+key[6]+"  "+turn+"      "+key[5]+"  指引",mid,top+830,1300,19,ivory);
+        Title(displays[mode]+"          "+TravelHint(),mid,top+868,1260,18,pearl);
     }
 }
 }

@@ -21,26 +21,46 @@ public sealed partial class Survey {
     readonly List<Lane> lanes=new List<Lane>();
     static string Caption(Room v)=>v.area==v.Name?v.Name:v.area+"   ·   "+v.Name;
 
+    readonly List<Edge> previewPath=new List<Edge>();
     void ShowChart(float mid,float top){
-        var aim=a.target;
+        var aim=overview?SelectedPin?.goal:a.target;
+        if(overview)Atlas.RouteTo(aim,previewPath);
+        var route=overview?previewPath:a.route;
         var dest=aim?.room;
-        var r=new Rect(mid-676,top+115,1352,401);
-        Title(Caption(room),mid-462,top+67,431,23,ivory);
-        Title(dest!=null?Caption(dest):"附近通路",mid+462,top+67,431,23,pearl);
-        Center(trail,mid-462,top+98,386,2,silver);
-        Center(trail,mid+462,top+98,386,2,silver);
+        var r=overview?new Rect(mid-440,top+125,880,649):new Rect(mid-659,top+141,1318,422);
+        Title(Caption(room),mid-451,top+81,410,22,ivory);
+        Title(overview&&SelectedPin!=null?Caption(SelectedPin.room):dest!=null?Caption(dest):"附近通路",mid+451,top+81,410,22,pearl);
+        Center(trail,mid-451,top+112,350,2,silver);
+        Center(trail,mid+451,top+112,350,2,silver);
         var lo=room.xy-room.span*.5f;var hi=room.xy+room.span*.5f;
         ribbon.Clear();ribbon.Add(room);
-        foreach(var e in a.route){
+        foreach(var e in route){
             lo=Vector2.Min(lo,e.b.xy-e.b.span*.5f);
             hi=Vector2.Max(hi,e.b.xy+e.b.span*.5f);
             ribbon.Add(e.b);
         }
+        if(overview)foreach(var v in a.rooms.Values){
+            lo=Vector2.Min(lo,v.xy-v.span*.5f);hi=Vector2.Max(hi,v.xy+v.span*.5f);
+        }
         var size=hi-lo;
-        bool narrow=size.y>size.x*.69f&&a.route.Count>=5;
-        if(narrow){r.x+=68;r.width-=527;}
-        float zoom=Mathf.Min((r.width-142)/Mathf.Max(narrow?145:365,size.x),(r.height-72)/Mathf.Max(134,size.y));
-        float lateral=narrow?Mathf.Clamp((r.width-136)/(size.x*zoom),1,1.48f):1;
+        bool narrow=!overview&&(size.y>size.x*.63f||size.x<211)&&route.Count>=2;
+        if(narrow){r.width-=421;}
+        float zoom=overview?Mathf.Min((r.width-82)/size.x,(r.height-36)/size.y):
+            Mathf.Min((r.width-126)/Mathf.Max(narrow?168:348,size.x),(r.height-89)/Mathf.Max(narrow?163:145,size.y));
+        float lateral=overview?Mathf.Min(1.48f,(r.width-59)/(size.x*zoom)):
+            narrow?Mathf.Clamp((r.width-136)/(size.x*zoom),1,1.45f):1;
+        if(overview){
+            var site=SelectedPin?.room??room;
+            Vista(site,mid-243,top+660,283,.70f);
+            Title(site.area,mid-243,top+754,212,19,pearl);
+            Center(trail,mid-347,top+754,82,2,pearl);
+            Center(trail,mid-139,top+754,82,2,pearl);
+            Center(Plate("stones"),mid+290,top+213,138,107,Fade(ice,.24f));
+        }else{
+            Compass(r.center.x,r.center.y,202,.063f);
+            Center(Plate(room.area=="真菌荒地"?"grove":"leaves"),r.x+91,r.yMax-75,186,144,Fade(aqua,.21f));
+            Center(Plate("stones"),r.xMax-88,r.yMax-64,169,130,Fade(ice,.18f));
+        }
         var center=(lo+hi)*.5f;
         Vector2 Pos(Room v){
             var rel=(v.xy-center)*zoom;return r.center+new Vector2(rel.x*lateral,-rel.y);
@@ -55,7 +75,7 @@ public sealed partial class Survey {
             sh.near=ribbon.Contains(v)?0:8;
             sh.fade=0;
         }
-        for(int d=0;d<3;d++)foreach(var e in a.edges){
+        for(int d=0;d<5;d++)foreach(var e in a.edges){
             if(e.stag)continue;
             var x=paper[e.a];var y=paper[e.b];
             if(x.near==d&&y.near>d+1)y.near=d+1;
@@ -63,24 +83,25 @@ public sealed partial class Survey {
         }
         foreach(var sh in paper.Values){
             if(sh.near==0){sh.fade=1;continue;}
+            if(overview){sh.fade=sh.v.visited?.99f:.79f;continue;}
             var loc=sh.p;
             float marginX=Math.Min(loc.x-r.x,r.xMax-loc.x)-.4f*sh.box.width;
             float marginY=Math.Min(loc.y-r.y,r.yMax-loc.y)-.4f*sh.box.height;
             float f=Mathf.Clamp01(Math.Min((marginX+4)/50,(marginY+3)/28));
-            if(sh.near>3||f<=0)continue;
-            float baseAlpha=sh.near==1?.64f:sh.near==2?.38f:.21f;
-            sh.fade=baseAlpha*(sh.v.visited?1:.74f)*f;
+            if(sh.near>5||f<=0)continue;
+            float baseAlpha=sh.near==1?.86f:sh.near==2?.65f:sh.near==3?.47f:sh.near==4?.30f:.20f;
+            sh.fade=baseAlpha*(sh.v.visited?1:.79f)*f;
         }
         // A quiet wash ties neighboring rooms together without implying new connections.
         foreach(var sh in paper.Values){
-            if(sh.near>1||sh.fade<.15f)continue;
+            if((!overview&&sh.near>2)||sh.fade<.15f)continue;
             var p=sh.p;
-            Center(halo,p.x,p.y,sh.box.width+174,sh.box.height+150,Fade(Wash(sh.v),.103f*sh.fade));
+            Center(halo,p.x,p.y,sh.box.width+107,sh.box.height+98,Fade(Wash(sh.v),(overview?.073f:.155f)*sh.fade));
         }
         lanes.Clear();
         foreach(var e in a.edges){
             var x=paper[e.a];var y=paper[e.b];
-            if(e.stag||x.fade==0||y.fade==0||(x.near>=3&&y.near>=3))continue;
+            if(e.stag||x.fade==0||y.fade==0||(!overview&&x.near>=4&&y.near>=4))continue;
             var b=Opposite(e);
             if(b!=null&&String.CompareOrdinal(e.a.id,e.b.id)>0)continue;
             var start=Gate(e);var finish=b==null?y.p:Gate(b);
@@ -89,27 +110,28 @@ public sealed partial class Survey {
             if((start-finish).magnitude>zoom*(door?73:54))continue;
             float alpha=Math.Min(x.fade,y.fade);
             var tint=Color.Lerp(Wash(x.v),Wash(y.v),.5f);
-            lanes.Add(new Lane{from=Vector2.Lerp(start,x.p,.33f),to=Vector2.Lerp(finish,y.p,.33f),w=Mathf.Clamp(zoom*2.3f,1.8f,5.2f),color=Fade(tint,alpha*.86f)});
+            lanes.Add(new Lane{from=Vector2.Lerp(start,x.p,.33f),to=Vector2.Lerp(finish,y.p,.33f),w=Mathf.Clamp(zoom*3.2f,1.5f,6.2f),color=Fade(tint,alpha*.86f)});
         }
         foreach(var g in lanes)Thread(g.from,g.to,Fade(silver,g.color.a*.63f),g.w+1.5f);
         foreach(var g in lanes)Thread(g.from,g.to,g.color,g.w);
         foreach(var sh in paper.Values){
             if(sh.fade<=0)continue;
-            var z=sh.box;
-            Image(Etch(sh.v),z,Fade(Color.white,sh.fade));
-            if(sh.near!=0&&sh.fade>.30f&&sh.v.missed>0&&zoom>.84f)
+            DrawRoom(sh);
+            if(sh.near!=0&&sh.fade>.30f&&sh.v.missed>0&&zoom>.84f&&sh.v.notes.Count==0)
                 Pin(sh.p,3.45f,Fade(pearl,.9f),true);
         }
         var lit=aim!=null&&aim.Clear;
         var stroke=lit?gold:silver;
+        placed.Clear();
         penPath.Clear();
-        foreach(var e in a.route){
+        foreach(var e in route){
             var x=paper[e.a];var y=paper[e.b];
             var back=Opposite(e);
             if(e.stag){
                 Flush(stroke);
                 var step=y.p-x.p;
                 float len=step.magnitude;
+                ReserveLine(x.p,y.p);
                 for(float i=10;i<len-9;i+=10){
                     var u=x.p+step*(i/len);
                     Center(orb,u.x,u.y,4,4,stroke);
@@ -125,22 +147,23 @@ public sealed partial class Survey {
             penPath.Add(y.p);
         }
         Flush(stroke);
-        for(int j=0;j<a.route.Count-1;j++){
-            var v=a.route[j].b;var p=paper[v].p;
+        for(int j=0;j<route.Count-1;j++){
+            var v=route[j].b;var p=paper[v].p;
             Center(orb,p.x,p.y,7.2f,7.2f,Fade(dusk,.75f));
             Center(orb,p.x,p.y,4.4f,4.4f,lit?pearl:stroke);
         }
-        placed.Clear();
         var here=paper[room].p;
-        if(a.route.Count>0){
+        placed.Add(Around(here,29,29));
+        if(route.Count>0){
             var end=paper[dest].p;
+            placed.Add(Around(end,28,33));
             Center(halo,end.x,end.y,49,47,deep);
             Pin(end,12+wave,stroke);
             Pin(end,4,stroke,true);
-            WriteCallout(dest,r,stroke,19,true);
+            if(!overview)WriteCallout(dest,r,stroke,20,true);
         }
-        if(a.route.Count>=2){
-            var next=paper[a.Next.b].p;
+        if(route.Count>=2){
+            var next=paper[route[0].b].p;
             var v=(next-here).normalized;
             var n=new Vector2(v.y,-v.x);
             if((next-here).magnitude>27){
@@ -151,30 +174,27 @@ public sealed partial class Survey {
         }
         Center(halo,here.x,here.y,50,50,deep);
         PlayerDot(here,7.7f);
-        WriteCallout(room,r,ivory,19,true);
-        if(a.route.Count>=4)WriteCallout(a.Next.b,r,pearl,17,false);
-        if(a.route.Count>=7){
+        if(overview){DrawKingdom(mid,top,r);return;}
+        WriteCallout(room,r,ivory,20,true);
+        if(route.Count>=4)WriteCallout(a.Next.b,r,pearl,17,false);
+        if(route.Count>=7){
             int lastLabel=1;
-            for(int j=2;j<a.route.Count-2;j++){
-                var e=a.route[j];
+            for(int j=2;j<route.Count-2;j++){
+                var e=route[j];
                 if(e.a.area==e.b.area||j-lastLabel<2)continue;
                 if(WriteCallout(e.b,r,Color.Lerp(Wash(e.b),ivory,.67f),17,false))lastLabel=j;
             }
-            if(a.route.Count>=12&&placed.Count<6){
-                var v=a.route[a.route.Count/2].b;
+            if(route.Count>=12){
+                var v=route[route.Count/2].b;
                 if(v.Name!=v.area)WriteCallout(v,r,silver,16,false);
             }
         }
-        if(narrow)Directions(mid+396,top+169,stroke);
-        var category=a.Tab=="就近"?"全部拾遗":a.Tab=="112%"?"完成度明细":a.Tab;
-        Title(category,mid-492,top+652,270,25,ivory);
-        Title(a.got[a.Tab]+"   /   "+a.totals[a.Tab],mid-492,top+692,270,20,pearl);
-        Div(mid-492,top+728,218,.7f);
-        Title("左右    翻阅类别",mid-492,top+762,285,18,silver);
-        Title(filters[a.filter],mid+492,top+652,270,25,ivory);
-        Title((a.Index+1)+"   /   "+a.view.Count,mid+492,top+692,270,20,pearl);
-        Div(mid+492,top+728,218,.7f);
-        Title("上下    切换目标",mid+492,top+762,285,18,silver);
+        ChartMarks(r,zoom);
+        if(narrow){
+            Directions(mid+441,top+207,stroke);
+            if(route.Count<4)Vista(dest,mid+441,top+500,193,.48f);
+        }
+        RouteFooter(mid,top,stroke);
     }
     void Directions(float cx,float y,Color tone){
         Title("沿  途  指  引",cx,y,308,23,ivory);
@@ -197,6 +217,10 @@ public sealed partial class Survey {
         var sh=paper[e.a];
         return sh.p+Vector2.Scale(sh.box.size,offsets[e]);
     }
+    void ReserveLine(Vector2 a,Vector2 b){
+        int count=Math.Min(150,Math.Max(1,Mathf.CeilToInt((a-b).magnitude/10f)));
+        for(int j=0;j<count;j++)placed.Add(Around(Vector2.Lerp(a,b,(float)j/count),11,11));
+    }
     readonly List<Vector2> smoothInk=new List<Vector2>();
     void Flush(Color col){
         if(penPath.Count<2)return;
@@ -208,15 +232,16 @@ public sealed partial class Survey {
             smoothInk.Add(u);smoothInk.Add(.5f*p+.25f*(u+v));smoothInk.Add(v);
         }
         smoothInk.Add(penPath[penPath.Count-1]);
-        for(int pass=0;pass<2;pass++){
-            float w=pass==0?5.2f:2.75f;
-            Color c=pass==0?Fade(deep,.60f):col;
+        for(int i=1;i<smoothInk.Count;i++)ReserveLine(smoothInk[i-1],smoothInk[i]);
+        for(int pass=0;pass<3;pass++){
+            float w=(pass==0?6.6f:pass==1?4.2f:1.8f)*(overview?.66f:1);
+            Color c=pass==0?Fade(deep,.84f):pass==1?Color.Lerp(col,new Color(.79f,.52f,.21f),col==gold?.49f:0):Color.Lerp(col,ivory,.56f);
             for(int i=1;i<smoothInk.Count;i++){
                 var q=smoothInk[i];var dir=(q-smoothInk[i-1]).normalized;
                 Thread(smoothInk[i-1]-dir*.66f,q+dir*.66f,c,w);
             }
         }
-        if(a.target!=null&&a.target.Clear){
+        if(col==gold){
             float travel=Mathf.Repeat(Time.unscaledTime*35,112);
             for(int i=1;i<smoothInk.Count;i++){
                 var prev=smoothInk[i-1];var delta=smoothInk[i]-prev;
@@ -243,10 +268,6 @@ public sealed partial class Survey {
             b.x=Mathf.Clamp(b.x,map.x,map.xMax-b.width);b.y=Mathf.Clamp(b.y,map.y+1,map.yMax-b.height);
             float cost=(b.center-sh.p).magnitude*.012f;
             foreach(var prev in placed)if(b.Overlaps(prev))cost+=100;
-            for(int j=0;j<a.route.Count;j++){
-                var e=a.route[j];
-                if(b.Contains((paper[e.a].p+paper[e.b].p)*.5f))cost+=11;
-            }
             foreach(var other in paper.Values)if(other.fade>.1f&&b.Overlaps(other.box)){
                 if(b.Contains(other.p)&&other.near==0)cost+=50;else cost+=other.near==0?5:other.fade;
             }

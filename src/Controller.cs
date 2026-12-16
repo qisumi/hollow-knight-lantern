@@ -14,7 +14,18 @@ public sealed partial class Survey {
         public void Add(bool pressed,Press button){if(pressed)buttons|=button;}
     }
     bool padHints,present,armed,lDown,rDown,lUsed,rUsed,needCenter;
-    bool ignoreNative,ignoreUnity,wasReading;
+    bool ignoreNative,ignoreUnity,wasReading,overview;
+    bool northHeld;
+    float northAt;
+    void SwapMap(){wide=!wide;overview=false;}
+    void ZoomChart(){
+        wide=true;overview=!overview;
+        if(overview)OpenLayer();
+    }
+    void LeaveGuide(){
+        if(reading){reading=false;Disarm();}
+        else OpenNotes();
+    }
     int direction;
     Press held;
     float lAt,rAt,repeatAt,axisAt;
@@ -75,7 +86,7 @@ public sealed partial class Survey {
             left?InControl.InputControlType.LeftStickButton:InControl.InputControlType.RightStickButton)!=null;
     }
     void Disarm(){
-        lDown=rDown=lUsed=rUsed=armed=needCenter=false;
+        lDown=rDown=lUsed=rUsed=armed=needCenter=northHeld=false;
         direction=0;held=0;
     }
     void OnApplicationFocus(bool focused){if(!focused){Disarm();CancelTrip();if(book)quick=false;}}
@@ -90,10 +101,28 @@ public sealed partial class Survey {
         var k=Keyboard.current;
         if(k==null)return false;
         if(k.gKey.wasPressedThisFrame||(book&&k.escapeKey.wasPressedThisFrame)){
-            if(book&&travelling&&k.escapeKey.wasPressedThisFrame)TravelBack();
+            if(book&&reading&&k.escapeKey.wasPressedThisFrame)LeaveGuide();
+            else if(book&&travelling&&k.escapeKey.wasPressedThisFrame)TravelBack();
             else if(book)CloseBook();else OpenBook();
         }
         else if(!book&&gm.isPaused)return false;
+        else if(book&&battlePage!=null){
+            if(!k.vKey.wasPressedThisFrame&&!k.enterKey.wasPressedThisFrame)return false;
+            BattleBack();
+        }
+        else if(!active)return false;
+        else if(book&&reading){
+            if(k.fKey.wasPressedThisFrame)LeaveGuide();
+            else if(k.rKey.wasPressedThisFrame&&a.Following)AcceptDestination(a.target.note);
+            else if(k.enterKey.wasPressedThisFrame||k.vKey.wasPressedThisFrame)AcceptNote();
+            else if(k.upArrowKey.wasPressedThisFrame)NoteMove(-1);
+            else if(k.downArrowKey.wasPressedThisFrame)NoteMove(1);
+            else if(k.leftArrowKey.wasPressedThisFrame)NoteMove(-1,true);
+            else if(k.rightArrowKey.wasPressedThisFrame)NoteMove(1,true);
+            else if(k.pageUpKey.wasPressedThisFrame)NoteMove(-8);
+            else if(k.pageDownKey.wasPressedThisFrame)NoteMove(8);
+            else return false;
+        }
         else if(book&&k.tKey.wasPressedThisFrame){
             if(travelling)TravelBack();else OpenTravel();
         }
@@ -106,6 +135,20 @@ public sealed partial class Survey {
             else if(k.pageDownKey.wasPressedThisFrame)TravelMove(8);
             else return false;
         }
+        else if(book&&k.fKey.wasPressedThisFrame)OpenNotes();
+        else if(book&&k.mKey.wasPressedThisFrame)ZoomChart();
+        else if(book&&overview){
+            if(k.leftArrowKey.wasPressedThisFrame)LayerMove(-1,true);
+            else if(k.rightArrowKey.wasPressedThisFrame)LayerMove(1,true);
+            else if(k.upArrowKey.wasPressedThisFrame)LayerMove(-1);
+            else if(k.downArrowKey.wasPressedThisFrame)LayerMove(1);
+            else if(k.pageUpKey.wasPressedThisFrame)LayerMove(-8);
+            else if(k.pageDownKey.wasPressedThisFrame)LayerMove(8);
+            else if(k.enterKey.wasPressedThisFrame)AcceptDestination(SelectedPin);
+            else if(k.vKey.wasPressedThisFrame)SwapMap();
+            else if(k.hKey.wasPressedThisFrame)ChangeDisplay();
+            else return false;
+        }
         else if(k.hKey.wasPressedThisFrame)ChangeDisplay();
         else if(k.leftBracketKey.wasPressedThisFrame||(book&&k.leftArrowKey.wasPressedThisFrame))Category(-1);
         else if(k.rightBracketKey.wasPressedThisFrame||(book&&k.rightArrowKey.wasPressedThisFrame))Category(1);
@@ -114,7 +157,7 @@ public sealed partial class Survey {
         else if(k.slashKey.wasPressedThisFrame)Range();
         else if(k.rKey.wasPressedThisFrame)Home();
         else if(k.bKey.wasPressedThisFrame){padHints=false;Detour();}
-        else if(book&&(k.vKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame))wide=!wide;
+        else if(book&&(k.vKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame))SwapMap();
         else if(book&&k.pageDownKey.wasPressedThisFrame)Cycle(8);
         else if(book&&k.pageUpKey.wasPressedThisFrame)Cycle(-8);
         else return false;
@@ -138,7 +181,7 @@ public sealed partial class Survey {
             BlockInput();
             if(closing){WaitForRelease(s);return;}
         }else if(!Ready()){Disarm();return;}
-        if(!told){Intro();told=true;}
+        if(!told&&active){Intro();told=true;}
         if(Keys()||!present)return;
         if(!armed){
             // Ignore held buttons on open/reconnect. A drifting stick must not trap the reader.
@@ -150,6 +193,10 @@ public sealed partial class Survey {
             Disarm();return;
         }
         if(s.l&&!lDown){lDown=true;lAt=now;lUsed=false;padHints=true;}
+        if(!active){
+            if(!s.l&&lDown){lDown=false;OpenBook();}
+            return;
+        }
         if(s.r&&!rDown){rDown=true;rAt=now;rUsed=false;padHints=true;}
         if(lDown&&s.l&&!lUsed&&now-lAt>=HoldTime&&!gm.isPaused){lUsed=true;ChangeDisplay();}
         if(rDown&&s.r&&!rUsed&&now-rAt>=HoldTime&&!gm.isPaused){rUsed=true;Cycle(-1);}
@@ -160,10 +207,30 @@ public sealed partial class Survey {
         if(s.l)s.buttons|=Press.Return;
         if(s.r)s.buttons|=Press.Travel;
         Press tap=s.buttons&~held;held=s.buttons;
+        if(battlePage!=null){
+            if(tap!=0)padHints=true;
+            if((tap&Press.Return)!=0)CloseBook();
+            else if((tap&Press.Map)!=0)BattleBack();
+            return;
+        }
+        if(northHeld){
+            if((held&Press.Nearest)==0){northHeld=false;OpenNotes();TickSound();return;}
+            if(now-northAt>=HoldTime){northHeld=false;Home();TickSound();}
+            if(tap==0)return;
+            northHeld=false;
+        }
         if(tap!=0){
             padHints=true;
             if((tap&Press.Return)!=0){
-                if(travelling&&!s.l)TravelBack();else CloseBook();
+                if(reading&&!s.l)LeaveGuide();
+                else if(travelling&&!s.l)TravelBack();else CloseBook();
+            }
+            else if(reading){
+                if((tap&Press.Map)!=0)AcceptNote();
+                else if((tap&Press.Nearest)!=0)LeaveGuide();
+                else if((tap&Press.Filter)!=0&&a.Following)AcceptDestination(a.target.note);
+                else if((tap&Press.Back)!=0)NoteMove(-8);
+                else if((tap&Press.Forward)!=0)NoteMove(8);
             }
             else if((tap&Press.Travel)!=0){if(travelling)TravelBack();else OpenTravel();}
             else if(travelling){
@@ -171,9 +238,17 @@ public sealed partial class Survey {
                 else if((tap&Press.Back)!=0)TravelMove(-8);
                 else if((tap&Press.Forward)!=0)TravelMove(8);
             }
-            else if((tap&Press.Map)!=0)wide=!wide;
-            else if((tap&Press.Filter)!=0)Range();
-            else if((tap&Press.Nearest)!=0)Home();
+            else if(overview){
+                if((tap&Press.Map)!=0)AcceptDestination(SelectedPin);
+                else if((tap&Press.Filter)!=0)ZoomChart();
+                else if((tap&Press.Nearest)!=0)OpenNotes();
+                else if((tap&Press.Back)!=0)LayerMove(-8);
+                else if((tap&Press.Forward)!=0)LayerMove(8);
+                else if((tap&Press.Display)!=0)ChangeDisplay();
+            }
+            else if((tap&Press.Map)!=0)SwapMap();
+            else if((tap&Press.Filter)!=0){if(wide)ZoomChart();else Range();}
+            else if((tap&Press.Nearest)!=0){northHeld=true;northAt=now;}
             else if((tap&Press.Back)!=0)Cycle(-8);
             else if((tap&Press.Forward)!=0)Cycle(8);
             else if((tap&Press.Display)!=0)ChangeDisplay();
@@ -193,10 +268,12 @@ public sealed partial class Survey {
             repeatAt=now+(now-axisAt>1.2f?.095f:.145f);
         }else{direction=next;repeatAt=now+.42f;axisAt=now;}
         padHints=true;
-        if(travelling){
+        if(reading)NoteMove(Math.Abs(next)==1?next:next/2,Math.Abs(next)==1);
+        else if(travelling){
             TravelMove(Math.Abs(next)==1?next:next/2,Math.Abs(next)==1);
             if(Math.Abs(next)==1)needCenter=true;
         }
+        else if(overview)LayerMove(Math.Abs(next)==1?next:next/2,Math.Abs(next)==1);
         else if(Math.Abs(next)==1)Category(next);else Cycle(next/2);
         TickSound();
     }

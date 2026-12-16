@@ -14,7 +14,7 @@ var open = syscall.NewLazyDLL("comdlg32.dll").NewProc("GetOpenFileNameW")
 
 func wide(s string) *uint16 { v, _ := syscall.UTF16PtrFromString(s); return v }
 func msg(s string, flags uintptr) uintptr {
-	title := wide("寻路手札  1.3.2   |   Steam · Windows")
+	title := wide("寻路手札  1.4.0   |   Steam · Windows")
 	body := wide(s)
 	result, _, _ := dialog.Call(0, uintptr(unsafe.Pointer(body)), uintptr(unsafe.Pointer(title)), flags|0x10000)
 	runtime.KeepAlive(title)
@@ -105,23 +105,37 @@ func run() error {
 	if e != nil {
 		return e
 	}
-	remove := false
+	remove, rollback := false, false
 	switch p.installed {
 	case 0:
-		if msg("安装《寻路手札》1.3.2？\n\n"+root+"\n\n将备份两份原版加载清单、写入 Lantern.dll 并登记加载入口。安装器不访问存档。", 0x24) != 6 {
+		if msg("安装《寻路手札》1.4.0？\n\n"+root+"\n\n将备份两份原版加载清单、写入 Lantern.dll 并登记加载入口。安装器不访问存档。", 0x24) != 6 {
 			return nil
 		}
 	case 3:
-		if p.upgrade {
-			if msg("发现《寻路手札》1.3.1，升级到 1.3.2？\n\n"+root+"\n\n新增「死亡保留吉欧」，默认开启。原有设置会保留。", 0x24) != 6 {
+		if p.upgradeFrom != "" {
+			if msg("发现《寻路手札》"+p.upgradeFrom+"，升级到 1.4.0？\n\n"+root+"\n\n新增分层地图、地标导航与旅人笔记。原有设置会保留。", 0x24) != 6 {
 				return nil
 			}
 			break
 		}
-		if msg("《寻路手札》1.3.2 已安装。\n\n"+root+"\n\n是否卸载手札并恢复原版清单？\n选择“否”保留当前安装。", 0x124) != 6 {
-			return nil
+		if previous() != nil {
+			switch msg("《寻路手札》1.4.0 已安装。\n\n"+root+"\n\n是　卸载并恢复原版\n否　查看回退至 1.3.2 的选项\n取消　保持现状", 0x223) {
+			case 6:
+				remove = true
+			case 7:
+				if msg("确认回退至《寻路手札》1.3.2？\n\n恢复上版地图，保留长椅记录与旅途设置。再次运行本安装器可重新升级。", 0x124) != 6 {
+					return nil
+				}
+				rollback = true
+			default:
+				return nil
+			}
+		} else {
+			if msg("《寻路手札》1.4.0 已安装。\n\n"+root+"\n\n是否卸载手札并恢复原版清单？\n选择“否”保留当前安装。", 0x124) != 6 {
+				return nil
+			}
+			remove = true
 		}
-		remove = true
 	default:
 		switch msg("发现手札安装不完整。\n\n"+root+"\n\n是：修复安装\n否：卸载并恢复原版\n取消：保持现状", 0x233) {
 		case 6:
@@ -134,13 +148,20 @@ func run() error {
 	if e := closed(); e != nil {
 		return e
 	}
+	if rollback {
+		if e := p.rollback(); e != nil {
+			return e
+		}
+		msg("已回退至 1.3.2。再次运行本安装器即可升级。", 0x40)
+		return nil
+	}
 	if e := p.apply(remove); e != nil {
 		return e
 	}
 	if remove {
 		msg("已移除手札并恢复加载清单。\n游戏进度和原版清单备份已保留。", 0x40)
 	} else {
-		msg("安装完成。请从 Steam 启动游戏。\n\n读档后按 G 或短按左摇杆打开手札。\n也可从“暂停 → 选项 → 寻路手札”进入。\n\n再次运行此工具可卸载。", 0x40)
+		msg("安装完成。请从 Steam 启动游戏。\n\n读档后按 G 或短按左摇杆打开手札。按 F 或手柄上方面键查看笔记。\n也可从“暂停 → 选项 → 寻路手札”进入。\n\n再次运行此工具可管理安装。", 0x40)
 	}
 	return nil
 }

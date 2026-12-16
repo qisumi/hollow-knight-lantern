@@ -14,7 +14,7 @@ import (
 var gameModules = []string{
 	"Assembly-CSharp", "Unity.InputSystem", "PlayMaker", "UnityEngine.UI",
 	"UnityEngine.CoreModule", "UnityEngine.TextRenderingModule", "UnityEngine.IMGUIModule",
-	"UnityEngine.UIModule", "UnityEngine.Physics2DModule",
+	"UnityEngine.UIModule", "UnityEngine.Physics2DModule", "UnityEngine.ImageConversionModule",
 }
 
 // Limit reads even when the directory was selected manually.

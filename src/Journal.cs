@@ -35,7 +35,9 @@ public sealed partial class Survey {
     }
     internal void OpenBook(bool fromEntry=false,bool pointer=false){
         try{
-            if(book||!active||!script||!Ready()||departing!=null||landing!=null)return;
+            if(book||!active&&!arenaOnly||!script||!Ready()||departing!=null||landing!=null)return;
+            var battle=BattleActive?ArenaNote(battleScene):null;
+            if(!active&&battle==null)return;
             var h=gm.inputHandler;
             heldSystem=EventSystem.current;
             restoreActions=h.inputActions.Enabled;
@@ -50,7 +52,8 @@ public sealed partial class Survey {
             }
             if(fromEntry)padHints=present&&!pointer&&Keyboard.current?.anyKey.isPressed!=true;
             heldInput=h;
-            book=true;closing=wide=travelling=false;confirmSeat=null;noticeUntil=0;
+            battlePage=battle;
+            book=true;closing=wide=overview=reading=travelling=false;confirmSeat=null;noticeUntil=0;
             Disarm();
             h.inputActions.ClearInputState();
             BlockInput();
@@ -84,7 +87,7 @@ public sealed partial class Survey {
     void ReleaseBook(bool resume){
         if(!book)return;
         if(!resume)CancelTrip();
-        book=closing=quick=travelling=false;Disarm();
+        book=closing=quick=reading=travelling=false;battlePage=null;Disarm();
         var h=heldInput;heldInput=null;
         if(h){
             h.inputActions.ClearInputState();
@@ -115,7 +118,7 @@ public sealed partial class Survey {
                     if(sheet)sheet.alpha=0;
                 }
             }
-            bool show=active&&gm&&gm.ui&&gm.isPaused&&InOptions;
+            bool show=(active||arenaOnly)&&gm&&gm.ui&&gm.isPaused&&InOptions;
             if(show&&!entryFailed)OptionsRow();
             else if(row&&row.activeSelf&&(!gm||!gm.ui||!gm.isPaused||!gm.ui.optionsMenuScreen.gameObject.activeInHierarchy))RemoveRow();
         }catch(Exception e){

@@ -28,9 +28,16 @@ public sealed partial class Survey {
         if(s.place==room&&(p.atBench||Vector2.Distance(s.xy,h.transform.position)<2f))return "你已在这张长椅旁";
         return null;
     }
+    int MapSeat(){
+        if(!overview||SelectedPin?.chapter!=Note.Bench)return -1;
+        for(int i=0;i<choices.Count;i++)if(choices[i].place==SelectedPin.room)return i;
+        return -1;
+    }
     void OpenTravel(){
         routesDirty=true;UpdateSeats();
-        travelling=true;optionsPage=false;seatIndex=optionIndex=0;confirmSeat=null;
+        int position=MapSeat();
+        if(overview&&SelectedPin?.chapter==Note.Bench&&position<0)return;
+        travelling=true;optionsPage=false;seatIndex=Math.Max(0,position);optionIndex=0;confirmSeat=null;
     }
     void TravelBack(){
         if(confirmSeat!=null)confirmSeat=null;

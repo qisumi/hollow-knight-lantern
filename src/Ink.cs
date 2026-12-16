@@ -6,7 +6,7 @@ namespace Wayfinder {
 public sealed partial class Survey {
     static readonly Color ivory=new Color(.99f,.985f,.947f),silver=new Color(.78f,.827f,.882f),pearl=new Color(.98f,.934f,.788f),ash=new Color(.49f,.56f,.65f),ice=new Color(.65f,.847f,.94f);
     static Color Fade(Color c,float a){c.a*=a;return c;}
-    Texture2D fog,orb,spark,flourish,trail,vignette,terrain;
+    Texture2D fog,orb,spark,flourish,trail,terrain;
     Font script;
     float width,height;
     readonly Dictionary<int,GUIStyle> styles=new Dictionary<int,GUIStyle>();
@@ -38,35 +38,8 @@ public sealed partial class Survey {
         fog=Make(180,136,(x,y)=>1-Mathf.SmoothStep(0,1,Mathf.Pow(x*x*x*x+y*y*y*y,.73f)));
         orb=Make(64,64,(x,y)=>1-Mathf.SmoothStep(0,1,Mathf.Clamp01((x*x+y*y-.72f)*4)));
         spark=Make(80,96,(x,y)=>Mathf.Exp(-7*(x*x+y*y))*.38f+Bell(x*23)*Bell(y*2.6f)+Bell(y*27)*Bell(x*3.1f)+Mathf.Exp(-42*(x*x+y*y)));
-        vignette=Make(260,150,(x,y)=>.86f+.1f*(x*x+y*y)+.012f*Mathf.PerlinNoise(6*x,6*y));
+        SealArt();
         trail=Make(256,6,(x,y)=>Mathf.Pow(1-x*x,.86f)*(1-y*y));
-        flourish=Make(980,124,(x,y)=>{
-            x=Math.Abs(x)*490f;y*=62f;
-            float v=0;
-            void stroke(float cy,float r,float strength=1){v=Math.Max(v,Bell((y-cy)/r)*strength);}
-            if(x<14)stroke((14-x)*1.45f,2.1f);
-            if(x<14)stroke(-(14-x)*1.45f,2.1f);
-            if(x<4)stroke(0,6-x);
-            if(x>17&&x<490)stroke(0,2*Mathf.Pow((490-x)/473,.6f)+.32f);
-            if(x>20&&x<147){
-                float u=(x-20)/127;
-                float bump=(float)Math.Sin(Math.PI*u);
-                stroke(26*bump*Bell(u*1.85f),1+3.6f*bump*bump);
-                stroke(-21*bump*Bell(u*2.3f),1+2.8f*bump*bump);
-            }
-            if(x>26&&x<89){
-                float u=(x-26)/63;
-                stroke(10+35*u-13*u*u,1+3.4f*Mathf.Sin(Mathf.PI*u));
-                stroke(10+22*u-8*Mathf.Sin(Mathf.PI*u),1.3f);
-            }
-            if(x>90&&x<223){
-                float u=(x-90)/133;
-                stroke(25*Mathf.Sin(Mathf.PI*u)*Bell(u*1.5f),1+1.45f*Mathf.Sin(Mathf.PI*u));
-            }
-            if(x>64&&x<96)stroke(-9-10*Mathf.Sin(Mathf.PI*(x-64)/32),1.7f);
-            if(x>168&&x<184)stroke(0,8-Mathf.Abs(x-176)+.1f);
-            return v;
-        });
     }
     void Image(Texture2D tex,Rect r,Color c){
         GUI.color=c;GUI.DrawTexture(r,tex);GUI.color=Color.white;

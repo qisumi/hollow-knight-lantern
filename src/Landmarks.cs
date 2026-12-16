@@ -83,13 +83,14 @@ public sealed partial class Survey {
             bool shaft=room.id=="Town"&&e.exit=="bot1";
             bool door=e.exit.StartsWith("door")&&!e.exit.Contains("dream");
             if(!shaft&&!door)continue;
+            if(room.id!="Town"&&e.b.notes.Exists(n=>n.chapter==Note.Place||n.chapter==Note.Transit))continue;
             float w=shaft?42:room.id=="Town"?33:36;
             float x=r.x+r.width*Mathf.Clamp01(e.xy.x/roomSize.x);
             float y=r.yMax-r.height*Mathf.Clamp01(e.xy.y/roomSize.y);
             if(y-r.y<34||x<r.x+13||x>r.xMax-13)continue;
             bool selected=e==a.Next;
             var tint=selected?pearl:silver;
-            float fade=selected?.91f:e.locked?.31f:.59f;
+            float fade=selected?.82f:e.locked?.26f:.45f;
             var plate=shaft?well:e.exit=="door_station"?arch:room.id=="Town"?cottage:arch;
             Center(plate,x,y-w*.5f,w,w,Fade(tint,fade));
             if(shaft)Center(post,x+21,y-35,39,39,Fade(tint,.47f));

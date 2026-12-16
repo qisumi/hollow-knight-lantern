@@ -61,6 +61,53 @@ public sealed partial class Survey {
         Console.WriteLine("PASS bench history, checkpoint, gates and slot isolation");
     }
 
+    void TestGuide() {
+        var player=gm.playerData;
+        var entries=new List<Note>();
+        a.Scan(player,sd,a.rooms["Fungus2_18"],"right1");
+        var selected=a.target;
+        int total=a.mainTotal, count=a.mainGot, points=a.points;
+        var categories=a.totals.ToArray();
+        int[] counts={0,28,16,47,28,47};
+        a.ReadChapter(Note.Local,entries);
+        Check(entries.Count>0 && entries.First().room==a.here && entries.First().chapter==Note.Trail,"local exploration tip");
+        for(int ch=1;ch<counts.Length;ch++){
+            a.ReadChapter(ch,entries);
+            Check(entries.Count==counts[ch]&&entries.Distinct().Count()==counts[ch],"chapter "+ch);
+            Check(entries.All(x=>x.chapter==ch&&x.room.notes.Contains(x)&&x.goal.note==x),"linked notes");
+            Check(a.target==selected,"reading does not change the route");
+        }
+        Check(a.notes.Count==counts.Sum(),"entry count");
+        foreach(var n in a.notes){
+            a.Follow(n);
+            Check(a.target==n.goal&&a.pinned&&a.Following,"pin "+n.title);
+            Check(a.route.Count==(n.goal.path?.steps??0),"directions "+n.title);
+            if(a.route.Count>0)Check(a.route[0].a==a.here&&a.route.Last().b==n.room,"route endpoints");
+        }
+        var master=a.notes.Single(x=>x.title=="灵魂大师");
+        var tyrant=a.notes.Single(x=>x.title=="灵魂暴君");
+        Check(a.Fits(master.goal,"right1")&&!a.Fits(master.goal,"right2"),"upper chamber");
+        Check(a.Fits(tyrant.goal,"left2")&&!a.Fits(tyrant.goal,"left1"),"lower chamber");
+        a.Follow(tyrant);
+        a.Scan(player,sd,a.rooms["Town"],"bot1");
+        Check(a.target==tyrant.goal&&a.Following&&a.pinned,"follow across rooms");
+        a.ReadChapter(Note.Local,entries);
+        Check(entries.Contains(tyrant),"can return to active note");
+        Check(a.totals.SequenceEqual(categories)&&a.mainTotal==total&&a.mainGot==count&&a.points==points,"notes excluded from counters");
+        a.StopFollowing();
+        Check(!a.Following&&a.target==selected,"restore pinned collection");
+        a.Scan(player,sd,a.rooms["Town"],"bot1");
+        Check(a.target==selected&&a.pinned,"restore survives the next scan");
+        a.Follow(master);a.Select(1);
+        Check(!a.Following&&a.view.Contains(a.target),"manual goal change");
+        a.Follow(master);
+        a.Scan(new PlayerData(),sd,a.rooms["Town"],"");
+        Check(!a.Following&&!a.pinned,"no cross-save note");
+        a.StopFollowing();
+        Scan();
+        Console.WriteLine("PASS field guide, room advice, map detours, completion and save isolation");
+    }
+
     // Independent forward BFS over (room, entry). The mod searches backwards from the goal.
     readonly HashSet<(string,string,string)> turns = Atlas.Rows("turns").Select(f=>(f[0],f[1],f[2])).ToHashSet();
     Dictionary<Goal,(int,Edge)> Forward(Room start,string gate,ILookup<Room,Goal> goals) {
@@ -81,7 +128,7 @@ public sealed partial class Survey {
     }
     int pairs;
     void Compare(string label) {
-        var goals=a.goals.Concat(a.percent).Where(g=>g.room!=null).ToList();
+        var goals=a.goals.Concat(a.percent).Concat(a.notes.Select(n=>n.goal)).Where(g=>g.room!=null).ToList();
         var lookup=goals.ToLookup(g=>g.room);
         var truth=seats.ToDictionary(s=>s,s=>Forward(s.place,
             s.place.id is "Hive_01" or "Ruins1_18" ? "right2" : "",lookup));
@@ -112,6 +159,7 @@ public sealed partial class Survey {
         LoadTravel();
         TestDeath();
         TestHistory();
+        TestGuide();
         Compare("gated");
         var p=gm.playerData;
         p.hasSuperDash=p.hasDash=p.hasDreamNail=p.hasLantern=p.hasDoubleJump=p.hasWalljump=p.hasTramPass=p.hasAcidArmour=true;
