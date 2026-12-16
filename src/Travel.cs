@@ -39,7 +39,7 @@ public sealed partial class Survey {
     void TravelMove(int delta,bool horizontal=false){
         if(confirmSeat!=null)return;
         if(horizontal){optionsPage=!optionsPage;return;}
-        if(optionsPage)optionIndex=(optionIndex+delta+9)%3;
+        if(optionsPage)optionIndex=(optionIndex+Math.Sign(delta)+SettingCount)%SettingCount;
         else if(choices.Count>0)seatIndex=(seatIndex+delta%choices.Count+choices.Count)%choices.Count;
     }
     void TravelAccept(){

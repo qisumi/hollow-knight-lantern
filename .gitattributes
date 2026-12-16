@@ -4,3 +4,4 @@
 *.command text eol=lf
 *.png binary
 *.dll binary
+*.pdf binary

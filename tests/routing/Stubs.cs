@@ -1,4 +1,4 @@
-// No save file or Unity runtime. Only expose the API surface these three sources use.
+// No save file or Unity runtime. Only expose the API surface the tested sources use.
 namespace UnityEngine {
     public readonly record struct Vector2(float x, float y);
     public static class Debug {
@@ -11,7 +11,14 @@ namespace UnityEngine {
             public static Scene GetActiveScene() => new("Town");
         }
     }
+    public static class PlayerPrefs {
+        public static Dictionary<string,int> values=new();
+        public static int GetInt(string k,int d)=>values.GetValueOrDefault(k,d);
+        public static void SetInt(string k,int v)=>values[k]=v;
+        public static void Save(){}
+    }
     public class GameObject {
+        public static implicit operator bool(GameObject o)=>o!=null;
         public static readonly GameObject Point = new();
         public string name = "RestBench";
         public SceneManagement.Scene scene = SceneManagement.SceneManager.GetActiveScene();
@@ -20,11 +27,28 @@ namespace UnityEngine {
         public T[] GetComponents<T>() => new[] {bench}.OfType<T>().ToArray();
     }
 }
+namespace HutongGames.PlayMaker {
+    public class Fsm {
+        public Action<FsmState> StateChanged;
+        public void Enter(string name, params FsmStateAction[] actions)=>StateChanged?.Invoke(new(name,actions));
+    }
+    public record FsmState(string Name,FsmStateAction[] Actions);
+    public class FsmStateAction { public bool Enabled=true; }
+    public class SendEventByName:FsmStateAction {}
+}
+public class HeroController {
+    public static implicit operator bool(HeroController h)=>h!=null;
+    public UnityEngine.GameObject heroDeathPrefab=new();
+    public class HeroState {public bool dead=true;}
+    public HeroState cState=new();
+}
 public class PlayMakerFSM {
+    public HutongGames.PlayMaker.Fsm Fsm=new();
     public bool isActiveAndEnabled = true;
     public string FsmName = "Bench Control", ActiveStateName = "Init Resting";
 }
 public class GameManager {
+    public HeroController hero_ctrl=new();
     public static GameManager UnsafeInstance;
     public static implicit operator bool(GameManager g) => g!=null;
     public bool IsInSceneTransition, RespawningHero, HasFinishedEnteringScene = true;
@@ -89,7 +113,7 @@ public class PlayerData {
         tollBenchQueensGardens, troupeInTown, tukDungEgg, unlockedCompletionRate, usedWhiteKey,
         vesselFragStagNest, visitedRestingGrounds, waterwaysAcidDrained, waterwaysGate, whitePalaceOrb_1,
         whitePalaceOrb_2, whitePalaceOrb_3, xunFlowerGiven, xunRewardGiven, zoteDefeated;
-    public int MPReserveMax, charmsOwned, dreamOrbs, fireballLevel, flamesCollected, fountainGeo, geo,
+    public int MPReserveMax, charmsOwned, dreamOrbs, fireballLevel, flamesCollected, fountainGeo, geo, geoPool,
         grimmChildLevel, grubsCollected, guardiansDefeated, healthBlue, journalNotesCompleted,
         maxHealthBase, nailSmithUpgrades, ore, permadeathMode, quakeLevel, respawnType, royalCharmState,
         screamLevel, simpleKeys, stationsOpened;

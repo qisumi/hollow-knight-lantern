@@ -28,9 +28,10 @@ public sealed partial class Survey {
         string help;
         if(optionsPage){
             Title("更改立即生效，所有档位共用",mid,top+183,820,20,silver);
-            DrawSetting(mid,top+292,0,"自动拾取吉欧","让小虫拾回掉落的吉欧，沿用蜂群集结的拾取范围。");
-            DrawSetting(mid,top+463,1,"首领快速重试","战败后照常复活。十五秒内起身就回到战场入口，暂停可取消。");
-            DrawSetting(mid,top+634,2,"首领血条","战斗时隐去地图，显示当前阶段的生命。多位首领同时出战时分段显示。");
+            DrawSetting(mid,top+258,0,"自动拾取吉欧","让小虫拾回掉落的吉欧，沿用蜂群集结的拾取范围。");
+            DrawSetting(mid,top+397,1,"死亡保留吉欧","倒下时保留随身吉欧。暗影仍会出现，击败它可修复灵魂容器。");
+            DrawSetting(mid,top+536,2,"首领快速重试","战败后照常复活。十五秒内起身就回到战场入口，暂停可取消。");
+            DrawSetting(mid,top+675,3,"首领血条","战斗时隐去地图，显示当前阶段的生命。多位首领同时出战时分段显示。");
             help="左右   返回长椅           上下   选择设置           "+yes+"   切换           "+no+"   返回手札";
         }else{
             float left=mid-312,right=mid+300;
@@ -80,14 +81,14 @@ public sealed partial class Survey {
     void DrawSetting(float x,float y,int i,string title,string hint){
         bool focus=i==optionIndex,on=Setting(i);
         if(focus){
-            Center(fog,x,y+9,1110,172,Fade(ice,.12f));
+            Center(fog,x,y+9,1110,138,Fade(ice,.12f));
             Pin(new Vector2(x-432,y-13),7,pearl);
         }
         Text(title,x-392,y-40,500,52,focus?28:25,focus?ivory:silver,TextAnchor.MiddleLeft);
         Text(on?"开":"关",x+232,y-40,150,52,26,on?pearl:silver,TextAnchor.MiddleRight);
         if(on)Pin(new Vector2(x+328,y-14),4.5f,pearl,true);
         Text(hint,x-392,y+12,825,58,19,silver,TextAnchor.MiddleLeft,true);
-        if(i<2)Center(trail,x,y+86,977,1.8f,Fade(silver,.57f));
+        if(i<SettingCount-1)Center(trail,x,y+74,977,1.8f,Fade(silver,.57f));
     }
     Texture2D seatPrint;
     void DrawSeat(float cx,float y,float scale,Color col){

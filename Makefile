@@ -18,3 +18,9 @@ verify: build test
 
 package: verify
 	$(PYTHON) tools/package.py
+
+.PHONY: windows
+windows: build
+	cp artifacts/Release/Lantern.dll windows/Lantern.dll
+	cd windows && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags="-H windowsgui" -o ../artifacts/Lantern.exe .
+	$(PYTHON) tools/package_windows.py

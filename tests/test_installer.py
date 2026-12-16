@@ -34,7 +34,7 @@ class InstallerTest(unittest.TestCase):
         m.manifests = {name: m.digest(data) for name, data in self.originals.items()}
         for name, data in self.originals.items():
             (self.data / name).write_bytes(data)
-        for version, key in [("", "dll_hash"), ("-1.3", "prior_hash"),
+        for version, key in [("", "dll_hash"), ("-1.3.1", "bench_hash"), ("-1.3", "prior_hash"),
                              ("-1.2", "map_hash"), ("-1.1", "legacy_hash")]:
             data = ("Lantern" + version).encode()
             (m.here / ("Lantern" + version + ".dll")).write_bytes(data)
@@ -45,7 +45,7 @@ class InstallerTest(unittest.TestCase):
             self.m.manage(self.app, self.backup, action)
 
     def test_install_switch_and_restore(self):
-        for action, version in [("install",""), ("install",""), ("previous","-1.3"),
+        for action, version in [("install",""), ("install",""), ("benches","-1.3.1"), ("previous","-1.3"),
                                 ("lastmap","-1.2"), ("rollback","-1.1"), ("install","")]:
             self.apply(action)
             self.assertEqual(self.dll.read_bytes(), ("Lantern" + version).encode())

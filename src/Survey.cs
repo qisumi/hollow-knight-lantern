@@ -14,7 +14,7 @@ public static class Loader {
         var o=new GameObject("Wayfinder.Lantern");
         UnityEngine.Object.DontDestroyOnLoad(o);
         o.AddComponent<Survey>();
-        Debug.Log("[Lantern] Loaded 1.3.1 / "+Application.version);
+        Debug.Log("[Lantern] Loaded 1.3.2 / "+Application.version);
     }
 }
 public sealed partial class Survey:MonoBehaviour {
@@ -44,6 +44,7 @@ public sealed partial class Survey:MonoBehaviour {
         active=false;
         gm=GameManager.UnsafeInstance;
         ObserveSaves(gm);
+        WatchDeath(gm?gm.hero_ctrl:null);
         if(gm==null)return;
         string id=SM.GetActiveScene().name;
         TickEncounter(id);

@@ -104,7 +104,7 @@ public sealed partial class Survey {
         }
         priorFocus=null;
     }
-    void OnDisable(){ObserveSaves(null);ReleaseBook(false);RemoveRow();}
+    void OnDisable(){WatchDeath(null);ObserveSaves(null);ReleaseBook(false);RemoveRow();}
     void LateUpdate(){
         try{
             if(book)BlockInput();
@@ -149,6 +149,7 @@ public sealed partial class Survey {
             entry.GetComponent<EventTrigger>()?.triggers.Clear();
             foreach(var loc in entry.GetComponentsInChildren<AutoLocalizeTextUI>(true))loc.enabled=false;
             var label=entry.GetComponentInChildren<UnityEngine.UI.Text>(true);
+            if(script&&(!label.font||!label.font.HasCharacter('寻')))label.font=script;
             label.text="寻路手札";
             entry.buttonType=MenuButton.MenuButtonType.Activate;
             entry.gameObject.AddComponent<JournalEntry>().owner=this;

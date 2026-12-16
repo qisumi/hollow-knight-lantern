@@ -11,22 +11,6 @@ internal sealed class SwarmTicket:MonoBehaviour {
     void OnDisable(){issued=false;}
 }
 public sealed partial class Survey {
-    bool retryEnabled,barEnabled,swarmEnabled;
-    const string optionsKey="Lantern.Options.1";
-    void ReadSettings(){
-        int bits=PlayerPrefs.GetInt(optionsKey,7);
-        retryEnabled=(bits&1)!=0;barEnabled=(bits&2)!=0;swarmEnabled=(bits&4)!=0;
-    }
-    bool Setting(int n)=>n==0?swarmEnabled:n==1?retryEnabled:barEnabled;
-    void ToggleSetting(){
-        switch(optionIndex){
-            case 0:swarmEnabled=!swarmEnabled;break;
-            case 1:retryEnabled=!retryEnabled;CancelRematch();break;
-            case 2:barEnabled=!barEnabled;break;
-        }
-        PlayerPrefs.SetInt(optionsKey,(retryEnabled?1:0)|(barEnabled?2:0)|(swarmEnabled?4:0));
-        PlayerPrefs.Save();
-    }
     const BindingFlags PrivateDrop=BindingFlags.NonPublic|BindingFlags.Instance;
     static readonly MethodInfo collect=typeof(GeoControl).GetMethod("Getter",PrivateDrop);
     static readonly FieldInfo collected=typeof(GeoControl).GetField("activated",PrivateDrop),

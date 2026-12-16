@@ -10,7 +10,8 @@ public sealed partial class Survey {
     bool travelling;
     Seat confirmSeat;
     Seat SelectedSeat => choices.ElementAtOrDefault(seatIndex);
-    void ReadSettings() {}
+    int optionIndex;
+    void CancelRematch() {}
     static void Check(bool test, string label) {
         if(!test) throw new Exception(label);
     }
@@ -109,6 +110,7 @@ public sealed partial class Survey {
     static void Main() => new Survey().Run();
     void Run() {
         LoadTravel();
+        TestDeath();
         TestHistory();
         Compare("gated");
         var p=gm.playerData;

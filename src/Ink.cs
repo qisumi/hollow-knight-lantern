@@ -12,7 +12,7 @@ public sealed partial class Survey {
     readonly Dictionary<int,GUIStyle> styles=new Dictionary<int,GUIStyle>();
     void PickFont(){
         script=Resources.FindObjectsOfTypeAll<Font>().FirstOrDefault(f=>f.name=="NotoSerifCJKsc-Regular");
-        if(!script)script=Font.CreateDynamicFontFromOSFont(new[]{"Songti SC","Heiti SC","Arial Unicode MS"},30);
+        if(!script)script=Font.CreateDynamicFontFromOSFont(new[]{"SimSun","宋体","Microsoft YaHei","Microsoft YaHei UI","微软雅黑","SimHei","Songti SC","Heiti SC","Arial Unicode MS"},30);
         styles.Clear();
     }
     static Texture2D Make(int w,int h,Func<float,float,float> opacity){
